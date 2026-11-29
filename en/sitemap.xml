@@ -2,6 +2,36 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://gowinder.work/en/</loc>
+    <lastmod>2026-11-29T10:00:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-CN"
+                href="https://gowinder.work/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://gowinder.work/en/"
+                />
+  </url><url>
+    <loc>https://gowinder.work/en/privacy/</loc>
+    <lastmod>2026-11-29T10:00:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-CN"
+                href="https://gowinder.work/privacy/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://gowinder.work/en/privacy/"
+                />
+  </url><url>
     <loc>https://gowinder.work/en/pophonest-payment-chain/</loc>
     <lastmod>2026-11-28T09:00:00+08:00</lastmod>
     <changefreq>weekly</changefreq>
@@ -15,21 +45,6 @@
                 rel="alternate"
                 hreflang="en"
                 href="https://gowinder.work/en/pophonest-payment-chain/"
-                />
-  </url><url>
-    <loc>https://gowinder.work/en/</loc>
-    <lastmod>2026-11-28T09:00:00+08:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link
-                rel="alternate"
-                hreflang="zh-CN"
-                href="https://gowinder.work/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://gowinder.work/en/"
                 />
   </url><url>
     <loc>https://gowinder.work/en/posts/</loc>

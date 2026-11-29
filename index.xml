@@ -6,7 +6,17 @@
         <description>Recent content on gowinder个人博客</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-CN</language>
-        <lastBuildDate>Sat, 28 Nov 2026 09:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Sun, 29 Nov 2026 10:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>隐私</title>
+        <link>https://gowinder.work/privacy/</link>
+        <pubDate>Sun, 29 Nov 2026 10:00:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/privacy/</guid>
+        <description>&lt;p&gt;本页说明访问 gowinder.work 时会有哪些数据被碰到。生效日期：2026-11-29。站点运营者：BIN ZHU。有疑问可以直接写信到 &lt;a class=&#34;link&#34; href=&#34;mailto:gowinder@gmail.com&#34; &gt;gowinder@gmail.com&lt;/a&gt;。&lt;/p&gt;
+&lt;h2 id=&#34;这个站是什么&#34;&gt;这个站是什么
+&lt;/h2&gt;&lt;p&gt;一个个人博客，我写代码和折腾东西的记录。没有账号系统，不能注册也不能登录；没有任何付费内容、订阅或打赏入口。&lt;/p&gt;</description>
+        </item>
+        <item>
         <title>演练全过，真单一跑才见鬼：PopHonest 的支付链实录</title>
         <link>https://gowinder.work/pophonest-payment-chain/</link>
         <pubDate>Sat, 28 Nov 2026 09:00:00 +0800</pubDate>
@@ -95,15 +105,6 @@
         <guid>https://gowinder.work/nextjs-honojs-shadcnui-drizzle-cloudflare-pages/</guid>
         <description>&lt;h1 id=&#34;使用-nestjshonojsdrizzleshadcnui-开发部署在-cloudflare-pages-上的-web-app&#34;&gt;使用 nestjs+honojs+drizzle+shadcnui 开发部署在 cloudflare pages 上的 web app
 &lt;/h1&gt;&lt;p&gt;最近一段时间,一直在撸 cloudflare 的羊毛, workers, pages 都有. 经过几个小项目的折腾, 读过了开始的摸索期, 现在分享一下使用这几个开源库,快速开发一个部署在&lt;code&gt;Cloudflare Pages&lt;/code&gt;上的&lt;code&gt;Web App&lt;/code&gt;的过程.&lt;/p&gt;</description>
-        </item>
-        <item>
-        <title>useQuery直接使用honojs client报错: TypeError: Cannot read properties of undefined (reading &#39;replace&#39;)</title>
-        <link>https://gowinder.work/honojs-usequery-error/</link>
-        <pubDate>Thu, 06 Jun 2024 10:00:06 +0800</pubDate>
-        
-        <guid>https://gowinder.work/honojs-usequery-error/</guid>
-        <description>&lt;h1 id=&#34;usequery直接使用honojs-client报错-typeerror-cannot-read-properties-of-undefined-reading-replace&#34;&gt;useQuery直接使用honojs client报错: TypeError: Cannot read properties of undefined (reading &amp;lsquo;replace&amp;rsquo;)
-&lt;/h1&gt;&lt;p&gt;最近开发了一个项目, 使用&lt;code&gt;nextjs&lt;/code&gt;, &lt;code&gt;honojs&lt;/code&gt;, &lt;code&gt;drizzle-orm&lt;/code&gt;, 部署在&lt;code&gt;cloudflare pages&lt;/code&gt;上, 因为&lt;code&gt;honojs&lt;/code&gt;对于边缘计算比较友好,所以采用.&lt;/p&gt;</description>
         </item>
         
     </channel>

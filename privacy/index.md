@@ -33,7 +33,9 @@ Google 如何使用广告 Cookie 的官方说明：[policies.google.com/technolo
 
 部分主题静态资源（脚本、图标字体一类）经 cdn.jsdelivr.net 加载。这个 CDN 能看到你的请求，可能会记录 IP、User-Agent 这类请求日志。
 
-文章页底部的评论由 utterances 提供：它从 utteranc.es 加载脚本，把评论存成 GitHub Issues（仓库 `gowinder/hugo-comment`）。要发言得用 GitHub 账号登录，登录状态由 GitHub 自己维护；不发言时它只是一个只读列表。我没有自己的评论数据库，也不保存评论内容。
+页面字体（Lato）来自 Google Fonts，即 fonts.googleapis.com 与 fonts.gstatic.com。这两个域名会拿到你的 IP 和浏览器信息，Google 自己的说明在 [policies.google.com/privacy](https://policies.google.com/privacy)。
+
+文章页和少数独立页（包括本页）底部的评论由 utterances 提供：它从 utteranc.es 加载脚本，把评论存成 GitHub Issues（仓库 `gowinder/hugo-comment`）。要发言得用 GitHub 账号登录，登录状态由 GitHub 自己维护；没登录、或这个路径还没有对应 Issue 时，那里只是一块空评论区。我没有自己的评论数据库，也不保存评论内容。
 
 ## 外部链接
 
@@ -41,7 +43,7 @@ Google 如何使用广告 Cookie 的官方说明：[policies.google.com/technolo
 
 ## 儿童
 
-本站不面向 13 岁以下儿童，也不会主动收集儿童的个人信息。
+本站不面向 13 岁以下儿童，也不会在明知的情况下收集儿童的个人信息。
 
 ## 政策变更
 

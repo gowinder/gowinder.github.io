@@ -33,7 +33,9 @@ Google's own explanation of how it uses advertising cookies: [policies.google.co
 
 Some theme assets (scripts, icon fonts and the like) are loaded through cdn.jsdelivr.net. That CDN sees your request and may log it, including things like IP address and User-Agent.
 
-Comments at the bottom of article pages are provided by utterances: it loads a script from utteranc.es and stores comments as GitHub Issues (repository `gowinder/hugo-comment`). Posting a comment requires signing in with a GitHub account, and that session is maintained by GitHub; if you do not post, it is just a read-only list. I keep no comment database of my own and do not store comment content.
+The page fonts (Lato) come from Google Fonts — fonts.googleapis.com and fonts.gstatic.com. Those two domains see your IP address and browser information; Google's own explanation is at [policies.google.com/privacy](https://policies.google.com/privacy).
+
+Comments at the bottom of article pages and a few standalone pages (this one included) are provided by utterances: it loads a script from utteranc.es and stores comments as GitHub Issues (repository `gowinder/hugo-comment`). Posting a comment requires signing in with a GitHub account, and that session is maintained by GitHub; if you are not signed in, or this path has no matching issue yet, that block is simply empty. I keep no comment database of my own and do not store comment content.
 
 ## External links
 

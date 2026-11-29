@@ -3,7 +3,7 @@
 
 # Playing Around with ComfyUI
 
-`AIGC` was very popular a while back, so I deployed `Stable Diffusion`'s `WebUI` locally and played with it for a bit. See: [text](/content/posts/create-local-stable-diffusion-env.md)
+`AIGC` was very popular a while back, so I deployed `Stable Diffusion`'s `WebUI` locally and played with it for a bit. See: [text](/en/deploy-local-stable-diffusion-runtime-environment/)
 
 But the `WebUI` interface is too complex and has too many elements. It looks very professional, but it's also somewhat difficult to use. I happened to be busy with work around that time, so after playing with it for a while I set it aside and didn't continue.
 
@@ -18,7 +18,7 @@ Installing `ComfyUI` is also quite convenient—just follow the official site: `
 Note
 - `Nvidia` cards require installing `pytorch` first:
 `pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu121`
-- `Apple Silicon`—that is, `M1/2/3`—can run it too. This is why I got a `MacbookPro` with `64G` of unified memory: [see the post](/content/posts/macbookpro-16-m1max-64g-refurbish-buying-log/index.zh-cn.md). You need to install the `nightly` version of `pytorch`, at: `https://github.com/comfyanonymous/ComfyUI?tab=readme-ov-file#apple-mac-silicon`
+- `Apple Silicon`—that is, `M1/2/3`—can run it too. This is why I got a `MacbookPro` with `64G` of unified memory. You need to install the `nightly` version of `pytorch`, at: `https://github.com/comfyanonymous/ComfyUI?tab=readme-ov-file#apple-mac-silicon`
 
 Then install `ComfyUI-Manager` too:
  Just use `ComfyUI Manager` directly, address: `https://github.com/ltdrdata/ComfyUI-Manager`. `ComfyUI-Manager` is a plugin that makes it easy to manage all kinds of open-source add-on `nodes`. With it, `ComfyUI` becomes much more fun to play with. Note that it needs to be placed in `ComfyUI`'s `custom_nodes` directory, so you have to install `ComfyUI` first:

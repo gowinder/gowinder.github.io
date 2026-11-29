@@ -13,7 +13,7 @@
         
         <guid>https://gowinder.work/play-with-comfyui/</guid>
         <description>&lt;h1 id=&#34;部署comfyui玩&#34;&gt;部署ComfyUI玩
-&lt;/h1&gt;&lt;p&gt;之前&lt;code&gt;AIGC&lt;/code&gt;非常火, 我本地部署了&lt;code&gt;Stable Diffusion&lt;/code&gt; 的&lt;code&gt;WebUI&lt;/code&gt;玩了一下,见: &lt;a class=&#34;link&#34; href=&#34;https://gowinder.work/content/posts/create-local-stable-diffusion-env.md&#34; &gt;text&lt;/a&gt;&lt;/p&gt;
+&lt;/h1&gt;&lt;p&gt;之前&lt;code&gt;AIGC&lt;/code&gt;非常火, 我本地部署了&lt;code&gt;Stable Diffusion&lt;/code&gt; 的&lt;code&gt;WebUI&lt;/code&gt;玩了一下,见: &lt;a class=&#34;link&#34; href=&#34;https://gowinder.work/create-local-stable-diffusion-env/&#34; &gt;text&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;但是吧, &lt;code&gt;WebUI&lt;/code&gt; 界面, 太复杂了, 元素太多了, 看起来非常专业, 但是用起来也是有一定难度的. 正好那段时间工作比较忙, 玩了一段时间, 就放着没有继续玩了.&lt;/p&gt;</description>
         </item>
         <item>

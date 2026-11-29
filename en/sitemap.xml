@@ -2,6 +2,21 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://gowinder.work/en/contact/</loc>
+    <lastmod>2026-11-29T10:00:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-CN"
+                href="https://gowinder.work/contact/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://gowinder.work/en/contact/"
+                />
+  </url><url>
     <loc>https://gowinder.work/en/</loc>
     <lastmod>2026-11-29T10:00:00+08:00</lastmod>
     <changefreq>weekly</changefreq>
@@ -587,21 +602,6 @@
                 href="https://gowinder.work/en/about/"
                 />
   </url><url>
-    <loc>https://gowinder.work/en/recttransform-coordinates/</loc>
-    <lastmod>2016-07-26T03:07:22+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link
-                rel="alternate"
-                hreflang="zh-CN"
-                href="https://gowinder.work/recttransform%E4%B8%AD%E7%9A%84%E5%9D%90%E6%A0%87/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://gowinder.work/en/recttransform-coordinates/"
-                />
-  </url><url>
     <loc>https://gowinder.work/en/listbox-custom-style-and-binding-notes/</loc>
     <lastmod>2010-11-07T12:26:13+00:00</lastmod>
     <changefreq>weekly</changefreq>
@@ -975,36 +975,6 @@
                 rel="alternate"
                 hreflang="en"
                 href="https://gowinder.work/en/wuhan-traffic-bottleneck/"
-                />
-  </url><url>
-    <loc>https://gowinder.work/en/tinyxml-save-encoding-problem/</loc>
-    <lastmod>2008-07-22T17:23:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link
-                rel="alternate"
-                hreflang="zh-CN"
-                href="https://gowinder.work/tinyxml%E7%9A%84%E4%BF%9D%E5%AD%98%E7%BC%96%E7%A0%81%E9%97%AE%E9%A2%98/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://gowinder.work/en/tinyxml-save-encoding-problem/"
-                />
-  </url><url>
-    <loc>https://gowinder.work/en/the-very-first-post/</loc>
-    <lastmod>2008-07-18T13:34:00+00:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link
-                rel="alternate"
-                hreflang="zh-CN"
-                href="https://gowinder.work/%E5%BC%80%E5%A4%A9%E7%AC%AC%E4%B8%80%E7%AF%87/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://gowinder.work/en/the-very-first-post/"
                 />
   </url><url>
     <loc>https://gowinder.work/en/d3d8-windowed-vsync-fighting-tearing/</loc>

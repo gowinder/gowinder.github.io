@@ -3,7 +3,7 @@
 
 # 部署ComfyUI玩
 
-之前`AIGC`非常火, 我本地部署了`Stable Diffusion` 的`WebUI`玩了一下,见: [text](/content/posts/create-local-stable-diffusion-env.md)
+之前`AIGC`非常火, 我本地部署了`Stable Diffusion` 的`WebUI`玩了一下,见: [text](/create-local-stable-diffusion-env/)
 
 但是吧, `WebUI` 界面, 太复杂了, 元素太多了, 看起来非常专业, 但是用起来也是有一定难度的. 正好那段时间工作比较忙, 玩了一段时间, 就放着没有继续玩了. 
 
@@ -18,7 +18,7 @@
 注意
 - `Nvidia`卡需要先安装`pytorch`:
 `pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu121`
-- `Apple Silicon` 也及时`M1/2/3`也是可以运行的, 这就是我为什么搞了`64G`统一内存的`MacbookPro`的原因: [详见帖子](/content/posts/macbookpro-16-m1max-64g-refurbish-buying-log/index.zh-cn.md). 需要安装`pytorh`的`nightly` 版本, 将: `https://github.com/comfyanonymous/ComfyUI?tab=readme-ov-file#apple-mac-silicon`
+- `Apple Silicon` 也及时`M1/2/3`也是可以运行的, 这就是我为什么搞了`64G`统一内存的`MacbookPro`的原因. 需要安装`pytorh`的`nightly` 版本, 将: `https://github.com/comfyanonymous/ComfyUI?tab=readme-ov-file#apple-mac-silicon`
 
 然后再安装`ComfyUI-Manager`:
  直接用`ComfyUI Manger`, 地址: `https://github.com/ltdrdata/ComfyUI-Manager`, `ComfyUI-Manger`是一个插件,可以方便管理各种开源的附加类型`节点`, 有了这个, `ComfyUI`的可玩性才更高. 注意, 需要放在`ComfyUI`的`custom_nodes`目录下, 所以需要先安装`ComfyUI`:

@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="A hands-on guide to deploying ComfyUI, installing ComfyUI-Manager, and exploring node-based Stable Diffusion workflows."><meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content='https://gowinder.work/images/avatar.png' /><link rel="alternate" type="text/plain" href="https://gowinder.work/en/play-with-comfyui/index.md">
     <link rel="shortcut icon" href="/favicon.ico" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Bin Zhu","url":"https://github.com/gowinder"},"dateModified":"2024-03-25T14:12:16+08:00","datePublished":"2024-03-25T14:12:16+08:00","description":"A hands-on guide to deploying ComfyUI, installing ComfyUI-Manager, and exploring node-based Stable Diffusion workflows.","genre":"posts","headline":"Playing Around with ComfyUI","image":"https://gowinder.work/images/avatar.png","inLanguage":"en","keywords":"comfyui, comfyui-manager, ai, stable diffusion, machine learning","mainEntityOfPage":{"@id":"https://gowinder.work/en/play-with-comfyui/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://gowinder.work/images/avatar.png"},"name":"gowinder's Blog","url":"https://gowinder.work/"},"url":"https://gowinder.work/en/play-with-comfyui/","wordCount":601}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://gowinder.work/","name":"gowinder's Blog","position":1},{"@type":"ListItem","item":"https://gowinder.work/en/posts/","name":"Posts","position":2},{"@type":"ListItem","item":"https://gowinder.work/en/play-with-comfyui/","name":"Playing Around with ComfyUI","position":3}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Bin Zhu","url":"https://github.com/gowinder"},"dateModified":"2024-03-25T14:12:16+08:00","datePublished":"2024-03-25T14:12:16+08:00","description":"A hands-on guide to deploying ComfyUI, installing ComfyUI-Manager, and exploring node-based Stable Diffusion workflows.","genre":"posts","headline":"Playing Around with ComfyUI","image":"https://gowinder.work/images/avatar.png","inLanguage":"en","keywords":"comfyui, comfyui-manager, ai, stable diffusion, machine learning","mainEntityOfPage":{"@id":"https://gowinder.work/en/play-with-comfyui/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://gowinder.work/images/avatar.png"},"name":"gowinder's Blog","url":"https://gowinder.work/"},"url":"https://gowinder.work/en/play-with-comfyui/","wordCount":598}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://gowinder.work/","name":"gowinder's Blog","position":1},{"@type":"ListItem","item":"https://gowinder.work/en/posts/","name":"Posts","position":2},{"@type":"ListItem","item":"https://gowinder.work/en/play-with-comfyui/","name":"Playing Around with ComfyUI","position":3}]}</script>
     </head>
     <body class="
     article-page
@@ -233,6 +233,25 @@
 
                 
                 <span>Privacy</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/en/contact/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-messages" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M21 14l-3 -3h-7a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1h9a1 1 0 0 1 1 1v10" />
+  <path d="M14 15v2a1 1 0 0 1 -1 1h-7l-3 3v-10a1 1 0 0 1 1 -1h2" />
+</svg>
+
+
+
+                
+                <span>Contact</span>
             </a>
         </li>
         
@@ -465,7 +484,7 @@
     
     
     <h1 id="playing-around-with-comfyui">Playing Around with ComfyUI
-</h1><p><code>AIGC</code> was very popular a while back, so I deployed <code>Stable Diffusion</code>&rsquo;s <code>WebUI</code> locally and played with it for a bit. See: <a class="link" href="/content/posts/create-local-stable-diffusion-env.md" >text</a></p>
+</h1><p><code>AIGC</code> was very popular a while back, so I deployed <code>Stable Diffusion</code>&rsquo;s <code>WebUI</code> locally and played with it for a bit. See: <a class="link" href="/en/deploy-local-stable-diffusion-runtime-environment/" >text</a></p>
 <p>But the <code>WebUI</code> interface is too complex and has too many elements. It looks very professional, but it&rsquo;s also somewhat difficult to use. I happened to be busy with work around that time, so after playing with it for a while I set it aside and didn&rsquo;t continue.</p>
 <p>Recently I found another particularly handy <code>Stable Diffusion</code> <code>UI</code> called <code>ComfyUI</code>. It looks very comfortable and uses node connections:
 <img src="/play-with-comfyui/comfyui_screenshot.png"
@@ -489,7 +508,7 @@ As you can see, different nodes can be linked according to their inputs and outp
 <ul>
 <li><code>Nvidia</code> cards require installing <code>pytorch</code> first:
 <code>pip install torch torchvision torchaudio --extra-index-url https://download.pytorch.org/whl/cu121</code></li>
-<li><code>Apple Silicon</code>—that is, <code>M1/2/3</code>—can run it too. This is why I got a <code>MacbookPro</code> with <code>64G</code> of unified memory: <a class="link" href="/content/posts/macbookpro-16-m1max-64g-refurbish-buying-log/index.zh-cn.md" >see the post</a>. You need to install the <code>nightly</code> version of <code>pytorch</code>, at: <code>https://github.com/comfyanonymous/ComfyUI?tab=readme-ov-file#apple-mac-silicon</code></li>
+<li><code>Apple Silicon</code>—that is, <code>M1/2/3</code>—can run it too. This is why I got a <code>MacbookPro</code> with <code>64G</code> of unified memory. You need to install the <code>nightly</code> version of <code>pytorch</code>, at: <code>https://github.com/comfyanonymous/ComfyUI?tab=readme-ov-file#apple-mac-silicon</code></li>
 </ul>
 <p>Then install <code>ComfyUI-Manager</code> too:
 Just use <code>ComfyUI Manager</code> directly, address: <code>https://github.com/ltdrdata/ComfyUI-Manager</code>. <code>ComfyUI-Manager</code> is a plugin that makes it easy to manage all kinds of open-source add-on <code>nodes</code>. With it, <code>ComfyUI</code> becomes much more fun to play with. Note that it needs to be placed in <code>ComfyUI</code>&rsquo;s <code>custom_nodes</code> directory, so you have to install <code>ComfyUI</code> first:</p>

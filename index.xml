@@ -6,7 +6,16 @@
         <description>Recent content on gowinder个人博客</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-CN</language>
-        <lastBuildDate>Sun, 29 Nov 2026 10:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Mon, 30 Nov 2026 09:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>我克隆了一个做了十年的小产品，然后发现楔子是假的</title>
+        <link>https://gowinder.work/urlchart-legacy-charts-clone/</link>
+        <pubDate>Mon, 30 Nov 2026 09:00:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/urlchart-legacy-charts-clone/</guid>
+        <description>&lt;h2 id=&#34;抢饭碗的第一枪挑了个做了十年的&#34;&gt;抢饭碗的第一枪，挑了个做了十年的
+&lt;/h2&gt;&lt;p&gt;我有一条专门的线，干的事说白了就是抢饭碗：找那些定价高、活得稳的小 SaaS，用一半的价格做一个同类。第一枪挑的是 Image-Charts，一个把图表生成图片的 API。&lt;/p&gt;</description>
+        </item>
+        <item>
         <title>联系</title>
         <link>https://gowinder.work/contact/</link>
         <pubDate>Sun, 29 Nov 2026 10:00:00 +0800</pubDate>
@@ -96,18 +105,6 @@
         <description>&lt;h1 id=&#34;两个小站上线了一个古英语词典一个批量重命名工具&#34;&gt;两个小站上线了：一个古英语词典，一个批量重命名工具
 &lt;/h1&gt;&lt;p&gt;我一直想验证一个问题：一个人、零预算、不投广告，能不能靠&amp;quot;把一个很窄的需求做到底&amp;quot;做出点东西。&lt;/p&gt;
 &lt;p&gt;与其想，不如做两个出来看看。这两个站方向完全不同，一个是纯内容站，一个是纯工具站，正好可以当一对对照组。&lt;/p&gt;</description>
-        </item>
-        <item>
-        <title>项目</title>
-        <link>https://gowinder.work/projects/</link>
-        <pubDate>Wed, 28 Oct 2026 10:00:00 +0800</pubDate>
-        
-        <guid>https://gowinder.work/projects/</guid>
-        <description>&lt;h1 id=&#34;项目&#34;&gt;项目
-&lt;/h1&gt;&lt;p&gt;我自己做、自己维护的小东西，每个只解决一个问题。&lt;/p&gt;
-&lt;h2 id=&#34;eldertonguecomhttpseldertonguecom&#34;&gt;&lt;a class=&#34;link&#34; href=&#34;https://eldertongue.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
-    &gt;eldertongue.com&lt;/a&gt;
-&lt;/h2&gt;&lt;p&gt;古英语词典。按&amp;quot;词形—词性—释义—例句—同源词&amp;quot;组织，面向真正要读古英语原文的人，而不是逛档案馆的人。接近两万个词条，静态生成、边缘分发。&lt;/p&gt;</description>
         </item>
         
     </channel>

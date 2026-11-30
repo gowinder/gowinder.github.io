@@ -6,7 +6,17 @@
         <description>Recent content on gowinder&#39;s Blog</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>en</language>
-        <lastBuildDate>Sun, 29 Nov 2026 10:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/en/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Mon, 30 Nov 2026 09:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/en/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>I Cloned a Ten-Year-Old Micro-Product, Then Found Out My Wedge Was Fake</title>
+        <link>https://gowinder.work/en/urlchart-legacy-charts-clone/</link>
+        <pubDate>Mon, 30 Nov 2026 09:00:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/en/urlchart-legacy-charts-clone/</guid>
+        <description>&lt;h2 id=&#34;first-shot-of-the-clone-lane-aimed-at-something-ten-years-old&#34;&gt;First shot of the clone lane, aimed at something ten years old
+&lt;/h2&gt;&lt;p&gt;I run a separate lane whose job, bluntly, is taking other people&amp;rsquo;s lunch: find small SaaS products that are priced high and living comfortably, build the same thing at half the price. The first shot was Image-Charts, an API that turns chart parameters into PNG images.&lt;/p&gt;
+&lt;p&gt;The reasons were hard numbers. It&amp;rsquo;s been running about ten years, and its revenue is verifiable on TrustMRR: $6,222 MRR, $544K lifetime. Sounds good, right? But it has only around 50 active subscriptions, at an average of $124 per customer per month. In other words: a small, steady business — not big, but long-lived and able to pay. My honest expectation for my side is a small cash flow of one to four thousand dollars MRR. No blowing it up bigger than it is.&lt;/p&gt;</description>
+        </item>
+        <item>
         <title>Contact</title>
         <link>https://gowinder.work/en/contact/</link>
         <pubDate>Sun, 29 Nov 2026 10:00:00 +0800</pubDate>
@@ -100,21 +110,6 @@
         <description>&lt;h1 id=&#34;two-small-sites-went-live-an-old-english-dictionary-and-a-batch-renamer&#34;&gt;Two small sites went live: an Old English dictionary and a batch renamer
 &lt;/h1&gt;&lt;p&gt;I wanted to test one question: can one person, with no budget and no ads, get anywhere by taking a very narrow need all the way to the end?&lt;/p&gt;
 &lt;p&gt;Rather than argue about it, I built two things. They sit at opposite ends of the spectrum — one is pure content, one is a pure tool — which makes them a clean control group.&lt;/p&gt;</description>
-        </item>
-        <item>
-        <title>Projects</title>
-        <link>https://gowinder.work/en/projects/</link>
-        <pubDate>Wed, 28 Oct 2026 10:00:00 +0800</pubDate>
-        
-        <guid>https://gowinder.work/en/projects/</guid>
-        <description>&lt;h1 id=&#34;projects&#34;&gt;Projects
-&lt;/h1&gt;&lt;p&gt;Small, single-purpose things I build and run myself.&lt;/p&gt;
-&lt;h2 id=&#34;eldertonguecomhttpseldertonguecom&#34;&gt;&lt;a class=&#34;link&#34; href=&#34;https://eldertongue.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
-    &gt;eldertongue.com&lt;/a&gt;
-&lt;/h2&gt;&lt;p&gt;An Old English dictionary. Form, part of speech, gloss, example, cognates — organised for people actually reading Old English texts rather than browsing an archive. Close to twenty thousand entries, statically generated and served from the edge.&lt;/p&gt;
-&lt;h2 id=&#34;massrenamecomhttpsmassrenamecom&#34;&gt;&lt;a class=&#34;link&#34; href=&#34;https://massrename.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
-    &gt;massrename.com&lt;/a&gt;
-&lt;/h2&gt;&lt;p&gt;A batch file renamer that works in the browser. Stack rename rules, preview every result before anything is touched, then run it once. Built for the cases where &amp;ldquo;add a prefix&amp;rdquo; is not enough and a shell script is too much. One-time purchase.&lt;/p&gt;</description>
         </item>
         
     </channel>

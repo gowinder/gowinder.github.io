@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="SpecBookLog is a browser-local CSI spec book parser I built. 1,376 pages of public samples, a 99.70% mechanical page read-back rate, 279 false REMOVED rows I produced myself, and the afternoon Safari left nothing on screen but yellow highlights. Including the file-size cap I still haven't written.">
+<meta name="keywords" content="CSI MasterFormat, spec book parser, submittal log, addendum diff, browser PDF parsing"><title>Packing 948 Pages of Spec Books Into One Browser Tab: Safari Broke First, and the 279 False Deletions Were Mine - gowinder&#39;s Blog</title>
+
+<link rel='canonical' href='https://gowinder.work/en/specbooklog-browser-spec-parser-diff/'>
+
+<link rel="stylesheet" href="/scss/style.min.663803bebe609202d5b39d848f2d7c2dc8b598a2d879efa079fa88893d29c49c.css"><meta property='og:title' content="Packing 948 Pages of Spec Books Into One Browser Tab: Safari Broke First, and the 279 False Deletions Were Mine - gowinder's Blog">
+<meta property='og:description' content="SpecBookLog is a browser-local CSI spec book parser I built. 1,376 pages of public samples, a 99.70% mechanical page read-back rate, 279 false REMOVED rows I produced myself, and the afternoon Safari left nothing on screen but yellow highlights. Including the file-size cap I still haven't written.">
+<meta property='og:url' content='https://gowinder.work/en/specbooklog-browser-spec-parser-diff/'>
+<meta property='og:site_name' content='gowinder&#39;s Blog'>
+<meta property='og:type' content='article'><meta property='article:section' content='Posts' /><meta property='article:published_time' content='2026-12-09T09:00:00&#43;08:00'/><meta property='article:modified_time' content='2026-12-09T09:00:00&#43;08:00'/><meta property='og:image' content='https://gowinder.work/images/avatar.png' />
+<meta name="twitter:title" content="Packing 948 Pages of Spec Books Into One Browser Tab: Safari Broke First, and the 279 False Deletions Were Mine - gowinder's Blog">
+<meta name="twitter:description" content="SpecBookLog is a browser-local CSI spec book parser I built. 1,376 pages of public samples, a 99.70% mechanical page read-back rate, 279 false REMOVED rows I produced myself, and the afternoon Safari left nothing on screen but yellow highlights. Including the file-size cap I still haven't written."><meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content='https://gowinder.work/images/avatar.png' /><link rel="alternate" type="text/plain" href="https://gowinder.work/en/specbooklog-browser-spec-parser-diff/index.md">
+    <link rel="shortcut icon" href="/favicon.ico" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Bin Zhu","url":"https://github.com/gowinder"},"dateModified":"2026-12-09T09:00:00+08:00","datePublished":"2026-12-09T09:00:00+08:00","description":"SpecBookLog is a browser-local CSI spec book parser I built. 1,376 pages of public samples, a 99.70% mechanical page read-back rate, 279 false REMOVED rows I produced myself, and the afternoon Safari left nothing on screen but yellow highlights. Including the file-size cap I still haven't written.","genre":"posts","headline":"Packing 948 Pages of Spec Books Into One Browser Tab: Safari Broke First, and the 279 False Deletions Were Mine","image":"https://gowinder.work/images/avatar.png","inLanguage":"en","mainEntityOfPage":{"@id":"https://gowinder.work/en/specbooklog-browser-spec-parser-diff/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://gowinder.work/images/avatar.png"},"name":"gowinder's Blog","url":"https://gowinder.work/"},"url":"https://gowinder.work/en/specbooklog-browser-spec-parser-diff/","wordCount":1036}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://gowinder.work/","name":"gowinder's Blog","position":1},{"@type":"ListItem","item":"https://gowinder.work/en/posts/","name":"Posts","position":2},{"@type":"ListItem","item":"https://gowinder.work/en/specbooklog-browser-spec-parser-diff/","name":"Packing 948 Pages of Spec Books Into One Browser Tab: Safari Broke First, and the 279 False Deletions Were Mine","position":3}]}</script>
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="Toggle Menu">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        
+            
+            <figure class="site-avatar">
+                <a href="/en/">
+                
+                    
+                    
+                    
+                        
+                        <img src="/images/avatar_hu_48ba0caa0b985179.png" width="300"
+                            height="318" class="site-logo" loading="lazy" alt="Avatar">
+                    
+                
+                </a>
+                
+            </figure>
+            
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/en">gowinder&#39;s Blog</a></h1>
+            <h2 class="site-description">Life, coding, tinkering, and everything else.</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='mailto:gowinder@hotmail.com'
+                        target="_blank"
+                        title="Email"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-messages" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M21 14l-3 -3h-7a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1h9a1 1 0 0 1 1 1v10" />
+  <path d="M14 15v2a1 1 0 0 1 -1 1h-7l-3 3v-10a1 1 0 0 1 1 -1h2" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://github.com/gowinder'
+                        target="_blank"
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='/en/index.xml'
+                        target="_blank"
+                        title="RSS"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-rss" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="5" cy="19" r="1" />
+  <path d="M4 4a16 16 0 0 1 16 16" />
+  <path d="M4 11a9 9 0 0 1 9 9" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/en/posts/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>Posts</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/en/tags/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11 3L20 12a1.5 1.5 0 0 1 0 2L14 20a1.5 1.5 0 0 1 -2 0L3 11v-4a4 4 0 0 1 4 -4h4" />
+  <circle cx="9" cy="9" r="2" />
+</svg>
+
+
+
+                
+                <span>Tags</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/en/categories/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+                
+                <span>Categories</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/en/about/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+                
+                <span>About</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/en/privacy/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-shield" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3" />
+</svg>
+
+                
+                <span>Privacy</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/en/contact/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-messages" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M21 14l-3 -3h-7a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1h9a1 1 0 0 1 1 1v10" />
+  <path d="M14 15v2a1 1 0 0 1 -1 1h-7l-3 3v-10a1 1 0 0 1 1 -1h2" />
+</svg>
+
+
+
+                
+                <span>Contact</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/en/projects/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-infinity" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M9.828 9.172a4 4 0 1 0 0 5.656 a10 10 0 0 0 2.172 -2.828a10 10 0 0 1 2.172 -2.828 a4 4 0 1 1 0 5.656a10 10 0 0 1 -2.172 -2.828a10 10 0 0 0 -2.172 -2.828" />
+</svg>
+
+
+
+                
+                <span>Projects</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='https://github.com/gowinder' target="_blank">
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                
+                <span>GitHub</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+                    
+                        <li id="i18n-switch">  
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 5h7" />
+  <path d="M9 3v2c0 4.418 -2.239 8 -5 8" />
+  <path d="M5 9c-.003 2.144 2.952 3.908 6.7 4" />
+  <path d="M12 20l4 -9l4 9" />
+  <path d="M19.1 18h-6.2" />
+</svg>
+
+
+
+                            <select name="language" title="language" onchange="window.location.href = this.selectedOptions[0].value">
+                                
+                                    <option value="https://gowinder.work/en/" selected>English</option>
+                                
+                                    <option value="https://gowinder.work/" >简体中文</option>
+                                
+                            </select>
+                        </li>
+                    
+                
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>Dark Mode</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">Table of contents</h2>
+        
+        <div class="widget--toc">
+            <nav id="TableOfContents">
+  <ol>
+    <li><a href="#first-what-this-is">First, what this is</a></li>
+    <li><a href="#the-first-thing-i-cut-wasnt-a-feature-it-was-another-worker">The first thing I cut wasn&rsquo;t a feature, it was another worker</a></li>
+    <li><a href="#9970-is-a-page-read-back-rate-not-accuracy">99.70% is a page read-back rate, not accuracy</a></li>
+    <li><a href="#279-false-deletions-and-i-didnt-touch-the-algorithm">279 false deletions, and I didn&rsquo;t touch the algorithm</a></li>
+    <li><a href="#948-pages-in-a-browser-tab-and-safari-went-blank-first">948 pages in a browser tab, and Safari went blank first</a></li>
+    <li><a href="#last-thing">Last thing</a></li>
+  </ol>
+</nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    
+
+
+
+<header class="article-header">
+
+    
+
+
+
+
+
+
+    
+
+
+<div class="article-details">
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/en/specbooklog-browser-spec-parser-diff/">Packing 948 Pages of Spec Books Into One Browser Tab: Safari Broke First, and the 279 False Deletions Were Mine</a>
+        </h2>
+    
+        
+        <h3 class="article-subtitle">
+            SpecBookLog is a browser-local CSI spec book parser I built. 1,376 pages of public samples, a 99.70% mechanical page read-back rate, 279 false REMOVED rows I produced myself, and the afternoon Safari left nothing on screen but yellow highlights. Including the file-size cap I still haven&#39;t written.
+        </h3>
+        
+    </div>
+
+    
+    
+    
+    
+    <footer class="article-time">
+        
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published">2026-12-09</time>
+            </div>
+        
+
+        
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <time class="article-time--reading">
+                    5 minute read
+                </time>
+            </div>
+        
+    </footer>
+    
+
+    
+        <footer class="article-translations">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 5h7" />
+  <path d="M9 3v2c0 4.418 -2.239 8 -5 8" />
+  <path d="M5 9c-.003 2.144 2.952 3.908 6.7 4" />
+  <path d="M12 20l4 -9l4 9" />
+  <path d="M19.1 18h-6.2" />
+</svg>
+
+
+
+            <div>
+                
+                    <a href="https://gowinder.work/specbooklog-browser-spec-parser-diff/" class="link">简体中文</a>
+                
+            </div>
+        </footer>
+    
+</div>
+
+</header>
+
+
+    <section class="article-content">
+    
+    
+    <h2 id="first-what-this-is">First, what this is
+</h2><p><a class="link" href="https://specbooklog.com"  target="_blank" rel="noopener"
+    >SpecBookLog</a> is a browser-local tool I built: drag a CSI MasterFormat spec book PDF in, get a submittal log out. There is no upload, because these files usually sit under NDAs and records-management rules, and a lot of buyers can&rsquo;t clear the question &ldquo;may this leave our network&rdquo; at all.</p>
+<p>I used three public samples: California DGS&rsquo;s master spec at 255 pages, Missouri OA&rsquo;s spec book at 173 pages, and a twenty-chapter UFGS compilation at 948 pages — 1,376 pages total. Every number below comes from those three. Where I haven&rsquo;t measured something, I say so.</p>
+<h2 id="the-first-thing-i-cut-wasnt-a-feature-it-was-another-worker">The first thing I cut wasn&rsquo;t a feature, it was another worker
+</h2><p>On a different product I removed pdfjs from the dependencies entirely and wrote my own content-stream extractor. Here it&rsquo;s the other way around: <code>pdfjs-dist</code> has to stay. Spec book layout is too hostile, and hand-rolling a parser against this text isn&rsquo;t a trade I&rsquo;d take twice.</p>
+<p>But pdf.js spawns a nested worker by default. That&rsquo;s another 1.2 MB to download, and it means opening a hole in the tool page&rsquo;s <code>connect-src 'none'</code> CSP. So I installed the worker inside the worker I already have: import the worker module directly and attach it to <code>globalThis.pdfjsWorker</code>. pdf.js checks that global first and never reads <code>workerSrc</code> if it&rsquo;s there. Extra network requests: zero.</p>
+<p>The second cut is concurrency. I hard-coded <code>concurrency = 1</code> in the Web Worker — a serial queue, no exceptions. The reasoning is simple: parsing two 100 MB spec books at once in one tab is the textbook way to run that tab out of memory. <code>ArrayBuffer</code>s move over a transfer list, never a second copy, and the caller&rsquo;s buffer gets <code>slice()</code>d first so it isn&rsquo;t detached underneath the caller.</p>
+<p>I didn&rsquo;t even pull in a library for xlsx export. Procore wants 21 columns, and section numbers like <code>03 30 00</code> have to keep their leading zeros and stay text, so I build the OOXML with <code>TextEncoder</code> and pack it as PKZIP myself. What that saves isn&rsquo;t just bundle weight. It&rsquo;s not having to re-audit whether some dependency quietly phones home.</p>
+<h2 id="9970-is-a-page-read-back-rate-not-accuracy">99.70% is a page read-back rate, not accuracy
+</h2><p>Weighted across 1,376 pages, page read-back is 99.70%. That number is very easy to read as &ldquo;99.7% parsing accuracy.&rdquo; It isn&rsquo;t.</p>
+<p>What it means is mechanical: every extracted submittal records its <code>source_page</code>, and after the run I go back to that page&rsquo;s text and check whether the quoted passage is actually there. The 948-page book lands at 99.59%; the 255- and 173-page books are both 100.00%. The 173-page book has 4 low-text pages, which I label as possible scans rather than guessing what they are.</p>
+<p>Whether the output is genuinely right only a human can say. On a 36-row sampled audit, precision was 96.77% with QA off and dropped to 83.33% with QA on — which is exactly why it defaults to off, with the excluded count printed on screen. For recall, six hand-labelled sections came back 81/81, but that&rsquo;s a spot check, not a claim about 1,376 pages. Page counts, entry counts, and the two QA modes side by side are all on the <a class="link" href="https://specbooklog.com/benchmarks/csi-spec-book-parser-benchmark"  target="_blank" rel="noopener"
+    >CSI spec book parser benchmark page</a>; I didn&rsquo;t round any of it into a nicer sentence.</p>
+<h2 id="279-false-deletions-and-i-didnt-touch-the-algorithm">279 false deletions, and I didn&rsquo;t touch the algorithm
+</h2><p>The addendum diff is the part I&rsquo;m both proudest of and most embarrassed by.</p>
+<p>Take <code>T2505-01</code>, a 797-page spec book whose Addendum 5 is a 7-page packet reprinting exactly one section, <code>00 41 13</code>. I compared that packet against the whole book under the default &ldquo;full-book replacement&rdquo; scope: every section the packet never mentions reads as deleted. 279 REMOVED rows, not one of them real.</p>
+<p>The bug wasn&rsquo;t in the diff algorithm. It was in the scope assumption. The same mistake on three more books produced 165, 141, and 86 rows, identical in shape. Switching to an &ldquo;overlapping sections only&rdquo; scope — sections not reprinted in the packet are out of scope, they go to <code>skippedSections</code> and are never reported as REMOVED — took all four to zero at once. The fix was changing a default, not the parser.</p>
+<p>Two things I deliberately don&rsquo;t do. When a section&rsquo;s title line won&rsquo;t parse, that section silently drops out of the comparison; I&rsquo;d rather under-report than invent. And when a title typo gets corrected, it reads as one ADDED plus one REMOVED, because I didn&rsquo;t add fuzzy matching to paper over it. Fuzzy matching there silently merges two different submittals into one row, and nobody ever catches that.</p>
+<h2 id="948-pages-in-a-browser-tab-and-safari-went-blank-first">948 pages in a browser tab, and Safari went blank first
+</h2><p>Same 948-page UFGS compilation: 1.97 seconds in the engine alone. Inside a Chromium tab, parsing and rendering as it goes, 11.7 to 29.0 seconds. Five to eighteen times the engine, and all of the difference is DOM.</p>
+<p>Five real machines: macOS Chrome 158 at 1.60 s, Safari 27.0.1 at 2.29 s, Firefox 160 at 3.02 s, Edge 158 on Windows 11 ARM at 2.02 s, Chrome 157 on Ubuntu 24.04 at 2.17 s.</p>
+<p>But Safari failed its first round. Flip pages quickly and the screen showed yellow highlights over empty white — the virtual list mounted the next page before the previous one had finished painting. The fix was a serial double buffer: finish and release the current page, then mount the next. Second round, 24 rapid page turns, <code>yellowOnlyClicks = 0</code>. That&rsquo;s when I let myself call it passed.</p>
+<p>The outstanding debts, in my own words: there is still no hard file-size cap in the code, peak memory is unmeasured, and a real two-revision whole-book addendum comparison hasn&rsquo;t been run. The original acceptance output lived in a temp directory that no longer exists, so all the repo holds is the conclusion matrix — nobody gets to claim I have screenshots.</p>
+<h2 id="last-thing">Last thing
+</h2><p>Of all these numbers, the expensive lesson wasn&rsquo;t the 99.70% and it wasn&rsquo;t the Safari blank screen. It was that I once believed comparing a whole book against a 7-page packet was the &ldquo;more thorough&rdquo; approach. Thorough and correct have no exchange rate. More thorough just means you&rsquo;re wrong more neatly.</p>
+<p>When was the last time someone proved your most comprehensive-looking reconciliation was actually right?</p>
+
+</section>
+
+
+    <footer class="article-footer">
+    
+
+    </footer>
+
+
+    
+</article>
+
+    
+
+    
+
+     
+    
+        
+    <script src="https://utteranc.es/client.js" 
+        repo="gowinder/hugo-comment"
+        issue-term="pathname"
+        
+        crossorigin="anonymous"
+        async
+        >
+</script>
+
+<style>
+    .utterances {
+        max-width: unset;
+    }
+</style>
+
+<script>
+    let utterancesLoaded = false;
+
+    function setUtterancesTheme(theme) {
+        let utterances = document.querySelector('.utterances iframe');
+        if (utterances) {
+            utterances.contentWindow.postMessage(
+                {
+                    type: 'set-theme',
+                    theme: `github-${theme}`
+                },
+                'https://utteranc.es'
+            );
+        }
+    }
+
+    addEventListener('message', event => {
+        if (event.origin !== 'https://utteranc.es') return;
+
+        
+        utterancesLoaded = true;
+        setUtterancesTheme(document.documentElement.dataset.scheme)
+    });
+
+    window.addEventListener('onColorSchemeChange', (e) => {
+        if (!utterancesLoaded) return;
+        setUtterancesTheme(e.detail)
+    })
+</script>
+
+
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+            2019 - 
+        
+        2026 gowinder&#39;s Blog
+    </section>
+    
+    <section class="powerby">
+        Built with <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> <br />
+        Theme <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.31.0">Stack</a></b> designed by <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a><br />v1.0.0
+    </section>
+</footer>
+
+
+    
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    
+    <div class="pswp__bg"></div>
+
+    
+    <div class="pswp__scroll-wrap">
+
+        
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                
+                
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js"integrity="sha256-ePwmChbbvXbsO02lbM3HoHbSHTHFAeChekF1xKJdleo="crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js"integrity="sha256-UKkzOn/w1mBxRmLLGrSeyB4e1xbrp4xylgAWb3M42pU="crossorigin="anonymous"
+                defer
+                >
+            </script><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css"crossorigin="anonymous"
+            ><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css"crossorigin="anonymous"
+            >
+
+            </main>
+        </div>
+        <script 
+                src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
+                
+                >
+            </script><script type="text/javascript" src="/ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>

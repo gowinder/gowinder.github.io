@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="TagLint checks and repairs PDF/UA in your browser, and nothing you drop into it ever leaves your machine. The hard part turned out not to be the repair, but earning the right to overwrite the original. This is why pdfjs-dist got deleted, why a failed read-back returns your bytes untouched, and why three sets of benchmark numbers never get mixed.">
+<meta name="keywords" content="PDF/UA, browser-local processing, PDF accessibility, Matterhorn, indie development"><title>The Hard Part of Fixing a PDF in the Browser Isn&#39;t the Fix. It&#39;s Daring to Write the File Back. - gowinder&#39;s Blog</title>
+
+<link rel='canonical' href='https://gowinder.work/en/taglint-browser-pdf-remediation/'>
+
+<link rel="stylesheet" href="/scss/style.min.663803bebe609202d5b39d848f2d7c2dc8b598a2d879efa079fa88893d29c49c.css"><meta property='og:title' content="The Hard Part of Fixing a PDF in the Browser Isn't the Fix. It's Daring to Write the File Back. - gowinder's Blog">
+<meta property='og:description' content="TagLint checks and repairs PDF/UA in your browser, and nothing you drop into it ever leaves your machine. The hard part turned out not to be the repair, but earning the right to overwrite the original. This is why pdfjs-dist got deleted, why a failed read-back returns your bytes untouched, and why three sets of benchmark numbers never get mixed.">
+<meta property='og:url' content='https://gowinder.work/en/taglint-browser-pdf-remediation/'>
+<meta property='og:site_name' content='gowinder&#39;s Blog'>
+<meta property='og:type' content='article'><meta property='article:section' content='Posts' /><meta property='article:published_time' content='2026-12-08T09:00:00&#43;08:00'/><meta property='article:modified_time' content='2026-12-08T09:00:00&#43;08:00'/><meta property='og:image' content='https://gowinder.work/images/avatar.png' />
+<meta name="twitter:title" content="The Hard Part of Fixing a PDF in the Browser Isn't the Fix. It's Daring to Write the File Back. - gowinder's Blog">
+<meta name="twitter:description" content="TagLint checks and repairs PDF/UA in your browser, and nothing you drop into it ever leaves your machine. The hard part turned out not to be the repair, but earning the right to overwrite the original. This is why pdfjs-dist got deleted, why a failed read-back returns your bytes untouched, and why three sets of benchmark numbers never get mixed."><meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content='https://gowinder.work/images/avatar.png' /><link rel="alternate" type="text/plain" href="https://gowinder.work/en/taglint-browser-pdf-remediation/index.md">
+    <link rel="shortcut icon" href="/favicon.ico" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Bin Zhu","url":"https://github.com/gowinder"},"dateModified":"2026-12-08T09:00:00+08:00","datePublished":"2026-12-08T09:00:00+08:00","description":"TagLint checks and repairs PDF/UA in your browser, and nothing you drop into it ever leaves your machine. The hard part turned out not to be the repair, but earning the right to overwrite the original. This is why pdfjs-dist got deleted, why a failed read-back returns your bytes untouched, and why three sets of benchmark numbers never get mixed.","genre":"posts","headline":"The Hard Part of Fixing a PDF in the Browser Isn't the Fix. It's Daring to Write the File Back.","image":"https://gowinder.work/images/avatar.png","inLanguage":"en","mainEntityOfPage":{"@id":"https://gowinder.work/en/taglint-browser-pdf-remediation/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://gowinder.work/images/avatar.png"},"name":"gowinder's Blog","url":"https://gowinder.work/"},"url":"https://gowinder.work/en/taglint-browser-pdf-remediation/","wordCount":1291}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://gowinder.work/","name":"gowinder's Blog","position":1},{"@type":"ListItem","item":"https://gowinder.work/en/posts/","name":"Posts","position":2},{"@type":"ListItem","item":"https://gowinder.work/en/taglint-browser-pdf-remediation/","name":"The Hard Part of Fixing a PDF in the Browser Isn't the Fix. It's Daring to Write the File Back.","position":3}]}</script>
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="Toggle Menu">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        
+            
+            <figure class="site-avatar">
+                <a href="/en/">
+                
+                    
+                    
+                    
+                        
+                        <img src="/images/avatar_hu_48ba0caa0b985179.png" width="300"
+                            height="318" class="site-logo" loading="lazy" alt="Avatar">
+                    
+                
+                </a>
+                
+            </figure>
+            
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/en">gowinder&#39;s Blog</a></h1>
+            <h2 class="site-description">Life, coding, tinkering, and everything else.</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='mailto:gowinder@hotmail.com'
+                        target="_blank"
+                        title="Email"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-messages" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M21 14l-3 -3h-7a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1h9a1 1 0 0 1 1 1v10" />
+  <path d="M14 15v2a1 1 0 0 1 -1 1h-7l-3 3v-10a1 1 0 0 1 1 -1h2" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://github.com/gowinder'
+                        target="_blank"
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='/en/index.xml'
+                        target="_blank"
+                        title="RSS"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-rss" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="5" cy="19" r="1" />
+  <path d="M4 4a16 16 0 0 1 16 16" />
+  <path d="M4 11a9 9 0 0 1 9 9" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/en/posts/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>Posts</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/en/tags/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11 3L20 12a1.5 1.5 0 0 1 0 2L14 20a1.5 1.5 0 0 1 -2 0L3 11v-4a4 4 0 0 1 4 -4h4" />
+  <circle cx="9" cy="9" r="2" />
+</svg>
+
+
+
+                
+                <span>Tags</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/en/categories/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+                
+                <span>Categories</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/en/about/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+                
+                <span>About</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/en/privacy/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-shield" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3" />
+</svg>
+
+                
+                <span>Privacy</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/en/contact/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-messages" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M21 14l-3 -3h-7a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1h9a1 1 0 0 1 1 1v10" />
+  <path d="M14 15v2a1 1 0 0 1 -1 1h-7l-3 3v-10a1 1 0 0 1 1 -1h2" />
+</svg>
+
+
+
+                
+                <span>Contact</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/en/projects/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-infinity" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M9.828 9.172a4 4 0 1 0 0 5.656 a10 10 0 0 0 2.172 -2.828a10 10 0 0 1 2.172 -2.828 a4 4 0 1 1 0 5.656a10 10 0 0 1 -2.172 -2.828a10 10 0 0 0 -2.172 -2.828" />
+</svg>
+
+
+
+                
+                <span>Projects</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='https://github.com/gowinder' target="_blank">
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                
+                <span>GitHub</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+                    
+                        <li id="i18n-switch">  
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 5h7" />
+  <path d="M9 3v2c0 4.418 -2.239 8 -5 8" />
+  <path d="M5 9c-.003 2.144 2.952 3.908 6.7 4" />
+  <path d="M12 20l4 -9l4 9" />
+  <path d="M19.1 18h-6.2" />
+</svg>
+
+
+
+                            <select name="language" title="language" onchange="window.location.href = this.selectedOptions[0].value">
+                                
+                                    <option value="https://gowinder.work/en/" selected>English</option>
+                                
+                                    <option value="https://gowinder.work/" >简体中文</option>
+                                
+                            </select>
+                        </li>
+                    
+                
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>Dark Mode</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">Table of contents</h2>
+        
+        <div class="widget--toc">
+            <nav id="TableOfContents">
+  <ol>
+    <li><a href="#starting-point-i-deleted-pdfjs-dist-from-the-dependency-list">Starting point: I deleted pdfjs-dist from the dependency list</a></li>
+    <li><a href="#i-dont-trust-my-own-output">I don&rsquo;t trust my own output</a></li>
+    <li><a href="#three-kinds-of-files-i-refuse-to-touch">Three kinds of files I refuse to touch</a></li>
+    <li><a href="#i-deliberately-built-only-the-first-half">I deliberately built only the first half</a></li>
+    <li><a href="#three-sets-of-numbers-deliberately-kept-apart">Three sets of numbers, deliberately kept apart</a></li>
+    <li><a href="#last-thing">Last thing</a></li>
+  </ol>
+</nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    
+
+
+
+<header class="article-header">
+
+    
+
+
+
+
+
+
+    
+
+
+<div class="article-details">
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/en/taglint-browser-pdf-remediation/">The Hard Part of Fixing a PDF in the Browser Isn&#39;t the Fix. It&#39;s Daring to Write the File Back.</a>
+        </h2>
+    
+        
+        <h3 class="article-subtitle">
+            TagLint checks and repairs PDF/UA in your browser, and nothing you drop into it ever leaves your machine. The hard part turned out not to be the repair, but earning the right to overwrite the original. This is why pdfjs-dist got deleted, why a failed read-back returns your bytes untouched, and why three sets of benchmark numbers never get mixed.
+        </h3>
+        
+    </div>
+
+    
+    
+    
+    
+    <footer class="article-time">
+        
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published">2026-12-08</time>
+            </div>
+        
+
+        
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <time class="article-time--reading">
+                    7 minute read
+                </time>
+            </div>
+        
+    </footer>
+    
+
+    
+        <footer class="article-translations">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 5h7" />
+  <path d="M9 3v2c0 4.418 -2.239 8 -5 8" />
+  <path d="M5 9c-.003 2.144 2.952 3.908 6.7 4" />
+  <path d="M12 20l4 -9l4 9" />
+  <path d="M19.1 18h-6.2" />
+</svg>
+
+
+
+            <div>
+                
+                    <a href="https://gowinder.work/taglint-browser-pdf-remediation/" class="link">简体中文</a>
+                
+            </div>
+        </footer>
+    
+</div>
+
+</header>
+
+
+    <section class="article-content">
+    
+    
+    <h2 id="starting-point-i-deleted-pdfjs-dist-from-the-dependency-list">Starting point: I deleted pdfjs-dist from the dependency list
+</h2><p><a class="link" href="https://taglint.com"  target="_blank" rel="noopener"
+    >TagLint</a> is a PDF accessibility checker that runs entirely in the browser. Drop a PDF in, it tells you which PDF/UA items the file still fails, fixes the ones it can, and writes the finished bytes back to your own disk. Nothing you feed it ever touches a server of mine.</p>
+<p>The counterintuitive consequence of that positioning is that pdfjs-dist is not in my dependencies. Almost everyone who works with PDFs has the same reflex: start with pdf.js. It renders, it extracts text, it makes thumbnails.</p>
+<p>But I didn&rsquo;t want rendering. I wanted a deterministic rewrite. A rendering layer hands me pixels and internal state I can&rsquo;t fully see. I wanted the content stream, a few dictionary entries, and every other byte going back out unchanged. So what&rsquo;s left in my dependency list is pdf-lib and fflate, plus a content-stream extractor I wrote myself. No canvas, no extra megabyte of worker to download.</p>
+<p>The cost is obvious: I can&rsquo;t see the page. I&rsquo;ll never tell you &ldquo;the reading order in this table looks wrong&rdquo; — only which node in the structure tree is missing what. I accept that trade, because when the repair happens in a browser, the most expensive thing was never compute. It&rsquo;s whether you dare write the result back to a user&rsquo;s disk.</p>
+<h2 id="i-dont-trust-my-own-output">I don&rsquo;t trust my own output
+</h2><p>That sentence is the hardest constraint in the whole product.</p>
+<p>When a repair finishes, the file always &ldquo;looks right&rdquo; in memory. But &ldquo;looks right&rdquo; means nothing at the moment of the write: write it wrong and the original is gone, and there&rsquo;s no server-side copy to roll back to, because there&rsquo;s no server. So I did two things.</p>
+<p>First, after every rewrite, the engine silently reads its own output back. It re-parses the bytes it just produced and checks the claims one by one — did the things I said I fixed actually get fixed, is the page count right, does the structure tree still connect. No progress bar, no animation. The user never sees it.</p>
+<p>Second, if that read-back fails, the output is discarded and the original bytes are handed back untouched, with one line on screen: <code>Verification failed — original preserved</code>. Not &ldquo;partially successful.&rdquo; Not &ldquo;repaired with warnings.&rdquo; The repair did not happen. I would rather a user think the tool didn&rsquo;t help than have them discover three days later that the file won&rsquo;t open and the original is already overwritten.</p>
+<p>Cross-browser writing is the same instinct extended. On Chromium it uses the File System Access API: pick a directory, and files go into <code>remediated/</code> serially at O(1) memory, repaired and dropped as we go. Safari and Firefox have no such API, so it degrades to a streaming, split-volume ZIP: at most 50 files or 150 MB per volume, whichever comes first, each volume&rsquo;s object URL revoked before the next. It sounds clumsy, and that&rsquo;s the point: damage has a ceiling of one volume.</p>
+<p>There&rsquo;s also a trap you&rsquo;ll hit: case-insensitive filesystems. A <code>CON.pdf</code> in the batch goes out as <code>_CON.pdf</code>. A <code>report.pdf</code> collision becomes <code>report (2).pdf</code>. Skip it in the ledger and the user comes back next morning asking where their file went.</p>
+<h2 id="three-kinds-of-files-i-refuse-to-touch">Three kinds of files I refuse to touch
+</h2><p>The line is firm. Scanned documents, encrypted or signed files, and complex multi-column merged tables are always skipped, byte-for-byte preserved, and flagged with the reason.</p>
+<p>The reason isn&rsquo;t that it&rsquo;s impossible. It&rsquo;s that doing it wrong is worse than not doing it. Repairing a scan means OCR and reflow, which is no longer fixing a PDF — it&rsquo;s producing a new document. An encrypted or signed file breaks the moment you change one byte, and the user is the one who submits that file somewhere and eats the consequence when the signature turns out dead. Reflowing merged tables is a bottomless pit; I&rsquo;ve seen too many tools ship a file whose element order is technically correct and whose reading experience is nonsense.</p>
+<p>So I don&rsquo;t do best effort. I do an explicit refusal. Skipping isn&rsquo;t failure; it&rsquo;s me telling you this one I can&rsquo;t do, and your original is still there. The feature list ends up narrower than my competitors&rsquo;, and everything I cut is everything I can&rsquo;t stand behind.</p>
+<h2 id="i-deliberately-built-only-the-first-half">I deliberately built only the first half
+</h2><p>The industry standard for accessible PDFs is Matterhorn 1.1: 31 checkpoints, 136 failure conditions. Split apart, those 136 are 87 machine-testable, 47 that require human judgment, and 2 that the spec itself leaves without a test procedure.</p>
+<p>TagLint currently covers 18 machine checks, 9 of which can autofix, plus 2 advisory checks that also write automatically. The rest have to be completed by a human in the workbench — writing <code>/Alt</code> for a figure, setting <code>/Scope</code> on a header cell. The 47-item official manual checklist is a tickable ledger too; the exported CSV carries input and output SHA-256, the verdict, and the reviewer.</p>
+<p>In other words, this is the first half of a two-stage workflow. The first stage is triage plus batch machine repair. The second is final verification in PAC 2026 or veraPDF, plus human review. I have never written &ldquo;one click, 100% compliant&rdquo; on the site, and I never will. Any tool that claims it is either lying to you, or the &ldquo;compliance&rdquo; it means isn&rsquo;t the compliance you need. The second case is more common.</p>
+<p>The <a class="link" href="https://taglint.com/benchmarks/pdf-ua-checker-comparison"  target="_blank" rel="noopener"
+    >PDF/UA checker comparison page</a> lays out which layer owns what, including exactly which 18 checks are covered. Stating your coverage clearly prevents more support arguments than two extra checks ever will.</p>
+<h2 id="three-sets-of-numbers-deliberately-kept-apart">Three sets of numbers, deliberately kept apart
+</h2><p>I have three sets of measurements. They are not interchangeable, and I never blend them.</p>
+<p>The first: 20 synthetic fixtures, 201 pages, 7 serial runs, median 11.77 <strong>milliseconds</strong>, range 9.82 to 17.48 ms. Yes, milliseconds. This measures the engine&rsquo;s deterministic rewrite, with no rendering and no UI, on one reference machine, December 7, 2026, with nothing running in parallel.</p>
+<p>The second: a real browser load test, 20 mixed PDFs, 203 pages, serial scan in 36 milliseconds, 17 files ready and 3 auto-skipped (one each: signed, scanned, complex merged table). After the batch repair, findings dropped from 162 to 27, and all 17 passed read-back verification. This one is end to end, including triage and disk writes.</p>
+<p>The third: the POC reference implementation from the validation phase, on a 226-page real document, in 1.14 seconds. It&rsquo;s a different baseline — bigger, more realistic samples — but it isn&rsquo;t the same measurement as either of the above. Converting it into a per-page time for the 201-page fixture is wrong.</p>
+<p>On real hardware, five combinations are verified: Edge 158 on Windows 11 ARM, Chrome 158 / Firefox 161 / Safari 27 on macOS, and Chrome 157 and 158 on Ubuntu 24.04. Untested combinations get no badge. A blank cell is a lot cheaper than a false one.</p>
+<h2 id="last-thing">Last thing
+</h2><p>Before building this, I assumed the hard part was parsing PDFs. Afterwards I learned it&rsquo;s deciding when not to act. Fixing something is a capability; saying &ldquo;I can&rsquo;t fix this one, here&rsquo;s your original back&rdquo; is discipline — and here, discipline is the scarcer of the two.</p>
+<p>I still can&rsquo;t tell you the line is drawn in the right place. Skipping three file types, covering only 18 checks, handing final verification to someone else — that&rsquo;s throwing away half of a very sellable &ldquo;one-click compliance&rdquo; story on purpose. But every time I see <code>Verification failed — original preserved</code>, I think the trade was worth it.</p>
+<p>If a tool promised to make your PDF 100% compliant in one click, would your first reaction be relief — or would you want to know what makes it so sure?</p>
+
+</section>
+
+
+    <footer class="article-footer">
+    
+
+    </footer>
+
+
+    
+</article>
+
+    
+
+    
+
+     
+    
+        
+    <script src="https://utteranc.es/client.js" 
+        repo="gowinder/hugo-comment"
+        issue-term="pathname"
+        
+        crossorigin="anonymous"
+        async
+        >
+</script>
+
+<style>
+    .utterances {
+        max-width: unset;
+    }
+</style>
+
+<script>
+    let utterancesLoaded = false;
+
+    function setUtterancesTheme(theme) {
+        let utterances = document.querySelector('.utterances iframe');
+        if (utterances) {
+            utterances.contentWindow.postMessage(
+                {
+                    type: 'set-theme',
+                    theme: `github-${theme}`
+                },
+                'https://utteranc.es'
+            );
+        }
+    }
+
+    addEventListener('message', event => {
+        if (event.origin !== 'https://utteranc.es') return;
+
+        
+        utterancesLoaded = true;
+        setUtterancesTheme(document.documentElement.dataset.scheme)
+    });
+
+    window.addEventListener('onColorSchemeChange', (e) => {
+        if (!utterancesLoaded) return;
+        setUtterancesTheme(e.detail)
+    })
+</script>
+
+
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+            2019 - 
+        
+        2026 gowinder&#39;s Blog
+    </section>
+    
+    <section class="powerby">
+        Built with <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> <br />
+        Theme <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.31.0">Stack</a></b> designed by <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a><br />v1.0.0
+    </section>
+</footer>
+
+
+    
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    
+    <div class="pswp__bg"></div>
+
+    
+    <div class="pswp__scroll-wrap">
+
+        
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                
+                
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js"integrity="sha256-ePwmChbbvXbsO02lbM3HoHbSHTHFAeChekF1xKJdleo="crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js"integrity="sha256-UKkzOn/w1mBxRmLLGrSeyB4e1xbrp4xylgAWb3M42pU="crossorigin="anonymous"
+                defer
+                >
+            </script><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css"crossorigin="anonymous"
+            ><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css"crossorigin="anonymous"
+            >
+
+            </main>
+        </div>
+        <script 
+                src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
+                
+                >
+            </script><script type="text/javascript" src="/ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>

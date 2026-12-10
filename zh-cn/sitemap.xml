@@ -3,7 +3,7 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://gowinder.work/</loc>
-    <lastmod>2026-11-30T09:00:00+08:00</lastmod>
+    <lastmod>2026-12-10T09:00:00+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
     <xhtml:link
@@ -18,7 +18,7 @@
                 />
   </url><url>
     <loc>https://gowinder.work/posts/</loc>
-    <lastmod>2026-11-30T09:00:00+08:00</lastmod>
+    <lastmod>2026-12-10T09:00:00+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
     <xhtml:link
@@ -30,6 +30,51 @@
                 rel="alternate"
                 hreflang="zh-CN"
                 href="https://gowinder.work/posts/"
+                />
+  </url><url>
+    <loc>https://gowinder.work/helpferry-migration-undo-first/</loc>
+    <lastmod>2026-12-10T09:00:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://gowinder.work/en/helpferry-migration-undo-first/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-CN"
+                href="https://gowinder.work/helpferry-migration-undo-first/"
+                />
+  </url><url>
+    <loc>https://gowinder.work/specbooklog-browser-spec-parser-diff/</loc>
+    <lastmod>2026-12-09T09:00:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://gowinder.work/en/specbooklog-browser-spec-parser-diff/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-CN"
+                href="https://gowinder.work/specbooklog-browser-spec-parser-diff/"
+                />
+  </url><url>
+    <loc>https://gowinder.work/taglint-browser-pdf-remediation/</loc>
+    <lastmod>2026-12-08T09:00:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://gowinder.work/en/taglint-browser-pdf-remediation/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-CN"
+                href="https://gowinder.work/taglint-browser-pdf-remediation/"
                 />
   </url><url>
     <loc>https://gowinder.work/urlchart-legacy-charts-clone/</loc>

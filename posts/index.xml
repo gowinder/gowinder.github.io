@@ -6,7 +6,38 @@
         <description>Recent content in 所有文章 on gowinder个人博客</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-CN</language>
-        <lastBuildDate>Mon, 30 Nov 2026 09:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/posts/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Thu, 10 Dec 2026 09:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/posts/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>做迁移工具，我先把撤销按钮写完了：HelpFerry 导入器实录</title>
+        <link>https://gowinder.work/helpferry-migration-undo-first/</link>
+        <pubDate>Thu, 10 Dec 2026 09:00:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/helpferry-migration-undo-first/</guid>
+        <description>&lt;h2 id=&#34;先说这是个什么&#34;&gt;先说这是个什么
+&lt;/h2&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://helpferry.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;HelpFerry&lt;/a&gt; 是我做的一个帮助中心产品，卖点不是编辑器多漂亮，是它真能把你旧系统里的东西搬过来。技术栈一句话讲完：Cloudflare Workers 加 Hono，数据在 D1，图片在 R2，后台和营销页都是 Worker 里直接渲染出来的 HTML，没有前端框架。整套搬家流程写在&lt;a class=&#34;link&#34; href=&#34;https://helpferry.com/migration&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;帮助中心迁移流程&lt;/a&gt;里。&lt;/p&gt;</description>
+        </item>
+        <item>
+        <title>把 948 页施工规范书塞进一个标签页：Safari 先翻车，279 条假删除是我自己写的</title>
+        <link>https://gowinder.work/specbooklog-browser-spec-parser-diff/</link>
+        <pubDate>Wed, 09 Dec 2026 09:00:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/specbooklog-browser-spec-parser-diff/</guid>
+        <description>&lt;h2 id=&#34;先说这是个什么&#34;&gt;先说这是个什么
+&lt;/h2&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://specbooklog.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;SpecBookLog&lt;/a&gt; 是我做的一个纯浏览器工具：把 CSI MasterFormat 的施工规范书 PDF 拖进去，直接吐出 submittal log。不做上传，因为这类文件通常压在 NDA 和记录管理要求底下，客户连&amp;quot;能不能传到你的服务器&amp;quot;这一关都过不去。&lt;/p&gt;</description>
+        </item>
+        <item>
+        <title>在浏览器里改 PDF，最难的从来不是修，是敢不敢把文件写回你的硬盘</title>
+        <link>https://gowinder.work/taglint-browser-pdf-remediation/</link>
+        <pubDate>Tue, 08 Dec 2026 09:00:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/taglint-browser-pdf-remediation/</guid>
+        <description>&lt;h2 id=&#34;起点我把-pdfjs-dist-从依赖里删了&#34;&gt;起点：我把 pdfjs-dist 从依赖里删了
+&lt;/h2&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://taglint.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;TagLint&lt;/a&gt; 是一个在浏览器里跑的 PDF 无障碍检查器：拖一份 PDF 进去，它告诉你这份文件离 PDF/UA 还差哪些项，能修的当场修掉，修完的字节直接从你本机写回去，全程没有一个字节经过我的服务器。&lt;/p&gt;</description>
+        </item>
+        <item>
         <title>我克隆了一个做了十年的小产品，然后发现楔子是假的</title>
         <link>https://gowinder.work/urlchart-legacy-charts-clone/</link>
         <pubDate>Mon, 30 Nov 2026 09:00:00 +0800</pubDate>
@@ -73,34 +104,6 @@
         <guid>https://gowinder.work/batch-rename-from-excel-csv/</guid>
         <description>&lt;h1 id=&#34;用-excel-或-csv-批量重命名文件三种能落地的做法&#34;&gt;用 Excel 或 CSV 批量重命名文件：三种能落地的做法
 &lt;/h1&gt;&lt;p&gt;整理照片、扫描件、课程视频、发票的时候，最常见的处境是：&lt;strong&gt;你手上已经有一张表了&lt;/strong&gt;——A 列是现在的文件名，B 列是你想要的文件名，可能还有 C 列是拍摄日期、D 列是客户编号。真正的问题不是&amp;quot;怎么想出新名字&amp;quot;，而是&amp;quot;这张表怎么变成磁盘上的实际改名&amp;quot;。&lt;/p&gt;</description>
-        </item>
-        <item>
-        <title>两个小站上线了：一个古英语词典，一个批量重命名工具</title>
-        <link>https://gowinder.work/two-small-sites/</link>
-        <pubDate>Wed, 28 Oct 2026 14:30:00 +0800</pubDate>
-        
-        <guid>https://gowinder.work/two-small-sites/</guid>
-        <description>&lt;h1 id=&#34;两个小站上线了一个古英语词典一个批量重命名工具&#34;&gt;两个小站上线了：一个古英语词典，一个批量重命名工具
-&lt;/h1&gt;&lt;p&gt;我一直想验证一个问题：一个人、零预算、不投广告，能不能靠&amp;quot;把一个很窄的需求做到底&amp;quot;做出点东西。&lt;/p&gt;
-&lt;p&gt;与其想，不如做两个出来看看。这两个站方向完全不同，一个是纯内容站，一个是纯工具站，正好可以当一对对照组。&lt;/p&gt;</description>
-        </item>
-        <item>
-        <title>使用nestjs&#43;honojs&#43;drizzle&#43;shadcnui开发部署在cloudflare pages上的web app</title>
-        <link>https://gowinder.work/nextjs-honojs-shadcnui-drizzle-cloudflare-pages/</link>
-        <pubDate>Mon, 26 Aug 2024 00:00:06 +0800</pubDate>
-        
-        <guid>https://gowinder.work/nextjs-honojs-shadcnui-drizzle-cloudflare-pages/</guid>
-        <description>&lt;h1 id=&#34;使用-nestjshonojsdrizzleshadcnui-开发部署在-cloudflare-pages-上的-web-app&#34;&gt;使用 nestjs+honojs+drizzle+shadcnui 开发部署在 cloudflare pages 上的 web app
-&lt;/h1&gt;&lt;p&gt;最近一段时间,一直在撸 cloudflare 的羊毛, workers, pages 都有. 经过几个小项目的折腾, 读过了开始的摸索期, 现在分享一下使用这几个开源库,快速开发一个部署在&lt;code&gt;Cloudflare Pages&lt;/code&gt;上的&lt;code&gt;Web App&lt;/code&gt;的过程.&lt;/p&gt;</description>
-        </item>
-        <item>
-        <title>useQuery直接使用honojs client报错: TypeError: Cannot read properties of undefined (reading &#39;replace&#39;)</title>
-        <link>https://gowinder.work/honojs-usequery-error/</link>
-        <pubDate>Thu, 06 Jun 2024 10:00:06 +0800</pubDate>
-        
-        <guid>https://gowinder.work/honojs-usequery-error/</guid>
-        <description>&lt;h1 id=&#34;usequery直接使用honojs-client报错-typeerror-cannot-read-properties-of-undefined-reading-replace&#34;&gt;useQuery直接使用honojs client报错: TypeError: Cannot read properties of undefined (reading &amp;lsquo;replace&amp;rsquo;)
-&lt;/h1&gt;&lt;p&gt;最近开发了一个项目, 使用&lt;code&gt;nextjs&lt;/code&gt;, &lt;code&gt;honojs&lt;/code&gt;, &lt;code&gt;drizzle-orm&lt;/code&gt;, 部署在&lt;code&gt;cloudflare pages&lt;/code&gt;上, 因为&lt;code&gt;honojs&lt;/code&gt;对于边缘计算比较友好,所以采用.&lt;/p&gt;</description>
         </item>
         
     </channel>

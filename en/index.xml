@@ -6,7 +6,40 @@
         <description>Recent content on gowinder&#39;s Blog</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>en</language>
-        <lastBuildDate>Mon, 30 Nov 2026 09:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/en/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Thu, 10 Dec 2026 09:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/en/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>I Built the Undo Button Before the Importer: Notes from HelpFerry</title>
+        <link>https://gowinder.work/en/helpferry-migration-undo-first/</link>
+        <pubDate>Thu, 10 Dec 2026 09:00:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/en/helpferry-migration-undo-first/</guid>
+        <description>&lt;h2 id=&#34;first-what-this-is&#34;&gt;First, what this is
+&lt;/h2&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://helpferry.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;HelpFerry&lt;/a&gt; is a help centre product I built, and the selling point is not a prettier editor — it is that it actually moves your stuff off the old system. The stack is one sentence: Cloudflare Workers with Hono, data in D1, images in R2, admin and marketing pages rendered as HTML inside the Worker, no frontend framework. The whole move, written out, is on the &lt;a class=&#34;link&#34; href=&#34;https://helpferry.com/migration&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;migration page&lt;/a&gt;.&lt;/p&gt;</description>
+        </item>
+        <item>
+        <title>Packing 948 Pages of Spec Books Into One Browser Tab: Safari Broke First, and the 279 False Deletions Were Mine</title>
+        <link>https://gowinder.work/en/specbooklog-browser-spec-parser-diff/</link>
+        <pubDate>Wed, 09 Dec 2026 09:00:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/en/specbooklog-browser-spec-parser-diff/</guid>
+        <description>&lt;h2 id=&#34;first-what-this-is&#34;&gt;First, what this is
+&lt;/h2&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://specbooklog.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;SpecBookLog&lt;/a&gt; is a browser-local tool I built: drag a CSI MasterFormat spec book PDF in, get a submittal log out. There is no upload, because these files usually sit under NDAs and records-management rules, and a lot of buyers can&amp;rsquo;t clear the question &amp;ldquo;may this leave our network&amp;rdquo; at all.&lt;/p&gt;
+&lt;p&gt;I used three public samples: California DGS&amp;rsquo;s master spec at 255 pages, Missouri OA&amp;rsquo;s spec book at 173 pages, and a twenty-chapter UFGS compilation at 948 pages — 1,376 pages total. Every number below comes from those three. Where I haven&amp;rsquo;t measured something, I say so.&lt;/p&gt;</description>
+        </item>
+        <item>
+        <title>The Hard Part of Fixing a PDF in the Browser Isn&#39;t the Fix. It&#39;s Daring to Write the File Back.</title>
+        <link>https://gowinder.work/en/taglint-browser-pdf-remediation/</link>
+        <pubDate>Tue, 08 Dec 2026 09:00:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/en/taglint-browser-pdf-remediation/</guid>
+        <description>&lt;h2 id=&#34;starting-point-i-deleted-pdfjs-dist-from-the-dependency-list&#34;&gt;Starting point: I deleted pdfjs-dist from the dependency list
+&lt;/h2&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://taglint.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;TagLint&lt;/a&gt; is a PDF accessibility checker that runs entirely in the browser. Drop a PDF in, it tells you which PDF/UA items the file still fails, fixes the ones it can, and writes the finished bytes back to your own disk. Nothing you feed it ever touches a server of mine.&lt;/p&gt;
+&lt;p&gt;The counterintuitive consequence of that positioning is that pdfjs-dist is not in my dependencies. Almost everyone who works with PDFs has the same reflex: start with pdf.js. It renders, it extracts text, it makes thumbnails.&lt;/p&gt;</description>
+        </item>
+        <item>
         <title>I Cloned a Ten-Year-Old Micro-Product, Then Found Out My Wedge Was Fake</title>
         <link>https://gowinder.work/en/urlchart-legacy-charts-clone/</link>
         <pubDate>Mon, 30 Nov 2026 09:00:00 +0800</pubDate>
@@ -82,34 +115,6 @@
         
         <guid>https://gowinder.work/en/agent-bridge/</guid>
         <description>&lt;p&gt;The last post was about the result file, how the coordinator and the executor hand work over. That setup works, but I skipped past a precondition at the time: the executor runs on my machine, so the human has to be at my machine too. Later I moved the heavy work back onto my own laptop, and that precondition turned into a daily problem — the work lives on the Mac, and I am often not in front of the Mac.&lt;/p&gt;</description>
-        </item>
-        <item>
-        <title>Grok Bot, Claude Code, and DeepSeek Harness: one result file that saves most of the tokens</title>
-        <link>https://gowinder.work/en/agent-handoff-result-file/</link>
-        <pubDate>Thu, 05 Nov 2026 15:00:00 +0800</pubDate>
-        
-        <guid>https://gowinder.work/en/agent-handoff-result-file/</guid>
-        <description>&lt;p&gt;I keep a handful of Grok bots across a few projects: a game, some small SEO sites, a few MCP tools of my own. They plan and schedule. The actual work, writing code, running tests, clicking through a browser, goes to two agents on my Mac: dsh in a sandbox, and Claude Code via &lt;code&gt;claude -p&lt;/code&gt;.&lt;/p&gt;
-&lt;p&gt;Heavy work on the laptop, coordination in the cloud. The seam between them was the problem. Bots bill by the token, and a long context is both expensive and dumber. The first version of the handoff was me copy-pasting: I would run dsh or Claude Code myself and paste the terminal output back into the chat. The delay was tolerable. The cost was not. That block of output sat in every later turn, and the bot would read logs and think and slowly lose track of what it had said ten minutes earlier.&lt;/p&gt;</description>
-        </item>
-        <item>
-        <title>Batch renaming files from an Excel or CSV list: three approaches that actually work</title>
-        <link>https://gowinder.work/en/batch-renaming-files-from-excel-csv/</link>
-        <pubDate>Sat, 31 Oct 2026 10:00:00 +0800</pubDate>
-        
-        <guid>https://gowinder.work/en/batch-renaming-files-from-excel-csv/</guid>
-        <description>&lt;h1 id=&#34;batch-renaming-files-from-an-excel-or-csv-list&#34;&gt;Batch renaming files from an Excel or CSV list
-&lt;/h1&gt;&lt;p&gt;If you are cleaning up photos, scans, lecture videos or invoices, the situation is usually the same: &lt;strong&gt;you already have a table&lt;/strong&gt;. Column A is the current filename, column B is what you want it to be, maybe column C is a capture date and D is a client code. The hard part is not inventing new names. It is turning that table into actual renames on disk.&lt;/p&gt;</description>
-        </item>
-        <item>
-        <title>Two small sites went live: an Old English dictionary and a batch renamer</title>
-        <link>https://gowinder.work/en/two-small-sites/</link>
-        <pubDate>Wed, 28 Oct 2026 14:30:00 +0800</pubDate>
-        
-        <guid>https://gowinder.work/en/two-small-sites/</guid>
-        <description>&lt;h1 id=&#34;two-small-sites-went-live-an-old-english-dictionary-and-a-batch-renamer&#34;&gt;Two small sites went live: an Old English dictionary and a batch renamer
-&lt;/h1&gt;&lt;p&gt;I wanted to test one question: can one person, with no budget and no ads, get anywhere by taking a very narrow need all the way to the end?&lt;/p&gt;
-&lt;p&gt;Rather than argue about it, I built two things. They sit at opposite ends of the spectrum — one is pure content, one is a pure tool — which makes them a clean control group.&lt;/p&gt;</description>
         </item>
         
     </channel>

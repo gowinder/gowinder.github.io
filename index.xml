@@ -6,7 +6,38 @@
         <description>Recent content on gowinder个人博客</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-CN</language>
-        <lastBuildDate>Mon, 30 Nov 2026 09:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Thu, 10 Dec 2026 09:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>做迁移工具，我先把撤销按钮写完了：HelpFerry 导入器实录</title>
+        <link>https://gowinder.work/helpferry-migration-undo-first/</link>
+        <pubDate>Thu, 10 Dec 2026 09:00:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/helpferry-migration-undo-first/</guid>
+        <description>&lt;h2 id=&#34;先说这是个什么&#34;&gt;先说这是个什么
+&lt;/h2&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://helpferry.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;HelpFerry&lt;/a&gt; 是我做的一个帮助中心产品，卖点不是编辑器多漂亮，是它真能把你旧系统里的东西搬过来。技术栈一句话讲完：Cloudflare Workers 加 Hono，数据在 D1，图片在 R2，后台和营销页都是 Worker 里直接渲染出来的 HTML，没有前端框架。整套搬家流程写在&lt;a class=&#34;link&#34; href=&#34;https://helpferry.com/migration&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;帮助中心迁移流程&lt;/a&gt;里。&lt;/p&gt;</description>
+        </item>
+        <item>
+        <title>把 948 页施工规范书塞进一个标签页：Safari 先翻车，279 条假删除是我自己写的</title>
+        <link>https://gowinder.work/specbooklog-browser-spec-parser-diff/</link>
+        <pubDate>Wed, 09 Dec 2026 09:00:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/specbooklog-browser-spec-parser-diff/</guid>
+        <description>&lt;h2 id=&#34;先说这是个什么&#34;&gt;先说这是个什么
+&lt;/h2&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://specbooklog.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;SpecBookLog&lt;/a&gt; 是我做的一个纯浏览器工具：把 CSI MasterFormat 的施工规范书 PDF 拖进去，直接吐出 submittal log。不做上传，因为这类文件通常压在 NDA 和记录管理要求底下，客户连&amp;quot;能不能传到你的服务器&amp;quot;这一关都过不去。&lt;/p&gt;</description>
+        </item>
+        <item>
+        <title>在浏览器里改 PDF，最难的从来不是修，是敢不敢把文件写回你的硬盘</title>
+        <link>https://gowinder.work/taglint-browser-pdf-remediation/</link>
+        <pubDate>Tue, 08 Dec 2026 09:00:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/taglint-browser-pdf-remediation/</guid>
+        <description>&lt;h2 id=&#34;起点我把-pdfjs-dist-从依赖里删了&#34;&gt;起点：我把 pdfjs-dist 从依赖里删了
+&lt;/h2&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://taglint.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;TagLint&lt;/a&gt; 是一个在浏览器里跑的 PDF 无障碍检查器：拖一份 PDF 进去，它告诉你这份文件离 PDF/UA 还差哪些项，能修的当场修掉，修完的字节直接从你本机写回去，全程没有一个字节经过我的服务器。&lt;/p&gt;</description>
+        </item>
+        <item>
         <title>我克隆了一个做了十年的小产品，然后发现楔子是假的</title>
         <link>https://gowinder.work/urlchart-legacy-charts-clone/</link>
         <pubDate>Mon, 30 Nov 2026 09:00:00 +0800</pubDate>
@@ -78,33 +109,6 @@
         
         <guid>https://gowinder.work/agent-bridge/</guid>
         <description>&lt;p&gt;上一篇写结果文件，讲的是协调方和执行方怎么交接。那套东西能跑，但有个前提我当时绕过去了：执行方在本机，人也得在本机。后来我把重活收回本机自己跑，这个前提就变成了每天的问题——活在 Mac 上，人经常不在 Mac 跟前。&lt;/p&gt;</description>
-        </item>
-        <item>
-        <title>用 Grok Bot 指挥 Claude Code 与 DeepSeek Harness：一个结果文件省掉大半 token</title>
-        <link>https://gowinder.work/agent-handoff-result-file/</link>
-        <pubDate>Thu, 05 Nov 2026 15:00:00 +0800</pubDate>
-        
-        <guid>https://gowinder.work/agent-handoff-result-file/</guid>
-        <description>&lt;p&gt;我用一堆 Grok Bot 管几个项目，游戏、SEO 小站、自己的 MCP 工具都有。它们负责想事情和排期，真正写代码、跑测试、点浏览器的活丢给本机 Mac 上的两个 agent，dsh 跑在沙箱里，Claude Code 用 &lt;code&gt;claude -p&lt;/code&gt; 非交互地改文件。&lt;/p&gt;</description>
-        </item>
-        <item>
-        <title>用 Excel 或 CSV 批量重命名文件：三种能落地的做法</title>
-        <link>https://gowinder.work/batch-rename-from-excel-csv/</link>
-        <pubDate>Sat, 31 Oct 2026 10:00:00 +0800</pubDate>
-        
-        <guid>https://gowinder.work/batch-rename-from-excel-csv/</guid>
-        <description>&lt;h1 id=&#34;用-excel-或-csv-批量重命名文件三种能落地的做法&#34;&gt;用 Excel 或 CSV 批量重命名文件：三种能落地的做法
-&lt;/h1&gt;&lt;p&gt;整理照片、扫描件、课程视频、发票的时候，最常见的处境是：&lt;strong&gt;你手上已经有一张表了&lt;/strong&gt;——A 列是现在的文件名，B 列是你想要的文件名，可能还有 C 列是拍摄日期、D 列是客户编号。真正的问题不是&amp;quot;怎么想出新名字&amp;quot;，而是&amp;quot;这张表怎么变成磁盘上的实际改名&amp;quot;。&lt;/p&gt;</description>
-        </item>
-        <item>
-        <title>两个小站上线了：一个古英语词典，一个批量重命名工具</title>
-        <link>https://gowinder.work/two-small-sites/</link>
-        <pubDate>Wed, 28 Oct 2026 14:30:00 +0800</pubDate>
-        
-        <guid>https://gowinder.work/two-small-sites/</guid>
-        <description>&lt;h1 id=&#34;两个小站上线了一个古英语词典一个批量重命名工具&#34;&gt;两个小站上线了：一个古英语词典，一个批量重命名工具
-&lt;/h1&gt;&lt;p&gt;我一直想验证一个问题：一个人、零预算、不投广告，能不能靠&amp;quot;把一个很窄的需求做到底&amp;quot;做出点东西。&lt;/p&gt;
-&lt;p&gt;与其想，不如做两个出来看看。这两个站方向完全不同，一个是纯内容站，一个是纯工具站，正好可以当一对对照组。&lt;/p&gt;</description>
         </item>
         
     </channel>

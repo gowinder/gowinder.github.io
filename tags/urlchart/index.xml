@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>UrlChart on gowinder个人博客</title>
+        <link>https://gowinder.work/tags/urlchart/</link>
+        <description>Recent content in UrlChart on gowinder个人博客</description>
+        <generator>Hugo -- gohugo.io</generator>
+        <language>zh-CN</language>
+        <lastBuildDate>Fri, 11 Dec 2026 13:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/tags/urlchart/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>在 n8n 里把周报画成图发出去，我踩了三个坑</title>
+        <link>https://gowinder.work/urlchart-n8n-weekly-chart/</link>
+        <pubDate>Fri, 11 Dec 2026 13:00:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/urlchart-n8n-weekly-chart/</guid>
+        <description>&lt;h2 id=&#34;拼一条-url-就把图拿了&#34;&gt;拼一条 URL 就把图拿了
+&lt;/h2&gt;&lt;p&gt;我想做的事很小。每周一早上，把 Google Sheets 里那五行数据画成一张柱图，同时发到 Gmail 和 Slack。&lt;/p&gt;
+&lt;p&gt;不想塞无头浏览器去截图。&lt;/p&gt;
+&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://urlchart.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;UrlChart&lt;/a&gt; 是我自己做的图表 API，渲染这步就是拼一条 GET：&lt;/p&gt;</description>
+        </item>
+        
+    </channel>
+</rss>

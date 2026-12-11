@@ -3,7 +3,7 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://gowinder.work/en/</loc>
-    <lastmod>2026-12-10T09:00:00+08:00</lastmod>
+    <lastmod>2026-12-11T13:00:00+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
     <xhtml:link
@@ -15,6 +15,36 @@
                 rel="alternate"
                 hreflang="en"
                 href="https://gowinder.work/en/"
+                />
+  </url><url>
+    <loc>https://gowinder.work/en/posts/</loc>
+    <lastmod>2026-12-11T13:00:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-CN"
+                href="https://gowinder.work/posts/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://gowinder.work/en/posts/"
+                />
+  </url><url>
+    <loc>https://gowinder.work/en/urlchart-n8n-weekly-chart/</loc>
+    <lastmod>2026-12-11T13:00:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-CN"
+                href="https://gowinder.work/urlchart-n8n-weekly-chart/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://gowinder.work/en/urlchart-n8n-weekly-chart/"
                 />
   </url><url>
     <loc>https://gowinder.work/en/helpferry-migration-undo-first/</loc>
@@ -30,21 +60,6 @@
                 rel="alternate"
                 hreflang="en"
                 href="https://gowinder.work/en/helpferry-migration-undo-first/"
-                />
-  </url><url>
-    <loc>https://gowinder.work/en/posts/</loc>
-    <lastmod>2026-12-10T09:00:00+08:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link
-                rel="alternate"
-                hreflang="zh-CN"
-                href="https://gowinder.work/posts/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://gowinder.work/en/posts/"
                 />
   </url><url>
     <loc>https://gowinder.work/en/specbooklog-browser-spec-parser-diff/</loc>

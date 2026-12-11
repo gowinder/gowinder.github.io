@@ -6,7 +6,21 @@
         <description>Recent content in Automation on gowinder&#39;s Blog</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>en</language>
-        <lastBuildDate>Thu, 05 Nov 2026 15:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/en/tags/automation/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Fri, 11 Dec 2026 13:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/en/tags/automation/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>Three things that broke when I put weekly chart reports inside n8n</title>
+        <link>https://gowinder.work/en/urlchart-n8n-weekly-chart/</link>
+        <pubDate>Fri, 11 Dec 2026 13:00:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/en/urlchart-n8n-weekly-chart/</guid>
+        <description>&lt;h2 id=&#34;a-get-url-is-all-it-takes&#34;&gt;A GET URL is all it takes
+&lt;/h2&gt;&lt;p&gt;The goal was small. Every Monday morning, turn five rows in Google Sheets into one bar chart, and send it to Gmail and Slack.&lt;/p&gt;
+&lt;p&gt;I did not want to stuff a headless browser into the workflow just to screenshot a chart. Too heavy.&lt;/p&gt;
+&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://urlchart.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;UrlChart&lt;/a&gt; is my own chart API, so the render step is just a GET:&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;https://urlchart.com/chart?cht=bvs&amp;amp;chs=720x360&amp;amp;chd=t:12,19,0,22,31&amp;amp;chl=Mon|Tue|Wed|Thu|Fri&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;This comes back. 720×360, 9.5 KB.&lt;/p&gt;</description>
+        </item>
+        <item>
         <title>Grok Bot, Claude Code, and DeepSeek Harness: one result file that saves most of the tokens</title>
         <link>https://gowinder.work/en/agent-handoff-result-file/</link>
         <pubDate>Thu, 05 Nov 2026 15:00:00 +0800</pubDate>

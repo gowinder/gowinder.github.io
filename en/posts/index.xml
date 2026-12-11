@@ -6,7 +6,21 @@
         <description>Recent content in Posts on gowinder&#39;s Blog</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>en</language>
-        <lastBuildDate>Thu, 10 Dec 2026 09:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/en/posts/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Fri, 11 Dec 2026 13:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/en/posts/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>Three things that broke when I put weekly chart reports inside n8n</title>
+        <link>https://gowinder.work/en/urlchart-n8n-weekly-chart/</link>
+        <pubDate>Fri, 11 Dec 2026 13:00:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/en/urlchart-n8n-weekly-chart/</guid>
+        <description>&lt;h2 id=&#34;a-get-url-is-all-it-takes&#34;&gt;A GET URL is all it takes
+&lt;/h2&gt;&lt;p&gt;The goal was small. Every Monday morning, turn five rows in Google Sheets into one bar chart, and send it to Gmail and Slack.&lt;/p&gt;
+&lt;p&gt;I did not want to stuff a headless browser into the workflow just to screenshot a chart. Too heavy.&lt;/p&gt;
+&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://urlchart.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;UrlChart&lt;/a&gt; is my own chart API, so the render step is just a GET:&lt;/p&gt;
+&lt;p&gt;&lt;code&gt;https://urlchart.com/chart?cht=bvs&amp;amp;chs=720x360&amp;amp;chd=t:12,19,0,22,31&amp;amp;chl=Mon|Tue|Wed|Thu|Fri&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;This comes back. 720×360, 9.5 KB.&lt;/p&gt;</description>
+        </item>
+        <item>
         <title>I Built the Undo Button Before the Importer: Notes from HelpFerry</title>
         <link>https://gowinder.work/en/helpferry-migration-undo-first/</link>
         <pubDate>Thu, 10 Dec 2026 09:00:00 +0800</pubDate>
@@ -100,15 +114,6 @@
         <guid>https://gowinder.work/en/agent-handoff-result-file/</guid>
         <description>&lt;p&gt;I keep a handful of Grok bots across a few projects: a game, some small SEO sites, a few MCP tools of my own. They plan and schedule. The actual work, writing code, running tests, clicking through a browser, goes to two agents on my Mac: dsh in a sandbox, and Claude Code via &lt;code&gt;claude -p&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;Heavy work on the laptop, coordination in the cloud. The seam between them was the problem. Bots bill by the token, and a long context is both expensive and dumber. The first version of the handoff was me copy-pasting: I would run dsh or Claude Code myself and paste the terminal output back into the chat. The delay was tolerable. The cost was not. That block of output sat in every later turn, and the bot would read logs and think and slowly lose track of what it had said ten minutes earlier.&lt;/p&gt;</description>
-        </item>
-        <item>
-        <title>Batch renaming files from an Excel or CSV list: three approaches that actually work</title>
-        <link>https://gowinder.work/en/batch-renaming-files-from-excel-csv/</link>
-        <pubDate>Sat, 31 Oct 2026 10:00:00 +0800</pubDate>
-        
-        <guid>https://gowinder.work/en/batch-renaming-files-from-excel-csv/</guid>
-        <description>&lt;h1 id=&#34;batch-renaming-files-from-an-excel-or-csv-list&#34;&gt;Batch renaming files from an Excel or CSV list
-&lt;/h1&gt;&lt;p&gt;If you are cleaning up photos, scans, lecture videos or invoices, the situation is usually the same: &lt;strong&gt;you already have a table&lt;/strong&gt;. Column A is the current filename, column B is what you want it to be, maybe column C is a capture date and D is a client code. The hard part is not inventing new names. It is turning that table into actual renames on disk.&lt;/p&gt;</description>
         </item>
         
     </channel>

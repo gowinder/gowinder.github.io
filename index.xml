@@ -6,7 +6,19 @@
         <description>Recent content on gowinder个人博客</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-CN</language>
-        <lastBuildDate>Thu, 10 Dec 2026 09:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Fri, 11 Dec 2026 13:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>在 n8n 里把周报画成图发出去，我踩了三个坑</title>
+        <link>https://gowinder.work/urlchart-n8n-weekly-chart/</link>
+        <pubDate>Fri, 11 Dec 2026 13:00:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/urlchart-n8n-weekly-chart/</guid>
+        <description>&lt;h2 id=&#34;拼一条-url-就把图拿了&#34;&gt;拼一条 URL 就把图拿了
+&lt;/h2&gt;&lt;p&gt;我想做的事很小。每周一早上，把 Google Sheets 里那五行数据画成一张柱图，同时发到 Gmail 和 Slack。&lt;/p&gt;
+&lt;p&gt;不想塞无头浏览器去截图。&lt;/p&gt;
+&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://urlchart.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;UrlChart&lt;/a&gt; 是我自己做的图表 API，渲染这步就是拼一条 GET：&lt;/p&gt;</description>
+        </item>
+        <item>
         <title>做迁移工具，我先把撤销按钮写完了：HelpFerry 导入器实录</title>
         <link>https://gowinder.work/helpferry-migration-undo-first/</link>
         <pubDate>Thu, 10 Dec 2026 09:00:00 +0800</pubDate>
@@ -101,14 +113,6 @@
 
 &lt;p&gt;先说现在这篇是谁在写流程里的哪一段，省得跟前两篇混了。11 月 5 号那篇，指挥本机 agent 的是我。15 号那篇是 &lt;a class=&#34;link&#34; href=&#34;https://agent-bridge.craftstead.app&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;Agent Bridge&lt;/a&gt; 的发布稿，讲它自己。这篇讲后来加的 MCP：指挥的换成 Muse 了，我基本上只剩下定事情和看结果。&lt;/p&gt;</description>
-        </item>
-        <item>
-        <title>离开工位以后：我给 Mac 上的 agent 装了一个手机入口，以及为什么手机上说「可以，合并」不算数</title>
-        <link>https://gowinder.work/agent-bridge/</link>
-        <pubDate>Sun, 15 Nov 2026 20:00:00 +0800</pubDate>
-        
-        <guid>https://gowinder.work/agent-bridge/</guid>
-        <description>&lt;p&gt;上一篇写结果文件，讲的是协调方和执行方怎么交接。那套东西能跑，但有个前提我当时绕过去了：执行方在本机，人也得在本机。后来我把重活收回本机自己跑，这个前提就变成了每天的问题——活在 Mac 上，人经常不在 Mac 跟前。&lt;/p&gt;</description>
         </item>
         
     </channel>

@@ -6,7 +6,19 @@
         <description>Recent content in 所有文章 on gowinder个人博客</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-CN</language>
-        <lastBuildDate>Thu, 10 Dec 2026 09:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/posts/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Fri, 11 Dec 2026 13:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/posts/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>在 n8n 里把周报画成图发出去，我踩了三个坑</title>
+        <link>https://gowinder.work/urlchart-n8n-weekly-chart/</link>
+        <pubDate>Fri, 11 Dec 2026 13:00:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/urlchart-n8n-weekly-chart/</guid>
+        <description>&lt;h2 id=&#34;拼一条-url-就把图拿了&#34;&gt;拼一条 URL 就把图拿了
+&lt;/h2&gt;&lt;p&gt;我想做的事很小。每周一早上，把 Google Sheets 里那五行数据画成一张柱图，同时发到 Gmail 和 Slack。&lt;/p&gt;
+&lt;p&gt;不想塞无头浏览器去截图。&lt;/p&gt;
+&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://urlchart.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;UrlChart&lt;/a&gt; 是我自己做的图表 API，渲染这步就是拼一条 GET：&lt;/p&gt;</description>
+        </item>
+        <item>
         <title>做迁移工具，我先把撤销按钮写完了：HelpFerry 导入器实录</title>
         <link>https://gowinder.work/helpferry-migration-undo-first/</link>
         <pubDate>Thu, 10 Dec 2026 09:00:00 +0800</pubDate>
@@ -95,15 +107,6 @@
         
         <guid>https://gowinder.work/agent-handoff-result-file/</guid>
         <description>&lt;p&gt;我用一堆 Grok Bot 管几个项目，游戏、SEO 小站、自己的 MCP 工具都有。它们负责想事情和排期，真正写代码、跑测试、点浏览器的活丢给本机 Mac 上的两个 agent，dsh 跑在沙箱里，Claude Code 用 &lt;code&gt;claude -p&lt;/code&gt; 非交互地改文件。&lt;/p&gt;</description>
-        </item>
-        <item>
-        <title>用 Excel 或 CSV 批量重命名文件：三种能落地的做法</title>
-        <link>https://gowinder.work/batch-rename-from-excel-csv/</link>
-        <pubDate>Sat, 31 Oct 2026 10:00:00 +0800</pubDate>
-        
-        <guid>https://gowinder.work/batch-rename-from-excel-csv/</guid>
-        <description>&lt;h1 id=&#34;用-excel-或-csv-批量重命名文件三种能落地的做法&#34;&gt;用 Excel 或 CSV 批量重命名文件：三种能落地的做法
-&lt;/h1&gt;&lt;p&gt;整理照片、扫描件、课程视频、发票的时候，最常见的处境是：&lt;strong&gt;你手上已经有一张表了&lt;/strong&gt;——A 列是现在的文件名，B 列是你想要的文件名，可能还有 C 列是拍摄日期、D 列是客户编号。真正的问题不是&amp;quot;怎么想出新名字&amp;quot;，而是&amp;quot;这张表怎么变成磁盘上的实际改名&amp;quot;。&lt;/p&gt;</description>
         </item>
         
     </channel>

@@ -6,7 +6,31 @@
         <description>Recent content in Tags on gowinder&#39;s Blog</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>en</language>
-        <lastBuildDate>Tue, 24 Nov 2026 09:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/en/tags/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Fri, 11 Dec 2026 13:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/en/tags/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>Automation</title>
+        <link>https://gowinder.work/en/tags/automation/</link>
+        <pubDate>Fri, 11 Dec 2026 13:00:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/en/tags/automation/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>N8n</title>
+        <link>https://gowinder.work/en/tags/n8n/</link>
+        <pubDate>Fri, 11 Dec 2026 13:00:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/en/tags/n8n/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>UrlChart</title>
+        <link>https://gowinder.work/en/tags/urlchart/</link>
+        <pubDate>Fri, 11 Dec 2026 13:00:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/en/tags/urlchart/</guid>
+        <description></description>
+        </item>
+        <item>
         <title>Agent</title>
         <link>https://gowinder.work/en/tags/agent/</link>
         <pubDate>Tue, 24 Nov 2026 09:00:00 +0800</pubDate>
@@ -55,35 +79,11 @@
         <description></description>
         </item>
         <item>
-        <title>Automation</title>
-        <link>https://gowinder.work/en/tags/automation/</link>
-        <pubDate>Thu, 05 Nov 2026 15:00:00 +0800</pubDate>
-        
-        <guid>https://gowinder.work/en/tags/automation/</guid>
-        <description></description>
-        </item>
-        <item>
         <title>Notion</title>
         <link>https://gowinder.work/en/tags/notion/</link>
         <pubDate>Thu, 05 Nov 2026 15:00:00 +0800</pubDate>
         
         <guid>https://gowinder.work/en/tags/notion/</guid>
-        <description></description>
-        </item>
-        <item>
-        <title>Csv</title>
-        <link>https://gowinder.work/en/tags/csv/</link>
-        <pubDate>Sat, 31 Oct 2026 10:00:00 +0800</pubDate>
-        
-        <guid>https://gowinder.work/en/tags/csv/</guid>
-        <description></description>
-        </item>
-        <item>
-        <title>Excel</title>
-        <link>https://gowinder.work/en/tags/excel/</link>
-        <pubDate>Sat, 31 Oct 2026 10:00:00 +0800</pubDate>
-        
-        <guid>https://gowinder.work/en/tags/excel/</guid>
         <description></description>
         </item>
         

@@ -1,6 +1,7 @@
 # Privacy
 
 
+
 This page explains what data is involved when you visit gowinder.work. Effective date: 2026-11-29. Operator: BIN ZHU. If anything here is unclear, write to [gowinder@gmail.com](mailto:gowinder@gmail.com).
 
 ## What this site is

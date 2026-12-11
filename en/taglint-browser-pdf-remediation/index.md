@@ -1,6 +1,7 @@
 # The Hard Part of Fixing a PDF in the Browser Isn't the Fix. It's Daring to Write the File Back.
 
 
+
 ## Starting point: I deleted pdfjs-dist from the dependency list
 
 [TagLint](https://taglint.com) is a PDF accessibility checker that runs entirely in the browser. Drop a PDF in, it tells you which PDF/UA items the file still fails, fixes the ones it can, and writes the finished bytes back to your own disk. Nothing you feed it ever touches a server of mine.
@@ -10,6 +11,8 @@ The counterintuitive consequence of that positioning is that pdfjs-dist is not i
 But I didn't want rendering. I wanted a deterministic rewrite. A rendering layer hands me pixels and internal state I can't fully see. I wanted the content stream, a few dictionary entries, and every other byte going back out unchanged. So what's left in my dependency list is pdf-lib and fflate, plus a content-stream extractor I wrote myself. No canvas, no extra megabyte of worker to download.
 
 The cost is obvious: I can't see the page. I'll never tell you "the reading order in this table looks wrong" — only which node in the structure tree is missing what. I accept that trade, because when the repair happens in a browser, the most expensive thing was never compute. It's whether you dare write the result back to a user's disk.
+
+[Video: How to Check If a PDF Is Accessible (PDF/UA) Without Uploading It](https://www.youtube.com/watch?v=4ZduMWbeV5o)
 
 ## I don't trust my own output
 

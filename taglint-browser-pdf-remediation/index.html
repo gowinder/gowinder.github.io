@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://gowinder.work/taglint-browser-pdf-remediation/'>
 
-<link rel="stylesheet" href="/scss/style.min.663803bebe609202d5b39d848f2d7c2dc8b598a2d879efa079fa88893d29c49c.css"><meta property='og:title' content="在浏览器里改 PDF，最难的从来不是修，是敢不敢把文件写回你的硬盘 - gowinder个人博客">
+<link rel="stylesheet" href="/scss/style.min.512a3e10d72b109f5c6e8820fa086648b9af01b8dfcea7237f4f6c82a7c5e0e2.css"><meta property='og:title' content="在浏览器里改 PDF，最难的从来不是修，是敢不敢把文件写回你的硬盘 - gowinder个人博客">
 <meta property='og:description' content="TagLint 是一个全程在浏览器里跑的 PDF/UA 检查与修复工具。做完才明白，难的不是把该修的修掉，而是修完之后敢不敢覆盖用户的原件。这篇写我为什么删掉 pdfjs-dist、为什么校验失败就吐回原件、为什么主动放弃三类文件，以及三套绝不许混着算的实测数字。">
 <meta property='og:url' content='https://gowinder.work/taglint-browser-pdf-remediation/'>
 <meta property='og:site_name' content='gowinder个人博客'>
@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="TagLint 是一个全程在浏览器里跑的 PDF/UA 检查与修复工具。做完才明白，难的不是把该修的修掉，而是修完之后敢不敢覆盖用户的原件。这篇写我为什么删掉 pdfjs-dist、为什么校验失败就吐回原件、为什么主动放弃三类文件，以及三套绝不许混着算的实测数字。"><meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content='https://gowinder.work/images/avatar.png' /><link rel="alternate" type="text/plain" href="https://gowinder.work/taglint-browser-pdf-remediation/index.md">
     <link rel="shortcut icon" href="/favicon.ico" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Bin Zhu","url":"https://github.com/gowinder"},"dateModified":"2026-12-08T09:00:00+08:00","datePublished":"2026-12-08T09:00:00+08:00","description":"TagLint 是一个全程在浏览器里跑的 PDF/UA 检查与修复工具。做完才明白，难的不是把该修的修掉，而是修完之后敢不敢覆盖用户的原件。这篇写我为什么删掉 pdfjs-dist、为什么校验失败就吐回原件、为什么主动放弃三类文件，以及三套绝不许混着算的实测数字。","genre":"posts","headline":"在浏览器里改 PDF，最难的从来不是修，是敢不敢把文件写回你的硬盘","image":"https://gowinder.work/images/avatar.png","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://gowinder.work/taglint-browser-pdf-remediation/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://gowinder.work/images/avatar.png"},"name":"gowinder个人博客","url":"https://gowinder.work/"},"url":"https://gowinder.work/taglint-browser-pdf-remediation/","wordCount":2079}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://gowinder.work/","name":"gowinder个人博客","position":1},{"@type":"ListItem","item":"https://gowinder.work/posts/","name":"所有文章","position":2},{"@type":"ListItem","item":"https://gowinder.work/taglint-browser-pdf-remediation/","name":"在浏览器里改 PDF，最难的从来不是修，是敢不敢把文件写回你的硬盘","position":3}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Bin Zhu","url":"https://github.com/gowinder"},"dateModified":"2026-12-08T09:00:00+08:00","datePublished":"2026-12-08T09:00:00+08:00","description":"TagLint 是一个全程在浏览器里跑的 PDF/UA 检查与修复工具。做完才明白，难的不是把该修的修掉，而是修完之后敢不敢覆盖用户的原件。这篇写我为什么删掉 pdfjs-dist、为什么校验失败就吐回原件、为什么主动放弃三类文件，以及三套绝不许混着算的实测数字。","genre":"posts","headline":"在浏览器里改 PDF，最难的从来不是修，是敢不敢把文件写回你的硬盘","image":"https://gowinder.work/images/avatar.png","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://gowinder.work/taglint-browser-pdf-remediation/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://gowinder.work/images/avatar.png"},"name":"gowinder个人博客","url":"https://gowinder.work/"},"url":"https://gowinder.work/taglint-browser-pdf-remediation/","wordCount":2113}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://gowinder.work/","name":"gowinder个人博客","position":1},{"@type":"ListItem","item":"https://gowinder.work/posts/","name":"所有文章","position":2},{"@type":"ListItem","item":"https://gowinder.work/taglint-browser-pdf-remediation/","name":"在浏览器里改 PDF，最难的从来不是修，是敢不敢把文件写回你的硬盘","position":3}]}</script>
     </head>
     <body class="
     article-page
@@ -485,6 +485,19 @@
     >TagLint</a> 是一个在浏览器里跑的 PDF 无障碍检查器：拖一份 PDF 进去，它告诉你这份文件离 PDF/UA 还差哪些项，能修的当场修掉，修完的字节直接从你本机写回去，全程没有一个字节经过我的服务器。</p>
 <p>这个定位最反直觉的后果，是我把 pdfjs-dist 删掉了。做 PDF 的人几乎都有同一个本能：先上 pdf.js。可我要的不是渲染，是可控的改写。渲染层给我的是像素和一堆看不全的内部状态；我要的是内容流、那几个字典项、其余字节原样出去。所以依赖表里只剩 pdf-lib 和 fflate，加一份自己写的内容流抽取器——没有 canvas，也没有一兆多要额外下载的 worker。</p>
 <p>代价很清楚：我看不见页面长什么样，没法说「这个表格的阅读顺序不对」，只能说结构树里哪个节点缺了什么。这个取舍我认：在浏览器里做修复，最贵的成本不是算力，是<strong>你敢不敢把结果写回用户的硬盘</strong>。</p>
+<figure class="yt-facade" data-yt="4ZduMWbeV5o" data-yt-title="How to Check If a PDF Is Accessible (PDF/UA) Without Uploading It">
+  <div class="yt-facade-stage">
+    <img class="yt-facade-poster" src="/images/yt/4ZduMWbeV5o.jpg" alt="How to Check If a PDF Is Accessible (PDF/UA) Without Uploading It" width="1280" height="720" loading="lazy" decoding="async">
+    <button type="button" class="yt-facade-btn" aria-label="Play video: How to Check If a PDF Is Accessible (PDF/UA) Without Uploading It">
+      <svg class="yt-facade-icon" viewBox="0 0 68 48" aria-hidden="true" focusable="false">
+        <path d="M66.52 7.74a8.32 8.32 0 0 0-5.85-5.9C55.34.56 34 .56 34 .56s-21.34 0-26.67 1.28a8.32 8.32 0 0 0-5.85 5.9A88.06 88.06 0 0 0 .21 24a88.06 88.06 0 0 0 1.27 16.26 8.32 8.32 0 0 0 5.85 5.9C12.66 47.44 34 47.44 34 47.44s21.34 0 26.67-1.28a8.32 8.32 0 0 0 5.85-5.9A88.06 88.06 0 0 0 67.79 24a88.06 88.06 0 0 0-1.27-16.26z" fill="currentColor"></path>
+        <path d="M27 34.5 44.5 24 27 13.5z" fill="#ffffff"></path>
+      </svg>
+    </button>
+  </div>
+  <figcaption class="yt-facade-caption">实机演示：零上传在浏览器里完成 PDF/UA 无障碍检测（TagLint） · 2:21 · <a href="https://www.youtube.com/watch?v=4ZduMWbeV5o" target="_blank" rel="noopener noreferrer">YouTube</a></figcaption>
+</figure>
+
 <h2 id="我不相信自己的输出">我不相信自己的输出
 </h2><p>一份 PDF 修完之后，在内存里总是「看起来对」的。但「看起来对」在写盘那一刻毫无意义——写坏了原件就没了，而我连一个能回滚的服务端副本都拿不出来，因为根本没有服务端。所以我做了两件事。</p>
 <p>第一，改写完成后静默回读：把刚生成的字节重新解析一遍，核对声称修掉的东西是不是真修掉了、页数对不对、结构树还连不连得上。用户看不见这一步，它不产生进度条，也没有任何动画。</p>
@@ -679,7 +692,7 @@
                 src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
                 
                 >
-            </script><script type="text/javascript" src="/ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script>
+            </script><script type="text/javascript" src="/ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script><script type="text/javascript" src="/ts/custom.4ad9f5f1910eedd48c99b634d7ce8cb389dfad7c336893c1791435ea95d250c7.js" defer></script>
 <script>
     (function () {
         const customFont = document.createElement('link');

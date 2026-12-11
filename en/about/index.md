@@ -1,6 +1,7 @@
 # About
 
 
+
 Welcome. This is a personal blog — a place where I keep notes on coding, tinkering, and the occasional non-technical aside.
 
 ## What is here

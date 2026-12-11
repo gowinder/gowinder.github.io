@@ -1,6 +1,7 @@
 # 书评：实时放逐
 
 
+
 ![实时放逐](https://img2.doubanio.com/view/subject/l/public/s29930241.jpg)
 
 [http://book.douban.com/review/3801851/](http://book.douban.com/review/3801851/ "http://book.douban.com/review/3801851/")

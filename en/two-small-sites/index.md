@@ -1,6 +1,7 @@
 # Two small sites went live: an Old English dictionary and a batch renamer
 
 
+
 # Two small sites went live: an Old English dictionary and a batch renamer
 
 I wanted to test one question: can one person, with no budget and no ads, get anywhere by taking a very narrow need all the way to the end?
@@ -16,6 +17,8 @@ The reason is boring and practical. Looking up an Old English word today means l
 So I reorganised the entries as form → part of speech → gloss → example → cognates, and generated close to twenty thousand pages. Technically it is very light: static output on Cloudflare's edge, fast everywhere, and cheap enough that hosting is not a line item.
 
 This one is my experiment in whether content can grow on its own. Half a conclusion: making the content is not the hard part. Getting it found is.
+
+[Video: How to translate Old English into Modern English](https://www.youtube.com/watch?v=oW2RLC2PpaY)
 
 ## massrename.com — a batch renamer
 

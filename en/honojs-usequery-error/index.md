@@ -1,6 +1,7 @@
 # useQuery Error When Using the honojs Client Directly: TypeError: Cannot read properties of undefined (reading 'replace')
 
 
+
 # useQuery Error When Using the honojs Client Directly: TypeError: Cannot read properties of undefined (reading 'replace')
 
 Recently I developed a project using `nextjs`, `honojs`, and `drizzle-orm`, deployed on `cloudflare pages`. I chose `honojs` because it is friendly to edge computing.

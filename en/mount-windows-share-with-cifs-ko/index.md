@@ -1,6 +1,7 @@
 # Mounting a Windows Share Directly with cifs.ko
 
 
+
 Found this online, [http://myapad.wordpress.com/author/xaueious/](http://myapad.wordpress.com/author/xaueious/ "http://myapad.wordpress.com/author/xaueious/")
 
 This guy compiled a cifs module for the RK2808 using Archos's kernel source code

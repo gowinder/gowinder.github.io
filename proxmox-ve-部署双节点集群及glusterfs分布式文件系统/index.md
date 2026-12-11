@@ -1,6 +1,7 @@
 # proxmox ve 部署双节点HA集群及glusterfs分布式文件系统笔记
 
 
+
 # proxmox ve 部署双节点HA集群及glusterfs分布式文件系统
 
 **需要保存两个pve节点的版本一样**

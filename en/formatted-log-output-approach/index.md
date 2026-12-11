@@ -1,6 +1,7 @@
 # How the Formatted Log Output Actually Works
 
 
+
 The low-level function can keep using the old approach, writing strings directly. It gets called by the other log-output functions.  
 
 Then write a proxy function that takes an XMLNODE parameter. This function accepts calls from all the other upper-level log-writing functions; the upper-level functions unify their log format, put the information into an XMLNODE, and then the proxy calls the low-level function to write the log.  

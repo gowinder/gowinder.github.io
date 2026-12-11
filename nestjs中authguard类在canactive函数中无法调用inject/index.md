@@ -1,6 +1,7 @@
 # nestjs中,AuthGuard类,在CanActive函数中无法调用Inject.md
 
 
+
 # nestjs中,AuthGuard类,在CanActive函数中无法调用Inject
 
 ## 启因

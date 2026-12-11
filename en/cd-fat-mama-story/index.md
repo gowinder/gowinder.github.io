@@ -1,6 +1,7 @@
 # CD: Fat Mama's Story
 
 
+
 ![Fat Mama's Story](https://img1.doubanio.com/view/subject/m/public/s1443060.jpg)
 I used to always download APEs and burn my own discs, but this time was different — by chance I heard a song called "Flowers on the Sea", and I bought the CD without a second thought!
 

@@ -1,6 +1,7 @@
 # Fixing a Server-Side CORS Issue in React Development Mode
 
 
+
 # Fixing a Server-Side CORS Issue in React Development Mode
 
 ## Background

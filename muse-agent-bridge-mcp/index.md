@@ -1,6 +1,7 @@
 # Muse 在云端，我的代码在 Mac 上
 
 
+
 {{< image src="/images/muse-agent-bridge-workflow.svg" alt="Muse × Agent Bridge 工作流：我定规格，Muse 在云端写规格、派活、验收，经 MCP 和加密中继把活送到 Mac 上的托管会话里干，干完再回来交账" width="640" caption="我定规格、Muse 派活验收、活在 Mac 上干、结果回到我手里——中间靠 MCP 和一个常驻监听器把圈闭上。" >}}
 
 先说现在这篇是谁在写流程里的哪一段，省得跟前两篇混了。11 月 5 号那篇，指挥本机 agent 的是我。15 号那篇是 [Agent Bridge](https://agent-bridge.craftstead.app) 的发布稿，讲它自己。这篇讲后来加的 MCP：指挥的换成 Muse 了，我基本上只剩下定事情和看结果。

@@ -1,6 +1,7 @@
 # Away From the Desk: I Gave My Mac Agents a Phone Entrance, and Why "Yes, Merge It" on a Phone Doesn't Count
 
 
+
 The last post was about the result file, how the coordinator and the executor hand work over. That setup works, but I skipped past a precondition at the time: the executor runs on my machine, so the human has to be at my machine too. Later I moved the heavy work back onto my own laptop, and that precondition turned into a daily problem — the work lives on the Mac, and I am often not in front of the Mac.
 
 I use Claude Code and pi, both wired to my own magpie gateway. The everyday model is DeepSeek v4.1 Flash; it handles coding and chores. For design review I bring in something stronger (gpt 6.1 sol — I used Opus 5.5 before, and switched after the account I'd had for years got banned). Most of the work is coding, but I also use them to collect material online, and lately to look for jobs and send resumes. How many sessions I open depends on the day: one or two when things are quiet, more than ten when it's busy, each one holding a different thread. When an agent finishes a round, or asks a question only I can answer, it just sits there waiting. At my desk that's fine. The problem is I'm not always at my desk — I take the dog out, and that session waits half an hour.
@@ -22,6 +23,8 @@ A daemon on the Mac, plus a small menu bar app. It only dials out, connecting to
 The relay can't see content. Browser and Mac speak Noise end-to-end encrypted; the relay forwards ciphertext and at most knows the room id, when there's traffic, and how big the packets are. Pairing doesn't use accounts either. The Mac generates a one-time token, only its hash goes to the relay, and the token itself sits after the `#` in the link — the part a browser never sends to the server. During pairing, the phone and the Mac each display a 6-digit code; if they match, pairing proceeds. The token is single-use and expires in a few minutes.
 
 The painful part is adapters. Every agent stores sessions and receives messages differently, so each one has to be wired up individually: Claude Desktop's Code, the Claude Code CLI, ChatGPT's Codex, the Codex CLI, Antigravity, DeepSeek Harness, and later pi. And after wiring each one up, capabilities have to be labeled honestly — if reading is incomplete, mark it partial. None of these agents has ever offered a stable interface; claiming full support would be lying to you and to myself.
+
+[Video: How to run your Mac's coding agents from your phone](https://www.youtube.com/watch?v=9Myl5S5Sglw)
 
 ## Every feature came out of use
 

@@ -1,6 +1,7 @@
 # 两个小站上线了：一个古英语词典，一个批量重命名工具
 
 
+
 # 两个小站上线了：一个古英语词典，一个批量重命名工具
 
 我一直想验证一个问题：一个人、零预算、不投广告，能不能靠"把一个很窄的需求做到底"做出点东西。
@@ -18,6 +19,8 @@
 技术上是很轻的一套：静态生成 + Cloudflare 的边缘网络，全球访问都很快，成本几乎为零。
 
 这一站我当成"内容能不能自己长出来"的实验。结论我先给一半：内容做出来不难，让人发现它很难。
+
+[Video: How to translate Old English into Modern English](https://www.youtube.com/watch?v=oW2RLC2PpaY)
 
 ## massrename.com — 批量重命名工具
 

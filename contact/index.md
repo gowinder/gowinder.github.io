@@ -1,6 +1,7 @@
 # 联系
 
 
+
 有事找我，写信到 [gowinder@gmail.com](mailto:gowinder@gmail.com)。
 
 博客评论之外的合作、纠错、打招呼都走这里。

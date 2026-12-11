@@ -1,6 +1,7 @@
 # The Joy of Code Generation — Marking My First Integrated Code Generator, DBCodeGen
 
 
+
 It suddenly struck me that an engine which supports rapid development needs, besides a good foundation and convenient templates, a complete set of development tools. That toolset should include automated code generation — the way Visual Studio generates an MFC application for you. It saves us a ton of unnecessary work.
 
 Nobody who has used a code generator needs convincing. Back when I was building each system, there was always some repetitive work, and that work was awkward to handle with templates or interface base classes — every time it was copy, paste, then modify, which was a real pain. Then one day a colleague said to me, you can write a program to generate that code. And that's how, after eating rice for 30 years, I finally learned you can make congee.

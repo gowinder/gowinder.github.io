@@ -1,6 +1,7 @@
 # Excerpt: Coordinate Interpolation in Skeletal Animation
 
 
+
 Excerpted from: Advanced.Animation.with.DirectX
 
 Here's where using key frames comes in handy. Suppose you want to calculate the orientation of the bones at

@@ -1,11 +1,14 @@
 # Every Drill Passed. The First Real Order Broke Everything: PopHonest's Payment Chain, As It Happened
 
 
+
 ## First, what this is
 
 [PopHonest](https://pophonest.com) is a WordPress popup plugin I made. Popups have a bad name — fake countdowns, fake stock levels, "only 2 left!" — so the plugin's whole pitch is the word in its name: Honest. Popups when they should pop, no dark patterns. Core is $149 a year, Pro is $249 a year, payments run through Waffo, and activation is a licence key.
 
 The product itself isn't much to talk about. This post is about its payment chain, because the thing that taught me a lesson wasn't building the plugin. It was taking money.
+
+[Video: Which WordPress popup plugin doesn't raise its price at renewal?](https://www.youtube.com/watch?v=XzhloaHNuFA)
 
 ## In the drills, everything was green
 

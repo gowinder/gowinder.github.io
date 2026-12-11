@@ -1,6 +1,7 @@
 # How to Implement a Time Service
 
 
+
 Use a singly or doubly linked list, or a priority queue (priority\_queue).
 Each element in the queue is a timer object. A timer object holds the time difference measured from a standard point in time (when the program started running) — the later a timer is supposed to fire, the larger this value — along with the trigger event type.
 If you only use a linked list, you have to re-sort after every insertion. With a priority queue the insertion position is handled automatically, so I figure the priority queue should work better, though I still need to test it.

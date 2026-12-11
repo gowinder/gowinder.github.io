@@ -1,6 +1,7 @@
 # Muse Is in the Cloud, My Code Is on My Mac
 
 
+
 {{< image src="/images/muse-agent-bridge-workflow-en.svg" alt="The Muse × Agent Bridge workflow: I set the spec, Muse writes specs, dispatches and verifies from the cloud, the work travels over MCP and an encrypted relay into a hosted session on my Mac, and the result comes back to me" width="640" caption="I set the spec, Muse dispatches and verifies, the work happens on the Mac, and the result comes back to me — MCP and an always-on listener close the loop." >}}
 
 Quick note on where this post sits, so it doesn't blur into the previous two. In the November 5 post, I was the one driving the agents on my machine. The November 15 post was the [Agent Bridge](https://agent-bridge.craftstead.app) release post, about the tool itself. This one is about the MCP piece that came later: the driver is Muse now, and I'm mostly left with deciding things and looking at results.

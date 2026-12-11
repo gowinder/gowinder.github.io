@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://gowinder.work/gemini-cost-simulator-free/'>
 
-<link rel="stylesheet" href="/scss/style.min.663803bebe609202d5b39d848f2d7c2dc8b598a2d879efa079fa88893d29c49c.css"><meta property='og:title' content="我给 agent 的账做了一个模拟器，然后把收费版砍了 - gowinder个人博客">
+<link rel="stylesheet" href="/scss/style.min.512a3e10d72b109f5c6e8820fa086648b9af01b8dfcea7237f4f6c82a7c5e0e2.css"><meta property='og:title' content="我给 agent 的账做了一个模拟器，然后把收费版砍了 - gowinder个人博客">
 <meta property='og:description' content="跑 agent 之前没人算账，我做了个逐轮模拟 Gemini 成本的小工具。本来想收费，查完竞品发现全免费，支付链搭了一半直接砍掉。现在它免费挂着，数据难看，我把账都写出来。">
 <meta property='og:url' content='https://gowinder.work/gemini-cost-simulator-free/'>
 <meta property='og:site_name' content='gowinder个人博客'>
@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="跑 agent 之前没人算账，我做了个逐轮模拟 Gemini 成本的小工具。本来想收费，查完竞品发现全免费，支付链搭了一半直接砍掉。现在它免费挂着，数据难看，我把账都写出来。"><meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content='https://gowinder.work/images/avatar.png' /><link rel="alternate" type="text/plain" href="https://gowinder.work/gemini-cost-simulator-free/index.md">
     <link rel="shortcut icon" href="/favicon.ico" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Bin Zhu","url":"https://github.com/gowinder"},"dateModified":"2026-11-27T09:00:00+08:00","datePublished":"2026-11-27T09:00:00+08:00","description":"跑 agent 之前没人算账，我做了个逐轮模拟 Gemini 成本的小工具。本来想收费，查完竞品发现全免费，支付链搭了一半直接砍掉。现在它免费挂着，数据难看，我把账都写出来。","genre":"posts","headline":"我给 agent 的账做了一个模拟器，然后把收费版砍了","image":"https://gowinder.work/images/avatar.png","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://gowinder.work/gemini-cost-simulator-free/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://gowinder.work/images/avatar.png"},"name":"gowinder个人博客","url":"https://gowinder.work/"},"url":"https://gowinder.work/gemini-cost-simulator-free/","wordCount":1922}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://gowinder.work/","name":"gowinder个人博客","position":1},{"@type":"ListItem","item":"https://gowinder.work/posts/","name":"所有文章","position":2},{"@type":"ListItem","item":"https://gowinder.work/gemini-cost-simulator-free/","name":"我给 agent 的账做了一个模拟器，然后把收费版砍了","position":3}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Bin Zhu","url":"https://github.com/gowinder"},"dateModified":"2026-11-27T09:00:00+08:00","datePublished":"2026-11-27T09:00:00+08:00","description":"跑 agent 之前没人算账，我做了个逐轮模拟 Gemini 成本的小工具。本来想收费，查完竞品发现全免费，支付链搭了一半直接砍掉。现在它免费挂着，数据难看，我把账都写出来。","genre":"posts","headline":"我给 agent 的账做了一个模拟器，然后把收费版砍了","image":"https://gowinder.work/images/avatar.png","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://gowinder.work/gemini-cost-simulator-free/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://gowinder.work/images/avatar.png"},"name":"gowinder个人博客","url":"https://gowinder.work/"},"url":"https://gowinder.work/gemini-cost-simulator-free/","wordCount":1947}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://gowinder.work/","name":"gowinder个人博客","position":1},{"@type":"ListItem","item":"https://gowinder.work/posts/","name":"所有文章","position":2},{"@type":"ListItem","item":"https://gowinder.work/gemini-cost-simulator-free/","name":"我给 agent 的账做了一个模拟器，然后把收费版砍了","position":3}]}</script>
     </head>
     <body class="
     article-page
@@ -490,6 +490,19 @@
     >Gemini Cost Simulator</a>，免费的，在线就能用。它干的事就一件：把一次 agent 运行按轮次拆开模拟，上下文怎么涨、thinking 按什么价算、总账大概落在哪里，先算给你看，再决定跑不跑。</p>
 <p>顺手还做了两件事。一是把涨价前后的价格档位放一起对比，这个 12 月 1 号就用得上了，后面细说。二是给它配了个 MCP server——agent 自己在动手之前就能先调用它估个价，不用人肉去网页上点。自检 16 项全过，已经上架官方 MCP Registry 和 Glama。页面做了英、西、葡三语，没什么特别的理由，Gemini 的用户本来就散在各地。</p>
 <p>东西不大。真正有意思的是它差点是个收费产品。</p>
+<figure class="yt-facade" data-yt="9WHZgaAFuGM" data-yt-title="How much does it cost to run a Gemini agent?">
+  <div class="yt-facade-stage">
+    <img class="yt-facade-poster" src="/images/yt/9WHZgaAFuGM.jpg" alt="How much does it cost to run a Gemini agent?" width="1280" height="720" loading="lazy" decoding="async">
+    <button type="button" class="yt-facade-btn" aria-label="Play video: How much does it cost to run a Gemini agent?">
+      <svg class="yt-facade-icon" viewBox="0 0 68 48" aria-hidden="true" focusable="false">
+        <path d="M66.52 7.74a8.32 8.32 0 0 0-5.85-5.9C55.34.56 34 .56 34 .56s-21.34 0-26.67 1.28a8.32 8.32 0 0 0-5.85 5.9A88.06 88.06 0 0 0 .21 24a88.06 88.06 0 0 0 1.27 16.26 8.32 8.32 0 0 0 5.85 5.9C12.66 47.44 34 47.44 34 47.44s21.34 0 26.67-1.28a8.32 8.32 0 0 0 5.85-5.9A88.06 88.06 0 0 0 67.79 24a88.06 88.06 0 0 0-1.27-16.26z" fill="currentColor"></path>
+        <path d="M27 34.5 44.5 24 27 13.5z" fill="#ffffff"></path>
+      </svg>
+    </button>
+  </div>
+  <figcaption class="yt-facade-caption">实机演示：估算 Gemini Agent 上下文缓存与多轮调用成本 · 2:05 · <a href="https://www.youtube.com/watch?v=9WHZgaAFuGM" target="_blank" rel="noopener noreferrer">YouTube</a></figcaption>
+</figure>
+
 <h2 id="收费版是怎么死的">收费版是怎么死的
 </h2><p>立项的时候我是按收费做的。计划也不复杂：免费版给基础模拟，保存场景、导出 CSV 这类便利功能放付费墙后面，支付链走我用惯的那套。代码写了一半，收款那边的商品都建上了。</p>
 <p>然后我去认真查了一遍竞品。</p>
@@ -679,7 +692,7 @@
                 src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
                 
                 >
-            </script><script type="text/javascript" src="/ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script>
+            </script><script type="text/javascript" src="/ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script><script type="text/javascript" src="/ts/custom.4ad9f5f1910eedd48c99b634d7ce8cb389dfad7c336893c1791435ea95d250c7.js" defer></script>
 <script>
     (function () {
         const customFont = document.createElement('link');

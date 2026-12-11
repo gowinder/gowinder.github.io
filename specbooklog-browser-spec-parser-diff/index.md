@@ -1,11 +1,14 @@
 # 把 948 页施工规范书塞进一个标签页：Safari 先翻车，279 条假删除是我自己写的
 
 
+
 ## 先说这是个什么
 
 [SpecBookLog](https://specbooklog.com) 是我做的一个纯浏览器工具：把 CSI MasterFormat 的施工规范书 PDF 拖进去，直接吐出 submittal log。不做上传，因为这类文件通常压在 NDA 和记录管理要求底下，客户连"能不能传到你的服务器"这一关都过不去。
 
 公开样本我用了三本：加州 DGS 的 master spec 255 页、密苏里 OA 的规范书 173 页、UFGS 二十章合订 948 页，合计 1,376 页。下面这些数字全部来自这三本，测不出来的我写测不出来。
+
+[Video: 60s overview: spec book in, submittal log out](https://www.youtube.com/watch?v=04rP1zR2f5w)
 
 ## 第一刀砍掉的不是功能，是另一个 worker
 
@@ -25,6 +28,8 @@
 
 真准不准只能靠人。36 行抽样审计：QA 关着的时候精确率 96.77%，QA 打开反而掉到 83.33%——这也正是默认关掉它的原因，界面上明写排除了多少条。召回那边手标 6 个章节拿到 81/81，但这只是 spot check，不能拿去代表 1,376 页。三本样本的页数、条目数和两档 QA 的对比都摆在[CSI 规范书解析基准页](https://specbooklog.com/benchmarks/csi-spec-book-parser-benchmark)上，我没有把它们四舍五入成一句好听话。
 
+[Video: Read-back: click any row, land on the exact page](https://www.youtube.com/watch?v=bOJ6ZAeWVFI)
+
 ## 279 条假删除，算法一行没改
 
 Addendum diff 是我最得意也最丢人的一块。
@@ -34,6 +39,10 @@ Addendum diff 是我最得意也最丢人的一块。
 坑不在 diff 算法，在作用域假设。同样的错在另外三本上分别是 165、141、86 条，形状完全一样。改成"仅重叠章节"口径——包里没重印的节属于 out of scope，进 `skippedSections`，绝不报 REMOVED——四条同时归零。修复是改默认作用域，解析器一行没动。
 
 顺手说两个我故意不做的事。标题行解析不出来的时候，那一节静默退出比对，宁少报不假报。标题 typo 修正会读成一增一删，我没有加模糊匹配去糊它——糊出来的结果是两个不同的 submittal 被静默合成一行，那种错没人看得出来。
+
+[Video: Addendum diff: one addendum, +3 page offset](https://www.youtube.com/watch?v=q1Hl93PzVGQ)
+
+五支视频的完整播放列表（涵盖 QA 开关与 Procore / Autodesk Build 导出）在这里：[SpecBookLog 播放列表](https://www.youtube.com/playlist?list=PLTcRFPXgqzTg)。
 
 ## 浏览器里跑 948 页，Safari 先白屏
 

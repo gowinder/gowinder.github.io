@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://gowinder.work/batch-rename-from-excel-csv/'>
 
-<link rel="stylesheet" href="/scss/style.min.663803bebe609202d5b39d848f2d7c2dc8b598a2d879efa079fa88893d29c49c.css"><meta property='og:title' content="用 Excel 或 CSV 批量重命名文件：三种能落地的做法 - gowinder个人博客">
+<link rel="stylesheet" href="/scss/style.min.512a3e10d72b109f5c6e8820fa086648b9af01b8dfcea7237f4f6c82a7c5e0e2.css"><meta property='og:title' content="用 Excel 或 CSV 批量重命名文件：三种能落地的做法 - gowinder个人博客">
 <meta property='og:description' content="手上有一张 Excel 表格，里面是旧文件名和新文件名的对照，怎么把它真正落到磁盘上？三种做法：PowerShell、shell 循环、图形工具，以及三个必踩的坑。">
 <meta property='og:url' content='https://gowinder.work/batch-rename-from-excel-csv/'>
 <meta property='og:site_name' content='gowinder个人博客'>
@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="手上有一张 Excel 表格，里面是旧文件名和新文件名的对照，怎么把它真正落到磁盘上？三种做法：PowerShell、shell 循环、图形工具，以及三个必踩的坑。"><meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content='https://gowinder.work/images/avatar.png' /><link rel="alternate" type="text/plain" href="https://gowinder.work/batch-rename-from-excel-csv/index.md">
     <link rel="shortcut icon" href="/favicon.ico" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Bin Zhu","url":"https://github.com/gowinder"},"dateModified":"2026-10-31T10:00:00+08:00","datePublished":"2026-10-31T10:00:00+08:00","description":"手上有一张 Excel 表格，里面是旧文件名和新文件名的对照，怎么把它真正落到磁盘上？三种做法：PowerShell、shell 循环、图形工具，以及三个必踩的坑。","genre":"posts","headline":"用 Excel 或 CSV 批量重命名文件：三种能落地的做法","image":"https://gowinder.work/images/avatar.png","inLanguage":"zh-CN","keywords":"excel, csv, automation, powershell, shell","mainEntityOfPage":{"@id":"https://gowinder.work/batch-rename-from-excel-csv/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://gowinder.work/images/avatar.png"},"name":"gowinder个人博客","url":"https://gowinder.work/"},"url":"https://gowinder.work/batch-rename-from-excel-csv/","wordCount":1437}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://gowinder.work/","name":"gowinder个人博客","position":1},{"@type":"ListItem","item":"https://gowinder.work/posts/","name":"所有文章","position":2},{"@type":"ListItem","item":"https://gowinder.work/batch-rename-from-excel-csv/","name":"用 Excel 或 CSV 批量重命名文件：三种能落地的做法","position":3}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Bin Zhu","url":"https://github.com/gowinder"},"dateModified":"2026-10-31T10:00:00+08:00","datePublished":"2026-10-31T10:00:00+08:00","description":"手上有一张 Excel 表格，里面是旧文件名和新文件名的对照，怎么把它真正落到磁盘上？三种做法：PowerShell、shell 循环、图形工具，以及三个必踩的坑。","genre":"posts","headline":"用 Excel 或 CSV 批量重命名文件：三种能落地的做法","image":"https://gowinder.work/images/avatar.png","inLanguage":"zh-CN","keywords":"excel, csv, automation, powershell, shell","mainEntityOfPage":{"@id":"https://gowinder.work/batch-rename-from-excel-csv/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://gowinder.work/images/avatar.png"},"name":"gowinder个人博客","url":"https://gowinder.work/"},"url":"https://gowinder.work/batch-rename-from-excel-csv/","wordCount":1500}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://gowinder.work/","name":"gowinder个人博客","position":1},{"@type":"ListItem","item":"https://gowinder.work/posts/","name":"所有文章","position":2},{"@type":"ListItem","item":"https://gowinder.work/batch-rename-from-excel-csv/","name":"用 Excel 或 CSV 批量重命名文件：三种能落地的做法","position":3}]}</script>
     </head>
     <body class="
     article-page
@@ -490,6 +490,19 @@
 <li><strong>C 列放一个&quot;是否冲突&quot;的检查</strong>，比如在 Excel 里用 <code>=COUNTIF(B:B,B2)&gt;1</code> 找出重复的新名字。两个文件改成同一个名字，第二个会直接覆盖第一个，而且<strong>没有回收站</strong>。</li>
 </ol>
 <p>导出成 CSV 时选 <strong>UTF-8</strong> 编码。Windows 的 Excel 默认导出 GBK，中文文件名到脚本里就变成乱码——这是第一个大坑。</p>
+<figure class="yt-facade" data-yt="4cL_2XoNtPA" data-yt-title="How to rename hundreds of files from a spreadsheet?">
+  <div class="yt-facade-stage">
+    <img class="yt-facade-poster" src="/images/yt/4cL_2XoNtPA.jpg" alt="How to rename hundreds of files from a spreadsheet?" width="1280" height="720" loading="lazy" decoding="async">
+    <button type="button" class="yt-facade-btn" aria-label="Play video: How to rename hundreds of files from a spreadsheet?">
+      <svg class="yt-facade-icon" viewBox="0 0 68 48" aria-hidden="true" focusable="false">
+        <path d="M66.52 7.74a8.32 8.32 0 0 0-5.85-5.9C55.34.56 34 .56 34 .56s-21.34 0-26.67 1.28a8.32 8.32 0 0 0-5.85 5.9A88.06 88.06 0 0 0 .21 24a88.06 88.06 0 0 0 1.27 16.26 8.32 8.32 0 0 0 5.85 5.9C12.66 47.44 34 47.44 34 47.44s21.34 0 26.67-1.28a8.32 8.32 0 0 0 5.85-5.9A88.06 88.06 0 0 0 67.79 24a88.06 88.06 0 0 0-1.27-16.26z" fill="currentColor"></path>
+        <path d="M27 34.5 44.5 24 27 13.5z" fill="#ffffff"></path>
+      </svg>
+    </button>
+  </div>
+  <figcaption class="yt-facade-caption">实机演示：用 CSV/Excel 对照表批量重命名数百个文件 · 1:47 · <a href="https://www.youtube.com/watch?v=4cL_2XoNtPA" target="_blank" rel="noopener noreferrer">YouTube</a></figcaption>
+</figure>
+
 <h2 id="做法一powershellwindows最稳">做法一：PowerShell（Windows，最稳）
 </h2><p>假设 <code>rename.csv</code> 和要改的文件在同一个目录：</p>
 <div class="highlight"><div class="chroma">
@@ -557,6 +570,19 @@
     >massrename.com</a> 就是因为卡在这个缝里：会写脚本的人不需要工具，不会写的人写不出来。它的做法是把 CSV 当成规则源——<a class="link" href="https://massrename.com/guides/rename-files-from-excel-list"  target="_blank" rel="noopener"
     >从 Excel 列表批量改名</a> 和 <a class="link" href="https://massrename.com/guides/rename-multiple-files-from-csv"  target="_blank" rel="noopener"
     >按 CSV 的列组合出新文件名</a> 这两条路径都支持，改之前能实时看到全部结果。</p>
+<figure class="yt-facade" data-yt="JwPN35iWmr0" data-yt-title="How to rename files in place in your browser (no upload, no install)">
+  <div class="yt-facade-stage">
+    <img class="yt-facade-poster" src="/images/yt/JwPN35iWmr0.jpg" alt="How to rename files in place in your browser (no upload, no install)" width="1280" height="720" loading="lazy" decoding="async">
+    <button type="button" class="yt-facade-btn" aria-label="Play video: How to rename files in place in your browser (no upload, no install)">
+      <svg class="yt-facade-icon" viewBox="0 0 68 48" aria-hidden="true" focusable="false">
+        <path d="M66.52 7.74a8.32 8.32 0 0 0-5.85-5.9C55.34.56 34 .56 34 .56s-21.34 0-26.67 1.28a8.32 8.32 0 0 0-5.85 5.9A88.06 88.06 0 0 0 .21 24a88.06 88.06 0 0 0 1.27 16.26 8.32 8.32 0 0 0 5.85 5.9C12.66 47.44 34 47.44 34 47.44s21.34 0 26.67-1.28a8.32 8.32 0 0 0 5.85-5.9A88.06 88.06 0 0 0 67.79 24a88.06 88.06 0 0 0-1.27-16.26z" fill="currentColor"></path>
+        <path d="M27 34.5 44.5 24 27 13.5z" fill="#ffffff"></path>
+      </svg>
+    </button>
+  </div>
+  <figcaption class="yt-facade-caption">实机演示：零上传、免安装在浏览器里原地批量改名（Mass Rename） · 2:07 · <a href="https://www.youtube.com/watch?v=JwPN35iWmr0" target="_blank" rel="noopener noreferrer">YouTube</a></figcaption>
+</figure>
+
 <h2 id="三个一定会踩的坑">三个一定会踩的坑
 </h2><p><strong>① 覆盖是不可逆的。</strong> 不管哪种方法，先备份，或者至少先做一次&quot;只输出不改&quot;的预演。改名脚本写错一个字符，几百个文件的名字就全乱了。</p>
 <p><strong>② 排序依赖会让结果变成随机的。</strong> 如果你的新名字里有 <code>001</code> <code>002</code> 这种序号，序号是按什么排的？文件名排序？修改时间？EXIF？在 Excel 里用 <code>=ROW()-1</code> 生成的序号是按<strong>表格行序</strong>排的，而表格行序是导入时的顺序——不是你以为的时间顺序。先在表里按正确的列排一次序，再生成序号。</p>
@@ -745,7 +771,7 @@
                 src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
                 
                 >
-            </script><script type="text/javascript" src="/ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script>
+            </script><script type="text/javascript" src="/ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script><script type="text/javascript" src="/ts/custom.4ad9f5f1910eedd48c99b634d7ce8cb389dfad7c336893c1791435ea95d250c7.js" defer></script>
 <script>
     (function () {
         const customFont = document.createElement('link');

@@ -1,6 +1,7 @@
 # ListBox控制样式自定义与绑定小记
 
 
+
 Silverlight中绑定自定义样式的ListBox,要注意以下几点
 
 1. ItemTemplate 指定的属性可以单独放在一个资源文件中.

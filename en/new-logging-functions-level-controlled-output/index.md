@@ -1,6 +1,7 @@
 # New Logging Functions: Formatted, Level-Controlled Log Output
 
 
+
 In the past, several of our systems used a fairly casual approach to log output: whatever the problem was, you just printed it. Timeout logs, error logs, ASSERTs, exceptions — all dumped into one file. That makes it inconvenient to read, and it makes it hard to react to urgent events. There was also no way to control the output level. Some output is only needed in the DEBUG build or the first RELEASE build; once the version stabilises, those logs are no longer needed. Log levels should all be controllable. I'll split this into two parts:  
 1. Controllable levels: control happens in two places. The first is the compile level, where preprocessor parameters or macros set the highest output level. The other is dynamic control, where a parameter sets the level and only messages below that value get printed. The compile-level value should take priority over the dynamic one, so you can conveniently control how much logging gets shown.  
 

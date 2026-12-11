@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://gowinder.work/urlchart-legacy-charts-clone/'>
 
-<link rel="stylesheet" href="/scss/style.min.663803bebe609202d5b39d848f2d7c2dc8b598a2d879efa079fa88893d29c49c.css"><meta property='og:title' content="我克隆了一个做了十年的小产品，然后发现楔子是假的 - gowinder个人博客">
+<link rel="stylesheet" href="/scss/style.min.512a3e10d72b109f5c6e8820fa086648b9af01b8dfcea7237f4f6c82a7c5e0e2.css"><meta property='og:title' content="我克隆了一个做了十年的小产品，然后发现楔子是假的 - gowinder个人博客">
 <meta property='og:description' content="UrlChart 是我照着 Image-Charts 克隆的图表图片 API。立项时的楔子是「Google 遗产语法没人接了」，上手实测才发现 QuickChart 早有兼容端点——但它返回 200 给你一张错图。这篇写楔子怎么被证伪、又怎么重写的，全是真跑出来的数据。">
 <meta property='og:url' content='https://gowinder.work/urlchart-legacy-charts-clone/'>
 <meta property='og:site_name' content='gowinder个人博客'>
@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="UrlChart 是我照着 Image-Charts 克隆的图表图片 API。立项时的楔子是「Google 遗产语法没人接了」，上手实测才发现 QuickChart 早有兼容端点——但它返回 200 给你一张错图。这篇写楔子怎么被证伪、又怎么重写的，全是真跑出来的数据。"><meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content='https://gowinder.work/images/avatar.png' /><link rel="alternate" type="text/plain" href="https://gowinder.work/urlchart-legacy-charts-clone/index.md">
     <link rel="shortcut icon" href="/favicon.ico" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Bin Zhu","url":"https://github.com/gowinder"},"dateModified":"2026-11-30T09:00:00+08:00","datePublished":"2026-11-30T09:00:00+08:00","description":"UrlChart 是我照着 Image-Charts 克隆的图表图片 API。立项时的楔子是「Google 遗产语法没人接了」，上手实测才发现 QuickChart 早有兼容端点——但它返回 200 给你一张错图。这篇写楔子怎么被证伪、又怎么重写的，全是真跑出来的数据。","genre":"posts","headline":"我克隆了一个做了十年的小产品，然后发现楔子是假的","image":"https://gowinder.work/images/avatar.png","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://gowinder.work/urlchart-legacy-charts-clone/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://gowinder.work/images/avatar.png"},"name":"gowinder个人博客","url":"https://gowinder.work/"},"url":"https://gowinder.work/urlchart-legacy-charts-clone/","wordCount":1906}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://gowinder.work/","name":"gowinder个人博客","position":1},{"@type":"ListItem","item":"https://gowinder.work/posts/","name":"所有文章","position":2},{"@type":"ListItem","item":"https://gowinder.work/urlchart-legacy-charts-clone/","name":"我克隆了一个做了十年的小产品，然后发现楔子是假的","position":3}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Bin Zhu","url":"https://github.com/gowinder"},"dateModified":"2026-11-30T09:00:00+08:00","datePublished":"2026-11-30T09:00:00+08:00","description":"UrlChart 是我照着 Image-Charts 克隆的图表图片 API。立项时的楔子是「Google 遗产语法没人接了」，上手实测才发现 QuickChart 早有兼容端点——但它返回 200 给你一张错图。这篇写楔子怎么被证伪、又怎么重写的，全是真跑出来的数据。","genre":"posts","headline":"我克隆了一个做了十年的小产品，然后发现楔子是假的","image":"https://gowinder.work/images/avatar.png","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://gowinder.work/urlchart-legacy-charts-clone/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://gowinder.work/images/avatar.png"},"name":"gowinder个人博客","url":"https://gowinder.work/"},"url":"https://gowinder.work/urlchart-legacy-charts-clone/","wordCount":1939}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://gowinder.work/","name":"gowinder个人博客","position":1},{"@type":"ListItem","item":"https://gowinder.work/posts/","name":"所有文章","position":2},{"@type":"ListItem","item":"https://gowinder.work/urlchart-legacy-charts-clone/","name":"我克隆了一个做了十年的小产品，然后发现楔子是假的","position":3}]}</script>
     </head>
     <body class="
     article-page
@@ -506,6 +506,19 @@
 <p>二，免费档能真用：每月 1,000 张唯一渲染、每分钟 60 次、画布最大 1000 像素一边，不用 key，也没有水印。限制在量和画布上，不在图上做手脚。</p>
 <p>三，给 agent 用：MCP server 已经上架官方 MCP Registry 和 Glama，agent 可以直接调它出图。n8n 的模板提交了官方审核，还在等，就只能写到这——没上线的不写成上线，这是规矩。至于本质，它就是个 URL，任何能嵌图片链接的地方都能用，这不需要谁批准。</p>
 <p>成本账也得算，不然 $29 不限量听着像自杀。实测下来渲染便宜得离谱：一台 6 美元级别的小机器，一天能出几十万张，摊下来一百万张图的机器成本不到 1 美元。所以这个生意的风险从来不是算力，是集中度——一个大用户拿唯一 URL 把量灌满。护栏就是冲这个定的：只计量缓存未命中的唯一渲染，软顶加每日触发线，超限先限流再谈。</p>
+<figure class="yt-facade" data-yt="WREwajMKBpI" data-yt-title="How to migrate from Google Image Charts without rewriting URLs">
+  <div class="yt-facade-stage">
+    <img class="yt-facade-poster" src="/images/yt/WREwajMKBpI.jpg" alt="How to migrate from Google Image Charts without rewriting URLs" width="1280" height="720" loading="lazy" decoding="async">
+    <button type="button" class="yt-facade-btn" aria-label="Play video: How to migrate from Google Image Charts without rewriting URLs">
+      <svg class="yt-facade-icon" viewBox="0 0 68 48" aria-hidden="true" focusable="false">
+        <path d="M66.52 7.74a8.32 8.32 0 0 0-5.85-5.9C55.34.56 34 .56 34 .56s-21.34 0-26.67 1.28a8.32 8.32 0 0 0-5.85 5.9A88.06 88.06 0 0 0 .21 24a88.06 88.06 0 0 0 1.27 16.26 8.32 8.32 0 0 0 5.85 5.9C12.66 47.44 34 47.44 34 47.44s21.34 0 26.67-1.28a8.32 8.32 0 0 0 5.85-5.9A88.06 88.06 0 0 0 67.79 24a88.06 88.06 0 0 0-1.27-16.26z" fill="currentColor"></path>
+        <path d="M27 34.5 44.5 24 27 13.5z" fill="#ffffff"></path>
+      </svg>
+    </button>
+  </div>
+  <figcaption class="yt-facade-caption">实机演示：不改原 URL 参数直接从 Google Image Charts 迁移（UrlChart） · 2:37 · <a href="https://www.youtube.com/watch?v=WREwajMKBpI" target="_blank" rel="noopener noreferrer">YouTube</a></figcaption>
+</figure>
+
 <h2 id="上线之后和关键词那一课">上线之后，和关键词那一课
 </h2><p>站是 11 月 19、20 号上线的，Waffo 生产在那一周接通，月付年付的真实结账会话都建过。现行版本 v1.1.3，上线第二天补了用例页，可索引集从 16 页到 18 页。没有什么发布即爆的故事，目录和 MCP 渠道在慢慢铺。</p>
 <p>顺便认领一课：这个项目差点死在关键词上。立项时我以为的旗舰迁移词，后来拿真工具一测，月搜索量 20。二十。获客计划当场重排：SEO 只守一个真有量的小簇（chart image api，KD 14），主力挪到目录站和 MCP 渠道。先测再建，又是这个规矩救了一次——立项包里凡是「我以为」，最后都要变成「我测过」。</p>
@@ -681,7 +694,7 @@
                 src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
                 
                 >
-            </script><script type="text/javascript" src="/ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script>
+            </script><script type="text/javascript" src="/ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script><script type="text/javascript" src="/ts/custom.4ad9f5f1910eedd48c99b634d7ce8cb389dfad7c336893c1791435ea95d250c7.js" defer></script>
 <script>
     (function () {
         const customFont = document.createElement('link');

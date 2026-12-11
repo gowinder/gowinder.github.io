@@ -1,6 +1,7 @@
 # Starting the Hyperion Sequel, Endymion
 
 
+
 The full set of original editions arrived right after New Year, and I never got a chance to read them. I'd meant to start from the first book, but I found the plot had lost its freshness, and reading it in English made it hard to keep going, so I decided to start straight from the sequel.
 
 Two days in, I've read two pages and run into a pile of unfamiliar words. Still, it's not too bad — without a dictionary I can more or less guess the plot, and with a dictionary I get it properly. But if you asked me to translate the whole thing into Chinese, I don't think I'm up to it. Right now I'm stuck at the beginner stage of "getting the gist".

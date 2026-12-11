@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://gowinder.work/en/helpferry-migration-undo-first/'>
 
-<link rel="stylesheet" href="/scss/style.min.663803bebe609202d5b39d848f2d7c2dc8b598a2d879efa079fa88893d29c49c.css"><meta property='og:title' content="I Built the Undo Button Before the Importer: Notes from HelpFerry - gowinder's Blog">
+<link rel="stylesheet" href="/scss/style.min.512a3e10d72b109f5c6e8820fa086648b9af01b8dfcea7237f4f6c82a7c5e0e2.css"><meta property='og:title' content="I Built the Undo Button Before the Importer: Notes from HelpFerry - gowinder's Blog">
 <meta property='og:description' content="HelpFerry moves help centres off old platforms. Before writing the importer I wrote the preview, the idempotency and the undo: re-run the same 50-page archive and you get 50 skips, 0 commits, still 50 articles. The semantic search floor ended up at 0.50, and the IndexNow key file turned out to be a 404 after launch. Every number here was actually run.">
 <meta property='og:url' content='https://gowinder.work/en/helpferry-migration-undo-first/'>
 <meta property='og:site_name' content='gowinder&#39;s Blog'>
@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="HelpFerry moves help centres off old platforms. Before writing the importer I wrote the preview, the idempotency and the undo: re-run the same 50-page archive and you get 50 skips, 0 commits, still 50 articles. The semantic search floor ended up at 0.50, and the IndexNow key file turned out to be a 404 after launch. Every number here was actually run."><meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content='https://gowinder.work/images/avatar.png' /><link rel="alternate" type="text/plain" href="https://gowinder.work/en/helpferry-migration-undo-first/index.md">
     <link rel="shortcut icon" href="/favicon.ico" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Bin Zhu","url":"https://github.com/gowinder"},"dateModified":"2026-12-10T09:00:00+08:00","datePublished":"2026-12-10T09:00:00+08:00","description":"HelpFerry moves help centres off old platforms. Before writing the importer I wrote the preview, the idempotency and the undo: re-run the same 50-page archive and you get 50 skips, 0 commits, still 50 articles. The semantic search floor ended up at 0.50, and the IndexNow key file turned out to be a 404 after launch. Every number here was actually run.","genre":"posts","headline":"I Built the Undo Button Before the Importer: Notes from HelpFerry","image":"https://gowinder.work/images/avatar.png","inLanguage":"en","mainEntityOfPage":{"@id":"https://gowinder.work/en/helpferry-migration-undo-first/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://gowinder.work/images/avatar.png"},"name":"gowinder's Blog","url":"https://gowinder.work/"},"url":"https://gowinder.work/en/helpferry-migration-undo-first/","wordCount":1295}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://gowinder.work/","name":"gowinder's Blog","position":1},{"@type":"ListItem","item":"https://gowinder.work/en/posts/","name":"Posts","position":2},{"@type":"ListItem","item":"https://gowinder.work/en/helpferry-migration-undo-first/","name":"I Built the Undo Button Before the Importer: Notes from HelpFerry","position":3}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Bin Zhu","url":"https://github.com/gowinder"},"dateModified":"2026-12-10T09:00:00+08:00","datePublished":"2026-12-10T09:00:00+08:00","description":"HelpFerry moves help centres off old platforms. Before writing the importer I wrote the preview, the idempotency and the undo: re-run the same 50-page archive and you get 50 skips, 0 commits, still 50 articles. The semantic search floor ended up at 0.50, and the IndexNow key file turned out to be a 404 after launch. Every number here was actually run.","genre":"posts","headline":"I Built the Undo Button Before the Importer: Notes from HelpFerry","image":"https://gowinder.work/images/avatar.png","inLanguage":"en","mainEntityOfPage":{"@id":"https://gowinder.work/en/helpferry-migration-undo-first/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://gowinder.work/images/avatar.png"},"name":"gowinder's Blog","url":"https://gowinder.work/"},"url":"https://gowinder.work/en/helpferry-migration-undo-first/","wordCount":1312}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://gowinder.work/","name":"gowinder's Blog","position":1},{"@type":"ListItem","item":"https://gowinder.work/en/posts/","name":"Posts","position":2},{"@type":"ListItem","item":"https://gowinder.work/en/helpferry-migration-undo-first/","name":"I Built the Undo Button Before the Importer: Notes from HelpFerry","position":3}]}</script>
     </head>
     <body class="
     article-page
@@ -485,6 +485,19 @@
     >HelpFerry</a> is a help centre product I built, and the selling point is not a prettier editor — it is that it actually moves your stuff off the old system. The stack is one sentence: Cloudflare Workers with Hono, data in D1, images in R2, admin and marketing pages rendered as HTML inside the Worker, no frontend framework. The whole move, written out, is on the <a class="link" href="https://helpferry.com/migration"  target="_blank" rel="noopener"
     >migration page</a>.</p>
 <p>The part that ate the time was not the pages but the importer. This post is only about the importer: why file upload sits in front, why I wrote undo before I wrote the import, and how a semantic similarity threshold got pushed from 0.40 to 0.50.</p>
+<figure class="yt-facade" data-yt="-UiggJRX4Hk" data-yt-title="How do I migrate a Helpjuice knowledge base without losing articles, images or old URLs?">
+  <div class="yt-facade-stage">
+    <img class="yt-facade-poster" src="/images/yt/-UiggJRX4Hk.jpg" alt="How do I migrate a Helpjuice knowledge base without losing articles, images or old URLs?" width="1280" height="720" loading="lazy" decoding="async">
+    <button type="button" class="yt-facade-btn" aria-label="Play video: How do I migrate a Helpjuice knowledge base without losing articles, images or old URLs?">
+      <svg class="yt-facade-icon" viewBox="0 0 68 48" aria-hidden="true" focusable="false">
+        <path d="M66.52 7.74a8.32 8.32 0 0 0-5.85-5.9C55.34.56 34 .56 34 .56s-21.34 0-26.67 1.28a8.32 8.32 0 0 0-5.85 5.9A88.06 88.06 0 0 0 .21 24a88.06 88.06 0 0 0 1.27 16.26 8.32 8.32 0 0 0 5.85 5.9C12.66 47.44 34 47.44 34 47.44s21.34 0 26.67-1.28a8.32 8.32 0 0 0 5.85-5.9A88.06 88.06 0 0 0 67.79 24a88.06 88.06 0 0 0-1.27-16.26z" fill="currentColor"></path>
+        <path d="M27 34.5 44.5 24 27 13.5z" fill="#ffffff"></path>
+      </svg>
+    </button>
+  </div>
+  <figcaption class="yt-facade-caption">Real-screen walkthrough: migrate a Helpjuice knowledge base with images and redirects intact (HelpFerry) · 2:23 · <a href="https://www.youtube.com/watch?v=-UiggJRX4Hk" target="_blank" rel="noopener noreferrer">YouTube</a></figcaption>
+</figure>
+
 <h2 id="the-entry-points-that-need-no-api-key-went-first">The entry points that need no API key went first
 </h2><p>Six kinds of sources. In code order, the first two are file upload and public-site crawl, and only then four API connectors: HelpDocs, Helpjuice, Zendesk, Intercom.</p>
 <p>Upload takes a ZIP of HTML or Markdown, a single page, or a CSV — for the CSV you do not tell me which column is the title, I score synonyms and map it myself, then show the chosen mapping in the preview. Crawl goes sitemap-first, 50 pages at most, robots.txt honoured all the way down, and the start page and every image checked against loopback, private ranges and <code>.internal</code>, so there is no SSRF hole.</p>
@@ -674,7 +687,7 @@
                 src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
                 
                 >
-            </script><script type="text/javascript" src="/ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script>
+            </script><script type="text/javascript" src="/ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script><script type="text/javascript" src="/ts/custom.4ad9f5f1910eedd48c99b634d7ce8cb389dfad7c336893c1791435ea95d250c7.js" defer></script>
 <script>
     (function () {
         const customFont = document.createElement('link');

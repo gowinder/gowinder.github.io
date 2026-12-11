@@ -1,6 +1,7 @@
 # APAD RK2808: Notes on Getting Root, and Mounting an NFS Network Drive
 
 
+
 See: [Getting root on the RK2808 System disk image, plus material on other custom firmware builds](http://hiapad.com/bbs/forum.php?mod=viewthread&tid=47&extra=page%3D2)
 
 [A basic tutorial for modifying Rockchip RK28XX Android system firmware images](http://lockeyue.spaces.live.com/blog/cns!B3988DF30734BED3!1553.entry)

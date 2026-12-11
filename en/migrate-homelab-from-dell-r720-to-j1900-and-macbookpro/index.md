@@ -1,6 +1,7 @@
 # Migrating My Home Server from a Dell R720 to a Snail Interstellar + MacBook Pro
 
 
+
 # Migrating My Home Server from a Dell R720 to a Snail Interstellar + MacBook Pro
 
 A few years ago I got into `HomeLab` and bought a second-hand `Dell R720` rack server to use as a home server. But this server's power consumption was too high—dual `cpu`s idled at nearly 200w. After switching to low-power `Xeon`s and installing only one `cpu`, it was still 100w+. Over a year the electricity bill added up, and in summer it got very hot. Later I used the `ipmi` tool and wrote some code in `python` to adjust the loud fans based on temperature, which made it much more comfortable, but in summer as the room temperature rose the fans still ramped up their speed dramatically. I always wanted to switch to a low-power server. I'd previously bought a `Snail Interstellar`, which uses a `j1900` and has very low power consumption, so I migrated the home server from the `Dell R720` to the `Snail Interstellar`.

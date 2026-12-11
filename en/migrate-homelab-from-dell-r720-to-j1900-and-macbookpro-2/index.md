@@ -1,6 +1,7 @@
 # Migrating My Home Server from a Dell R720 to a Snail Interstellar + MacBook Pro: Follow-up
 
 
+
 # Migrating My Home Server from a Dell R720 to a Snail Interstellar + MacBook Pro: Follow-up
 
 ## Gigabit Network Disconnection Problem

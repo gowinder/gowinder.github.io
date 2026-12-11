@@ -1,6 +1,7 @@
 # proxmox ve 中nvme电源管理问题导致的磁盘性能急剧下降问题
 
 
+
 # proxmox ve 中nvme电源管理问题导致的磁盘性能急剧下降问题
 
 这几天部署了`proxmox ve`双节点集群,正常用没什么问题,但是过了一天,`dell r720`这台主机,`ssh`上去发现`shell`的反应好慢,然后进去里面的`linux container`,也是反应慢得狠,每打一个命令,`zsh`都要卡半天.

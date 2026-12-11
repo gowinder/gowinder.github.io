@@ -1,11 +1,14 @@
 # Packing 948 Pages of Spec Books Into One Browser Tab: Safari Broke First, and the 279 False Deletions Were Mine
 
 
+
 ## First, what this is
 
 [SpecBookLog](https://specbooklog.com) is a browser-local tool I built: drag a CSI MasterFormat spec book PDF in, get a submittal log out. There is no upload, because these files usually sit under NDAs and records-management rules, and a lot of buyers can't clear the question "may this leave our network" at all.
 
 I used three public samples: California DGS's master spec at 255 pages, Missouri OA's spec book at 173 pages, and a twenty-chapter UFGS compilation at 948 pages — 1,376 pages total. Every number below comes from those three. Where I haven't measured something, I say so.
+
+[Video: 60s overview: spec book in, submittal log out](https://www.youtube.com/watch?v=04rP1zR2f5w)
 
 ## The first thing I cut wasn't a feature, it was another worker
 
@@ -25,6 +28,8 @@ What it means is mechanical: every extracted submittal records its `source_page`
 
 Whether the output is genuinely right only a human can say. On a 36-row sampled audit, precision was 96.77% with QA off and dropped to 83.33% with QA on — which is exactly why it defaults to off, with the excluded count printed on screen. For recall, six hand-labelled sections came back 81/81, but that's a spot check, not a claim about 1,376 pages. Page counts, entry counts, and the two QA modes side by side are all on the [CSI spec book parser benchmark page](https://specbooklog.com/benchmarks/csi-spec-book-parser-benchmark); I didn't round any of it into a nicer sentence.
 
+[Video: Read-back: click any row, land on the exact page](https://www.youtube.com/watch?v=bOJ6ZAeWVFI)
+
 ## 279 false deletions, and I didn't touch the algorithm
 
 The addendum diff is the part I'm both proudest of and most embarrassed by.
@@ -34,6 +39,10 @@ Take `T2505-01`, a 797-page spec book whose Addendum 5 is a 7-page packet reprin
 The bug wasn't in the diff algorithm. It was in the scope assumption. The same mistake on three more books produced 165, 141, and 86 rows, identical in shape. Switching to an "overlapping sections only" scope — sections not reprinted in the packet are out of scope, they go to `skippedSections` and are never reported as REMOVED — took all four to zero at once. The fix was changing a default, not the parser.
 
 Two things I deliberately don't do. When a section's title line won't parse, that section silently drops out of the comparison; I'd rather under-report than invent. And when a title typo gets corrected, it reads as one ADDED plus one REMOVED, because I didn't add fuzzy matching to paper over it. Fuzzy matching there silently merges two different submittals into one row, and nobody ever catches that.
+
+[Video: Addendum diff: one addendum, +3 page offset](https://www.youtube.com/watch?v=q1Hl93PzVGQ)
+
+All five videos, including the QA toggle and the Procore / Autodesk Build exports, are in one playlist: [SpecBookLog playlist](https://www.youtube.com/playlist?list=PLTcRFPXgqzTg).
 
 ## 948 pages in a browser tab, and Safari went blank first
 

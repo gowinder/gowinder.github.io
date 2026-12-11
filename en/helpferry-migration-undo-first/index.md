@@ -1,11 +1,14 @@
 # I Built the Undo Button Before the Importer: Notes from HelpFerry
 
 
+
 ## First, what this is
 
 [HelpFerry](https://helpferry.com) is a help centre product I built, and the selling point is not a prettier editor — it is that it actually moves your stuff off the old system. The stack is one sentence: Cloudflare Workers with Hono, data in D1, images in R2, admin and marketing pages rendered as HTML inside the Worker, no frontend framework. The whole move, written out, is on the [migration page](https://helpferry.com/migration).
 
 The part that ate the time was not the pages but the importer. This post is only about the importer: why file upload sits in front, why I wrote undo before I wrote the import, and how a semantic similarity threshold got pushed from 0.40 to 0.50.
+
+[Video: How do I migrate a Helpjuice knowledge base without losing articles, images or old URLs?](https://www.youtube.com/watch?v=-UiggJRX4Hk)
 
 ## The entry points that need no API key went first
 

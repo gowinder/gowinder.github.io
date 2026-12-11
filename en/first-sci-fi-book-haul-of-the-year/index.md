@@ -1,6 +1,7 @@
 # The First Sci-Fi Book Haul of the Second Half of This Year Has Arrived
 
 
+
 [![DSC04231](http://gowinder.files.wordpress.com/2010/10/dsc04231_thumb.jpg "DSC04231")](http://gowinder.files.wordpress.com/2010/10/dsc04231.jpg)
 
 The batch is Mission of Gravity, The Martian Chronicles and True Names. Mission of Gravity uses that cover — and wow, that illustration is from some old issue of Science Fiction World. Even back then I was wondering how a plane like that flies. No engine — is it a glider? No idea whether it has anything to do with the novel. Word is this book is hard core. So I bought it.

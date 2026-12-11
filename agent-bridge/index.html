@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://gowinder.work/agent-bridge/'>
 
-<link rel="stylesheet" href="/scss/style.min.663803bebe609202d5b39d848f2d7c2dc8b598a2d879efa079fa88893d29c49c.css"><meta property='og:title' content="离开工位以后：我给 Mac 上的 agent 装了一个手机入口，以及为什么手机上说「可以，合并」不算数 - gowinder个人博客">
+<link rel="stylesheet" href="/scss/style.min.512a3e10d72b109f5c6e8820fa086648b9af01b8dfcea7237f4f6c82a7c5e0e2.css"><meta property='og:title' content="离开工位以后：我给 Mac 上的 agent 装了一个手机入口，以及为什么手机上说「可以，合并」不算数 - gowinder个人博客">
 <meta property='og:description' content="上一篇写结果文件，讲的是协调方和执行方怎么交接。那套东西能跑，但有个前提我当时绕过去了：执行方在本机，人也得在本机。后来我把重活收回本机自己跑，这个前提就变成了每天的问题——活在 Mac 上，人经常不在 Mac 跟前。\n">
 <meta property='og:url' content='https://gowinder.work/agent-bridge/'>
 <meta property='og:site_name' content='gowinder个人博客'>
@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="上一篇写结果文件，讲的是协调方和执行方怎么交接。那套东西能跑，但有个前提我当时绕过去了：执行方在本机，人也得在本机。后来我把重活收回本机自己跑，这个前提就变成了每天的问题——活在 Mac 上，人经常不在 Mac 跟前。\n"><meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content='https://gowinder.work/images/avatar.png' /><link rel="alternate" type="text/plain" href="https://gowinder.work/agent-bridge/index.md">
     <link rel="shortcut icon" href="/favicon.ico" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Bin Zhu","url":"https://github.com/gowinder"},"dateModified":"2026-11-15T20:00:00+08:00","datePublished":"2026-11-15T20:00:00+08:00","description":"上一篇写结果文件，讲的是协调方和执行方怎么交接。那套东西能跑，但有个前提我当时绕过去了：执行方在本机，人也得在本机。后来我把重活收回本机自己跑，这个前提就变成了每天的问题——活在 Mac 上，人经常不在 Mac 跟前。\n","genre":"posts","headline":"离开工位以后：我给 Mac 上的 agent 装了一个手机入口，以及为什么手机上说「可以，合并」不算数","image":"https://gowinder.work/images/avatar.png","inLanguage":"zh-CN","keywords":"agent, claude code, pi, 工作流, 远程控制","mainEntityOfPage":{"@id":"https://gowinder.work/agent-bridge/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://gowinder.work/images/avatar.png"},"name":"gowinder个人博客","url":"https://gowinder.work/"},"url":"https://gowinder.work/agent-bridge/","wordCount":3897}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://gowinder.work/","name":"gowinder个人博客","position":1},{"@type":"ListItem","item":"https://gowinder.work/posts/","name":"所有文章","position":2},{"@type":"ListItem","item":"https://gowinder.work/agent-bridge/","name":"离开工位以后：我给 Mac 上的 agent 装了一个手机入口，以及为什么手机上说「可以，合并」不算数","position":3}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Bin Zhu","url":"https://github.com/gowinder"},"dateModified":"2026-11-15T20:00:00+08:00","datePublished":"2026-11-15T20:00:00+08:00","description":"上一篇写结果文件，讲的是协调方和执行方怎么交接。那套东西能跑，但有个前提我当时绕过去了：执行方在本机，人也得在本机。后来我把重活收回本机自己跑，这个前提就变成了每天的问题——活在 Mac 上，人经常不在 Mac 跟前。\n","genre":"posts","headline":"离开工位以后：我给 Mac 上的 agent 装了一个手机入口，以及为什么手机上说「可以，合并」不算数","image":"https://gowinder.work/images/avatar.png","inLanguage":"zh-CN","keywords":"agent, claude code, pi, 工作流, 远程控制","mainEntityOfPage":{"@id":"https://gowinder.work/agent-bridge/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://gowinder.work/images/avatar.png"},"name":"gowinder个人博客","url":"https://gowinder.work/"},"url":"https://gowinder.work/agent-bridge/","wordCount":3939}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://gowinder.work/","name":"gowinder个人博客","position":1},{"@type":"ListItem","item":"https://gowinder.work/posts/","name":"所有文章","position":2},{"@type":"ListItem","item":"https://gowinder.work/agent-bridge/","name":"离开工位以后：我给 Mac 上的 agent 装了一个手机入口，以及为什么手机上说「可以，合并」不算数","position":3}]}</script>
     </head>
     <body class="
     article-page
@@ -487,6 +487,19 @@
 </h2><p>Mac 上装个 daemon，加一个菜单栏的小应用。它只往外连，连到 Cloudflare 的中继上挂着，家里网络不开放任何入站的东西，不用端口映射也不用改防火墙，我比较在意这条，为了远程回个话在路由器上开个洞，我不干。</p>
 <p>中继看不见内容。浏览器和 Mac 之间是 Noise 端到端加密的，它只管转发密文，顶多知道房间号、什么时候有流量、多大的包。配对也不搞账号那一套，本机生成一个一次性令牌，只有哈希传到中继，令牌本身放在链接的 # 后面，那部分浏览器本来就不会发给服务器。配对时手机和 Mac 上各出一个 6 位的码，对上了才算数，令牌用完就废，几分钟过期。</p>
 <p>麻烦的是适配器，每个 agent 存会话、收消息的方式都不一样，只能一个个接。Claude Desktop 的 Code、Claude Code 的命令行、ChatGPT 的 Codex、Codex 命令行、Antigravity、DeepSeek Harness，后来还有 pi。接完还得如实标能力，读不全的就标 partial。这些 agent 没有哪个给过稳定的接口，硬说全支持是骗人，也骗自己。</p>
+<figure class="yt-facade" data-yt="9Myl5S5Sglw" data-yt-title="How to run your Mac&#39;s coding agents from your phone">
+  <div class="yt-facade-stage">
+    <img class="yt-facade-poster" src="/images/yt/9Myl5S5Sglw.jpg" alt="How to run your Mac&#39;s coding agents from your phone" width="1280" height="720" loading="lazy" decoding="async">
+    <button type="button" class="yt-facade-btn" aria-label="Play video: How to run your Mac&#39;s coding agents from your phone">
+      <svg class="yt-facade-icon" viewBox="0 0 68 48" aria-hidden="true" focusable="false">
+        <path d="M66.52 7.74a8.32 8.32 0 0 0-5.85-5.9C55.34.56 34 .56 34 .56s-21.34 0-26.67 1.28a8.32 8.32 0 0 0-5.85 5.9A88.06 88.06 0 0 0 .21 24a88.06 88.06 0 0 0 1.27 16.26 8.32 8.32 0 0 0 5.85 5.9C12.66 47.44 34 47.44 34 47.44s21.34 0 26.67-1.28a8.32 8.32 0 0 0 5.85-5.9A88.06 88.06 0 0 0 67.79 24a88.06 88.06 0 0 0-1.27-16.26z" fill="currentColor"></path>
+        <path d="M27 34.5 44.5 24 27 13.5z" fill="#ffffff"></path>
+      </svg>
+    </button>
+  </div>
+  <figcaption class="yt-facade-caption">实机演示：用手机远程查看与操作 Mac 上的编码 Agent（Agent Bridge） · 2:17 · <a href="https://www.youtube.com/watch?v=9Myl5S5Sglw" target="_blank" rel="noopener noreferrer">YouTube</a></figcaption>
+</figure>
+
 <h2 id="功能都是用出来的">功能都是用出来的
 </h2><p>第一版只有镜像，把桌面上的会话搬到手机上，能看能回。够用了几天，然后就卡在批准上，手机上说「可以，合并」，它不认。这个问题值得单独一节，放在后面。</p>
 <p>破局的是托管会话。往别人的会话里塞话，语义上就是转达，那就不塞了，让 Bridge 自己拉起一个 Claude Code 进程，输入口归它管。从网页新建的会话都是这种，工具调用要批准、agent 要提问，都走协议回到浏览器，手机上点同意或者拒绝，是真的生效。代价是这种会话在桌面应用里看不到，两边是两套。0.1.7 上线之后，我的使用习惯就慢慢全挪过来了。</p>
@@ -741,7 +754,7 @@
                 src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
                 
                 >
-            </script><script type="text/javascript" src="/ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script>
+            </script><script type="text/javascript" src="/ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script><script type="text/javascript" src="/ts/custom.4ad9f5f1910eedd48c99b634d7ce8cb389dfad7c336893c1791435ea95d250c7.js" defer></script>
 <script>
     (function () {
         const customFont = document.createElement('link');

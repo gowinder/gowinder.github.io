@@ -1,6 +1,7 @@
 # Fixing 'nestjsx/crud xxxRepository not found'
 
 
+
 # Fixing 'nestjsx/crud xxxRepository not found'
 
 `nestjsx/crud` can quickly generate the `CRUD` operation `APIs` of the corresponding `service` and `controller` for the `typeorm` objects defined with `@Entity`.

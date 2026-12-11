@@ -1,6 +1,7 @@
 # Batch renaming files from an Excel or CSV list: three approaches that actually work
 
 
+
 # Batch renaming files from an Excel or CSV list
 
 If you are cleaning up photos, scans, lecture videos or invoices, the situation is usually the same: **you already have a table**. Column A is the current filename, column B is what you want it to be, maybe column C is a capture date and D is a client code. The hard part is not inventing new names. It is turning that table into actual renames on disk.
@@ -16,6 +17,8 @@ Whatever method you use, do three things first:
 3. **Add a collision check.** In Excel, `=COUNTIF(B:B,B2)>1` finds duplicate target names. Two files renamed to the same name means the second silently overwrites the first — and there is **no recycle bin** for that.
 
 When exporting CSV, choose **UTF-8**. Excel on Windows defaults to the system codepage, and any non-ASCII filename turns into mojibake inside your script. That is trap number one.
+
+[Video: How to rename hundreds of files from a spreadsheet?](https://www.youtube.com/watch?v=4cL_2XoNtPA)
 
 ## Approach 1: PowerShell (Windows, most reliable)
 
@@ -65,6 +68,8 @@ Traps:
 If this is a one-off, or the rule is genuinely complex — sort by capture date, by EXIF timestamp, by content hash — writing a script can cost more than doing it once by hand. A GUI tool wins there, at the price of losing reusability.
 
 This gap is why I built [massrename.com](https://massrename.com): people who can write the script do not need a tool, and people who cannot, cannot. It treats a CSV as the rule source — both [renaming from an Excel list](https://massrename.com/guides/rename-files-from-excel-list) and [composing new names from CSV columns](https://massrename.com/guides/rename-multiple-files-from-csv) are supported, with a live preview of every result before anything moves.
+
+[Video: How to rename files in place in your browser (no upload, no install)](https://www.youtube.com/watch?v=JwPN35iWmr0)
 
 ## Three traps you will hit
 

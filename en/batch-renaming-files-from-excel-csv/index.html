@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://gowinder.work/en/batch-renaming-files-from-excel-csv/'>
 
-<link rel="stylesheet" href="/scss/style.min.663803bebe609202d5b39d848f2d7c2dc8b598a2d879efa079fa88893d29c49c.css"><meta property='og:title' content="Batch renaming files from an Excel or CSV list: three approaches that actually work - gowinder's Blog">
+<link rel="stylesheet" href="/scss/style.min.512a3e10d72b109f5c6e8820fa086648b9af01b8dfcea7237f4f6c82a7c5e0e2.css"><meta property='og:title' content="Batch renaming files from an Excel or CSV list: three approaches that actually work - gowinder's Blog">
 <meta property='og:description' content="You already have a spreadsheet with old names in column A and new names in column B. How do you get that onto disk? PowerShell, a shell loop, or a GUI tool — plus the three traps everyone hits.">
 <meta property='og:url' content='https://gowinder.work/en/batch-renaming-files-from-excel-csv/'>
 <meta property='og:site_name' content='gowinder&#39;s Blog'>
@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="You already have a spreadsheet with old names in column A and new names in column B. How do you get that onto disk? PowerShell, a shell loop, or a GUI tool — plus the three traps everyone hits."><meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content='https://gowinder.work/images/avatar.png' /><link rel="alternate" type="text/plain" href="https://gowinder.work/en/batch-renaming-files-from-excel-csv/index.md">
     <link rel="shortcut icon" href="/favicon.ico" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Bin Zhu","url":"https://github.com/gowinder"},"dateModified":"2026-10-31T10:00:00+08:00","datePublished":"2026-10-31T10:00:00+08:00","description":"You already have a spreadsheet with old names in column A and new names in column B. How do you get that onto disk? PowerShell, a shell loop, or a GUI tool — plus the three traps everyone hits.","genre":"posts","headline":"Batch renaming files from an Excel or CSV list: three approaches that actually work","image":"https://gowinder.work/images/avatar.png","inLanguage":"en","keywords":"excel, csv, automation, powershell, shell","mainEntityOfPage":{"@id":"https://gowinder.work/en/batch-renaming-files-from-excel-csv/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://gowinder.work/images/avatar.png"},"name":"gowinder's Blog","url":"https://gowinder.work/"},"url":"https://gowinder.work/en/batch-renaming-files-from-excel-csv/","wordCount":696}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://gowinder.work/","name":"gowinder's Blog","position":1},{"@type":"ListItem","item":"https://gowinder.work/en/posts/","name":"Posts","position":2},{"@type":"ListItem","item":"https://gowinder.work/en/batch-renaming-files-from-excel-csv/","name":"Batch renaming files from an Excel or CSV list: three approaches that actually work","position":3}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Bin Zhu","url":"https://github.com/gowinder"},"dateModified":"2026-10-31T10:00:00+08:00","datePublished":"2026-10-31T10:00:00+08:00","description":"You already have a spreadsheet with old names in column A and new names in column B. How do you get that onto disk? PowerShell, a shell loop, or a GUI tool — plus the three traps everyone hits.","genre":"posts","headline":"Batch renaming files from an Excel or CSV list: three approaches that actually work","image":"https://gowinder.work/images/avatar.png","inLanguage":"en","keywords":"excel, csv, automation, powershell, shell","mainEntityOfPage":{"@id":"https://gowinder.work/en/batch-renaming-files-from-excel-csv/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://gowinder.work/images/avatar.png"},"name":"gowinder's Blog","url":"https://gowinder.work/"},"url":"https://gowinder.work/en/batch-renaming-files-from-excel-csv/","wordCount":729}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://gowinder.work/","name":"gowinder's Blog","position":1},{"@type":"ListItem","item":"https://gowinder.work/en/posts/","name":"Posts","position":2},{"@type":"ListItem","item":"https://gowinder.work/en/batch-renaming-files-from-excel-csv/","name":"Batch renaming files from an Excel or CSV list: three approaches that actually work","position":3}]}</script>
     </head>
     <body class="
     article-page
@@ -490,6 +490,19 @@
 <li><strong>Add a collision check.</strong> In Excel, <code>=COUNTIF(B:B,B2)&gt;1</code> finds duplicate target names. Two files renamed to the same name means the second silently overwrites the first — and there is <strong>no recycle bin</strong> for that.</li>
 </ol>
 <p>When exporting CSV, choose <strong>UTF-8</strong>. Excel on Windows defaults to the system codepage, and any non-ASCII filename turns into mojibake inside your script. That is trap number one.</p>
+<figure class="yt-facade" data-yt="4cL_2XoNtPA" data-yt-title="How to rename hundreds of files from a spreadsheet?">
+  <div class="yt-facade-stage">
+    <img class="yt-facade-poster" src="/images/yt/4cL_2XoNtPA.jpg" alt="How to rename hundreds of files from a spreadsheet?" width="1280" height="720" loading="lazy" decoding="async">
+    <button type="button" class="yt-facade-btn" aria-label="Play video: How to rename hundreds of files from a spreadsheet?">
+      <svg class="yt-facade-icon" viewBox="0 0 68 48" aria-hidden="true" focusable="false">
+        <path d="M66.52 7.74a8.32 8.32 0 0 0-5.85-5.9C55.34.56 34 .56 34 .56s-21.34 0-26.67 1.28a8.32 8.32 0 0 0-5.85 5.9A88.06 88.06 0 0 0 .21 24a88.06 88.06 0 0 0 1.27 16.26 8.32 8.32 0 0 0 5.85 5.9C12.66 47.44 34 47.44 34 47.44s21.34 0 26.67-1.28a8.32 8.32 0 0 0 5.85-5.9A88.06 88.06 0 0 0 67.79 24a88.06 88.06 0 0 0-1.27-16.26z" fill="currentColor"></path>
+        <path d="M27 34.5 44.5 24 27 13.5z" fill="#ffffff"></path>
+      </svg>
+    </button>
+  </div>
+  <figcaption class="yt-facade-caption">Real-screen walkthrough: rename hundreds of files from a spreadsheet · 1:47 · <a href="https://www.youtube.com/watch?v=4cL_2XoNtPA" target="_blank" rel="noopener noreferrer">YouTube</a></figcaption>
+</figure>
+
 <h2 id="approach-1-powershell-windows-most-reliable">Approach 1: PowerShell (Windows, most reliable)
 </h2><p>Assume <code>rename.csv</code> sits in the same folder as the files:</p>
 <div class="highlight"><div class="chroma">
@@ -557,6 +570,19 @@
     >massrename.com</a>: people who can write the script do not need a tool, and people who cannot, cannot. It treats a CSV as the rule source — both <a class="link" href="https://massrename.com/guides/rename-files-from-excel-list"  target="_blank" rel="noopener"
     >renaming from an Excel list</a> and <a class="link" href="https://massrename.com/guides/rename-multiple-files-from-csv"  target="_blank" rel="noopener"
     >composing new names from CSV columns</a> are supported, with a live preview of every result before anything moves.</p>
+<figure class="yt-facade" data-yt="JwPN35iWmr0" data-yt-title="How to rename files in place in your browser (no upload, no install)">
+  <div class="yt-facade-stage">
+    <img class="yt-facade-poster" src="/images/yt/JwPN35iWmr0.jpg" alt="How to rename files in place in your browser (no upload, no install)" width="1280" height="720" loading="lazy" decoding="async">
+    <button type="button" class="yt-facade-btn" aria-label="Play video: How to rename files in place in your browser (no upload, no install)">
+      <svg class="yt-facade-icon" viewBox="0 0 68 48" aria-hidden="true" focusable="false">
+        <path d="M66.52 7.74a8.32 8.32 0 0 0-5.85-5.9C55.34.56 34 .56 34 .56s-21.34 0-26.67 1.28a8.32 8.32 0 0 0-5.85 5.9A88.06 88.06 0 0 0 .21 24a88.06 88.06 0 0 0 1.27 16.26 8.32 8.32 0 0 0 5.85 5.9C12.66 47.44 34 47.44 34 47.44s21.34 0 26.67-1.28a8.32 8.32 0 0 0 5.85-5.9A88.06 88.06 0 0 0 67.79 24a88.06 88.06 0 0 0-1.27-16.26z" fill="currentColor"></path>
+        <path d="M27 34.5 44.5 24 27 13.5z" fill="#ffffff"></path>
+      </svg>
+    </button>
+  </div>
+  <figcaption class="yt-facade-caption">Real-screen walkthrough: rename files in place in your browser with no upload or install (Mass Rename) · 2:07 · <a href="https://www.youtube.com/watch?v=JwPN35iWmr0" target="_blank" rel="noopener noreferrer">YouTube</a></figcaption>
+</figure>
+
 <h2 id="three-traps-you-will-hit">Three traps you will hit
 </h2><p><strong>① Overwrites are irreversible.</strong> Back up, or at minimum do a preview pass that writes nothing. One wrong character in a rename script can scramble hundreds of filenames.</p>
 <p><strong>② Sorting assumptions make results random.</strong> If your new names contain <code>001</code>, <code>002</code>, what determines that order? Filename sort? Modified time? EXIF? <code>=ROW()-1</code> in Excel numbers rows in <strong>sheet order</strong>, which is the import order — not the chronological order you assume. Sort the sheet by the right column <em>before</em> generating numbers.</p>
@@ -745,7 +771,7 @@
                 src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
                 
                 >
-            </script><script type="text/javascript" src="/ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script>
+            </script><script type="text/javascript" src="/ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script><script type="text/javascript" src="/ts/custom.4ad9f5f1910eedd48c99b634d7ce8cb389dfad7c336893c1791435ea95d250c7.js" defer></script>
 <script>
     (function () {
         const customFont = document.createElement('link');

@@ -1,6 +1,7 @@
 # Notes on Deploying a Two-Node HA Cluster and GlusterFS Distributed File System on Proxmox VE
 
 
+
 # Deploying a Two-Node HA Cluster and GlusterFS Distributed File System on Proxmox VE
 
 **Make sure both pve nodes run the same version**

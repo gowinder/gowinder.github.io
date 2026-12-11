@@ -1,6 +1,7 @@
 # 直接使用cifs.ko挂载WINDOWS 共享
 
 
+
 在网上找到的,[http://myapad.wordpress.com/author/xaueious/](http://myapad.wordpress.com/author/xaueious/ "http://myapad.wordpress.com/author/xaueious/")
 
 这个家伙,用爱可视的内核源代码编了一个cifs的RK2808可用模块

@@ -1,6 +1,7 @@
 # Test Results for the Time Service
 
 
+
 After a simple test: generate 500,000 timers, then insert the pointers into a list and into a priority\_queue respectively, with the priority\_queue using a vector container (it can't use list). First I used list's own sort function: 516ms, and I ran it several times, always above 500ms and below 550ms. For the priority\_queue, on top of the existing 500,000 I did 100,000 insertions, 31ms in total, 0.00031ms per event on average.  
 The output looks like this:  
 list sort time:516 ms  

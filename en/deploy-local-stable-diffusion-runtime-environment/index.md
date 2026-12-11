@@ -1,6 +1,7 @@
 # Deploy a Local Stable Diffusion Runtime Environment
 
 
+
 # Deploy a Local Stable Diffusion Runtime Environment
 
 `midjourney` has been quite popular lately, but it has started charging—10 dollars a month, which is more than I can afford—so I switched to the open-source `Stable Diffusion`. You can deploy it on `Google Colab` with one click:

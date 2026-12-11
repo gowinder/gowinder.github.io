@@ -1,6 +1,7 @@
 # D3D8 Windowed Mode Vsync! Fighting Tearing!
 
 
+
 Today the boss said the DEMO felt a bit choppy. One look and it turned out to be a vertical sync problem! So I added the vsync attribute to HGE's parameters — no dice. A bit of reading and I found that D3D8 can only do vertical sync in fullscreen mode. Almighty Microsoft, are you doing this to us on purpose?
 
 I dug up some references. This lack of sync is called Image Tearing. Roughly: the data the graphics card sends to the monitor goes row by row, not a whole screen at a time, so when the card has sent part of a screen and you write data into video memory at that moment, the image ends up misaligned!

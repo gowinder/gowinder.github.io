@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://gowinder.work/proxmox-ve-%E5%A2%9E%E5%8A%A0%E8%87%AA%E5%8A%A8trim%E7%9A%84cron-job/'>
 
-<link rel="stylesheet" href="/scss/style.min.663803bebe609202d5b39d848f2d7c2dc8b598a2d879efa079fa88893d29c49c.css"><meta property='og:title' content="proxmox ve 增加自动trim的cron job - gowinder个人博客">
+<link rel="stylesheet" href="/scss/style.min.512a3e10d72b109f5c6e8820fa086648b9af01b8dfcea7237f4f6c82a7c5e0e2.css"><meta property='og:title' content="proxmox ve 增加自动trim的cron job - gowinder个人博客">
 <meta property='og:description' content="proxmox ve 增加自动trim的cron job 检查状态 1 2 3 4 5 6 7 8 sudo systemctl status fstrim.timer # output: ● fstrim.timer - Discard unused blocks once a week Loaded: loaded (/lib/systemd/system/fstrim.timer; disabled; vendor preset: enabled) Active: inactive (dead) Trigger: n/a Triggers: ● fstrim.service Docs: man:fstrim 开启服务 1 sudo systemctl start fstrim.timer 检查下次清理时间 1 2 3 4 5 6 7 8 9 10 11 12 13 14 sudo systemctl list-timers --all # output: NEXT LEFT LAST PASSED UNIT ACTIVATES Fri 2023-02-17 23:54:54 CST 8h left Thu 2023-02-16 23:54:54 CST 15h ago systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.servi&gt; Sat 2023-02-18 00:00:00 CST 8h left Fri 2023-02-17 00:00:00 CST 15h ago atop-rotate.timer atop-rotate.service Sat 2023-02-18 00:00:00 CST 8h left Fri 2023-02-17 00:00:00 CST 15h ago logrotate.timer logrotate.service Sat 2023-02-18 00:00:00 CST 8h left Fri 2023-02-17 00:00:00 CST 15h ago man-db.timer man-db.service Sat 2023-02-18 04:19:48 CST 13h left Fri 2023-02-17 05:29:22 CST 9h ago pve-daily-update.timer pve-daily-update.service Sat 2023-02-18 05:18:55 CST 14h left Fri 2023-02-17 06:45:48 CST 8h ago apt-daily.timer apt-daily.service Sat 2023-02-18 06:41:05 CST 15h left Fri 2023-02-17 06:02:36 CST 9h ago apt-daily-upgrade.timer apt-daily-upgrade.service Sun 2023-02-19 03:10:12 CST 1 day 12h left Sun 2023-02-12 03:10:19 CST 5 days ago e2scrub_all.timer e2scrub_all.service Mon 2023-02-20 00:37:59 CST 2 days left n/a n/a fstrim.timer fstrim.service n/a n/a n/a n/a pvesr.timer 完成\n">
 <meta property='og:url' content='https://gowinder.work/proxmox-ve-%E5%A2%9E%E5%8A%A0%E8%87%AA%E5%8A%A8trim%E7%9A%84cron-job/'>
 <meta property='og:site_name' content='gowinder个人博客'>
@@ -802,7 +802,7 @@
                 src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
                 
                 >
-            </script><script type="text/javascript" src="/ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script>
+            </script><script type="text/javascript" src="/ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script><script type="text/javascript" src="/ts/custom.4ad9f5f1910eedd48c99b634d7ce8cb389dfad7c336893c1791435ea95d250c7.js" defer></script>
 <script>
     (function () {
         const customFont = document.createElement('link');

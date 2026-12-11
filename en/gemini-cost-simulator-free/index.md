@@ -1,6 +1,7 @@
 # I Built a Cost Simulator for My Agent Runs, Then Killed the Paid Version
 
 
+
 ## You don't feel it while the money burns
 
 I run agents every day now. Read this code, change that file, run the tests, round after round. It flows so well that money never crosses my mind.
@@ -18,6 +19,8 @@ So I built one that simulates per turn.
 Two extras came along. One is a side-by-side of the price tiers before and after the change coming on December 1, which I'll get to. The other is an MCP server, so an agent can call the simulator itself and get an estimate before it starts, instead of a human clicking around a web page. Self-test: 16 out of 16. It's listed on the official MCP Registry and on Glama. The pages are in English, Spanish, and Brazilian Portuguese — no deep reason, Gemini's users are scattered everywhere anyway.
 
 It's a small thing. The interesting part is that it almost wasn't free.
+
+[Video: How much does it cost to run a Gemini agent?](https://www.youtube.com/watch?v=9WHZgaAFuGM)
 
 ## How the paid version died
 

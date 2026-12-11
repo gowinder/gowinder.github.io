@@ -1,6 +1,7 @@
 # APAD RK2808 开ROOT权限注意事项,挂NFS网络硬盘
 
 
+
 参见:[RK2808 System磁盘映像拿到root权限, 其他自作自定义固件的资料](http://hiapad.com/bbs/forum.php?mod=viewthread&tid=47&extra=page%3D2)
 
 [瑞芯微RK28XX\_安卓(android)系统固件包修改基础教程](http://lockeyue.spaces.live.com/blog/cns!B3988DF30734BED3!1553.entry)

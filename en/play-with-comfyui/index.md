@@ -1,6 +1,7 @@
 # Playing Around with ComfyUI
 
 
+
 # Playing Around with ComfyUI
 
 `AIGC` was very popular a while back, so I deployed `Stable Diffusion`'s `WebUI` locally and played with it for a bit. See: [text](/en/deploy-local-stable-diffusion-runtime-environment/)

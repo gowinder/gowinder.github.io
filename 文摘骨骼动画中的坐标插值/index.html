@@ -6,7 +6,7 @@
 
 <link rel='canonical' href='https://gowinder.work/%E6%96%87%E6%91%98%E9%AA%A8%E9%AA%BC%E5%8A%A8%E7%94%BB%E4%B8%AD%E7%9A%84%E5%9D%90%E6%A0%87%E6%8F%92%E5%80%BC/'>
 
-<link rel="stylesheet" href="/scss/style.min.663803bebe609202d5b39d848f2d7c2dc8b598a2d879efa079fa88893d29c49c.css"><meta property='og:title' content="文摘:骨骼动画中的坐标插值 - gowinder个人博客">
+<link rel="stylesheet" href="/scss/style.min.512a3e10d72b109f5c6e8820fa086648b9af01b8dfcea7237f4f6c82a7c5e0e2.css"><meta property='og:title' content="文摘:骨骼动画中的坐标插值 - gowinder个人博客">
 <meta property='og:description' content="摘之:Advanced.Animation.with.DirectX\nHere&rsquo;s where using key frames comes in handy. Suppose you want to calculate the orientation of the bones at\na specific timesay, at 648 milliseconds. That time just so happens to fall between the second and third keys\n(148 milliseconds past the second key). Now, assume that the two transformation matrices represent the\norientations of each bone in the animation.\nD3DXMATRIX matKey1, matKey2;\nBy taking each key and interpolating the values between them, you can come up with a transformation to use\nat any time between the keys. In this example, at 648 milliseconds in the animation, you can interpolate the\ntransformations as follows:\n// Get the difference in the matrices\nD3DXMATRIX matTransformation = matKey2 − MatKey1; // 请坐标位移\n// Get keys&rsquo; times\nfloat Key1Time = 500.0f;\nfloat Key2Time = 1200.0f;\n// Get the time difference of the keys\nfloat TimeDiff = Key2Time − Key1Time; // 算出时间差\n// Get the scalar from animation time and time difference\nfloat Scalar = (648.0f − Key1Time) / TimeDiff; // 当前帧在两关键帧中间的比值\n// Calculate the interpolated transformation matrix\nmatTransformation *= Scalar; // 算出当前帧的相对变换矩阵\nmatTransformation += matKey1; // 算出最终的当前帧的变换矩阵\n">
 <meta property='og:url' content='https://gowinder.work/%E6%96%87%E6%91%98%E9%AA%A8%E9%AA%BC%E5%8A%A8%E7%94%BB%E4%B8%AD%E7%9A%84%E5%9D%90%E6%A0%87%E6%8F%92%E5%80%BC/'>
 <meta property='og:site_name' content='gowinder个人博客'>
@@ -635,7 +635,7 @@ matTransformation += matKey1; // 算出最终的当前帧的变换矩阵</p>
                 src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
                 
                 >
-            </script><script type="text/javascript" src="/ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script>
+            </script><script type="text/javascript" src="/ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script><script type="text/javascript" src="/ts/custom.4ad9f5f1910eedd48c99b634d7ce8cb389dfad7c336893c1791435ea95d250c7.js" defer></script>
 <script>
     (function () {
         const customFont = document.createElement('link');

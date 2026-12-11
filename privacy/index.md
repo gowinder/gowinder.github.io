@@ -1,6 +1,7 @@
 # 隐私
 
 
+
 本页说明访问 gowinder.work 时会有哪些数据被碰到。生效日期：2026-11-29。站点运营者：BIN ZHU。有疑问可以直接写信到 [gowinder@gmail.com](mailto:gowinder@gmail.com)。
 
 ## 这个站是什么

@@ -1,6 +1,7 @@
 # 用 Excel 或 CSV 批量重命名文件：三种能落地的做法
 
 
+
 # 用 Excel 或 CSV 批量重命名文件：三种能落地的做法
 
 整理照片、扫描件、课程视频、发票的时候，最常见的处境是：**你手上已经有一张表了**——A 列是现在的文件名，B 列是你想要的文件名，可能还有 C 列是拍摄日期、D 列是客户编号。真正的问题不是"怎么想出新名字"，而是"这张表怎么变成磁盘上的实际改名"。
@@ -16,6 +17,8 @@
 3. **C 列放一个"是否冲突"的检查**，比如在 Excel 里用 `=COUNTIF(B:B,B2)>1` 找出重复的新名字。两个文件改成同一个名字，第二个会直接覆盖第一个，而且**没有回收站**。
 
 导出成 CSV 时选 **UTF-8** 编码。Windows 的 Excel 默认导出 GBK，中文文件名到脚本里就变成乱码——这是第一个大坑。
+
+[Video: How to rename hundreds of files from a spreadsheet?](https://www.youtube.com/watch?v=4cL_2XoNtPA)
 
 ## 做法一：PowerShell（Windows，最稳）
 
@@ -65,6 +68,8 @@ done < rename.csv
 如果只是偶尔改一次，或者规则本身很复杂（按拍摄日期重排、按 EXIF 时间、按内容 hash 排序），写脚本的成本可能比改一次文件还高。这种情况用图形工具更划算，代价是失去"脚本可复用"这一点。
 
 我自己做 [massrename.com](https://massrename.com) 就是因为卡在这个缝里：会写脚本的人不需要工具，不会写的人写不出来。它的做法是把 CSV 当成规则源——[从 Excel 列表批量改名](https://massrename.com/guides/rename-files-from-excel-list) 和 [按 CSV 的列组合出新文件名](https://massrename.com/guides/rename-multiple-files-from-csv) 这两条路径都支持，改之前能实时看到全部结果。
+
+[Video: How to rename files in place in your browser (no upload, no install)](https://www.youtube.com/watch?v=JwPN35iWmr0)
 
 ## 三个一定会踩的坑
 

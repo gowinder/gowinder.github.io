@@ -1,6 +1,7 @@
 # nestjsx/crud xxxRepository not found问题解决
 
 
+
 # nestjsx/crud xxxRepository not found问题解决
 
 `nestjsx/crud`可以快速帮我生成   使用`@Entity `定义好`typeorm`对象的对应`service`,`controller`的 `增删改查`操作`API`  . 

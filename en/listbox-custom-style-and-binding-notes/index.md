@@ -1,6 +1,7 @@
 # Notes on Custom ListBox Control Styles and Data Binding
 
 
+
 When binding a custom-styled ListBox in Silverlight, there are a few things to watch out for:
 
 1. The properties specified by ItemTemplate can live in a separate resource file.

@@ -1,6 +1,7 @@
 # proxmox ve VM挂载物理硬盘
 
 
+
 # proxmox ve VM挂载物理硬盘
 
 先找到要挂载的硬盘的`id`:

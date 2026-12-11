@@ -1,6 +1,7 @@
 # 部署本地 Stable Diffusion运行环境
 
 
+
 # 部署本地 Stable Diffusion运行环境
 
 最近 `midjourney` 比较火，不过开始收费了，10刀一个月，消费不起，换成开源的`Stable Diffusion`来往，可以在`Google Colab`上一件部署：

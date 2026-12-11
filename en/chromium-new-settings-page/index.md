@@ -1,6 +1,7 @@
 # Adding a New Settings Page to chrome://settings in Chromium
 
 
+
 The left-hand menu of the settings page is edited in
 
 `chrome/browser/resources/settings/settings_menu/settings_menu.html`

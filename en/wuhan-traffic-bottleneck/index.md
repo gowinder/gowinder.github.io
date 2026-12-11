@@ -1,6 +1,7 @@
 # Wuhan's Traffic Has Become a Bottleneck for the City's Growth!
 
 
+
 Yesterday a colleague gave me the bad news: Changqing Road is being closed — closed for 52 days — and the 800,000 people over there will all be funnelling through Gusaoshu Road, which I pass every single day.
 
 God. It already took me nearly two hours to get from Hankou to Wuchang for work every day, and now this. Ugh.

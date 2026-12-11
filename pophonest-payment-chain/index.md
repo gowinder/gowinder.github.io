@@ -1,11 +1,14 @@
 # 演练全过，真单一跑才见鬼：PopHonest 的支付链实录
 
 
+
 ## 先说这是个什么
 
 [PopHonest](https://pophonest.com) 是我做的一个 WordPress 弹窗插件。弹窗这东西名声不好，假倒计时、假库存、「只剩最后 2 件」——所以这个插件卖点就是名字里那个 Honest：该弹的弹，不玩暗黑套路。Core 版 149 美元一年，Pro 版 249 美元一年，收款走 Waffo，授权用 licence key 激活。
 
 产品本身没什么好讲的，这篇讲的是它上线前那条支付链。因为真正让我长记性的，不是做插件，是收钱。
+
+[Video: Which WordPress popup plugin doesn't raise its price at renewal?](https://www.youtube.com/watch?v=XzhloaHNuFA)
 
 ## 演练的时候，全是绿的
 

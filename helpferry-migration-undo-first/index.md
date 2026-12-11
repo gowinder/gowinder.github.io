@@ -1,11 +1,14 @@
 # 做迁移工具，我先把撤销按钮写完了：HelpFerry 导入器实录
 
 
+
 ## 先说这是个什么
 
 [HelpFerry](https://helpferry.com) 是我做的一个帮助中心产品，卖点不是编辑器多漂亮，是它真能把你旧系统里的东西搬过来。技术栈一句话讲完：Cloudflare Workers 加 Hono，数据在 D1，图片在 R2，后台和营销页都是 Worker 里直接渲染出来的 HTML，没有前端框架。整套搬家流程写在[帮助中心迁移流程](https://helpferry.com/migration)里。
 
 真正花时间的部分不在页面，在导入器。这篇只讲导入器：为什么我把文件上传排在最前面，为什么先写撤销再写导入，以及一个语义搜索阈值是怎么从 0.40 一路被我推到 0.50 的。
+
+[Video: How do I migrate a Helpjuice knowledge base without losing articles, images or old URLs?](https://www.youtube.com/watch?v=-UiggJRX4Hk)
 
 ## 我把不需要 key 的入口排在了最前
 

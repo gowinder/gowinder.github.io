@@ -1,6 +1,7 @@
 # I Cloned a Ten-Year-Old Micro-Product, Then Found Out My Wedge Was Fake
 
 
+
 ## First shot of the clone lane, aimed at something ten years old
 
 I run a separate lane whose job, bluntly, is taking other people's lunch: find small SaaS products that are priced high and living comfortably, build the same thing at half the price. The first shot was Image-Charts, an API that turns chart parameters into PNG images.
@@ -48,6 +49,8 @@ Two: a free tier that's genuinely usable. 1,000 unique renders a month, 60 reque
 Three: built for agents. The MCP server is listed on the official MCP Registry and on Glama, so an agent can call it directly. An n8n template has been submitted for official review and is still waiting — that's as far as that sentence goes, because things that aren't live don't get written as live. That's a rule. And at its core it's just a URL: anywhere that can embed an image link can use it, no permission needed.
 
 The cost math matters too, or $29 unlimited sounds like suicide. Measured, rendering is absurdly cheap: a $6-class small machine turns out hundreds of thousands of charts a day, which works out to under a dollar of machine cost per million charts. So the risk in this business was never compute. It's concentration — one big user flooding you with unique URLs. The guardrails are aimed exactly there: only cache-miss unique renders are metered, soft ceiling plus a daily trigger line, throttle first and talk after.
+
+[Video: How to migrate from Google Image Charts without rewriting URLs](https://www.youtube.com/watch?v=WREwajMKBpI)
 
 ## After launch, and the keyword lesson
 

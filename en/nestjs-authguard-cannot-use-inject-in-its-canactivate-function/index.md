@@ -1,6 +1,7 @@
 # NestJS: AuthGuard Cannot Use Inject in Its canActivate Function
 
 
+
 # NestJS: AuthGuard Cannot Use Inject in Its canActivate Function
 
 ## Cause

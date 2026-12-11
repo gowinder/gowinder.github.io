@@ -1,6 +1,7 @@
 # My Dopod Phone Got Stolen — So Depressed!
 
 
+
 It got stolen yesterday while I was changing to the 527 at Xinhua Road. Ugh — I'd only paid 1 instalment, and there are 23 more to go. Ugh!
 
 It's all because I was too sleepy. All I could think about was getting on and grabbing a seat. The guy in front was so obviously covering for the guy behind him, and I was still set on squeezing past!

@@ -1,6 +1,7 @@
 # Stress Testing Notes 1
 
 
+
 Closed beta is almost here, so we've started stress testing.  
 1000 connections was fine, but the problems showed up after login: handling a single login takes one second, so you can imagine how long 1000 of them would take.  
 That obviously won't do.  

@@ -10,12 +10,12 @@
 <meta property='og:description' content="HelpFerry 是帮人从旧帮助中心搬家的工具。上线前我先把预览、幂等和撤销写在了导入器前面：同一个包重跑一次是 50 skip / 0 commit，文章仍是 50 篇；语义搜索的阈值最后卡在 0.50；IndexNow 的密钥文件上线后才发现是 404。全是真跑出来的数。">
 <meta property='og:url' content='https://gowinder.work/helpferry-migration-undo-first/'>
 <meta property='og:site_name' content='gowinder个人博客'>
-<meta property='og:type' content='article'><meta property='article:section' content='Posts' /><meta property='article:published_time' content='2026-12-10T09:00:00&#43;08:00'/><meta property='article:modified_time' content='2026-12-10T09:00:00&#43;08:00'/><meta property='og:image' content='https://gowinder.work/images/avatar.png' />
+<meta property='og:type' content='article'><meta property='article:section' content='Posts' /><meta property='article:published_time' content='2026-12-10T09:00:00&#43;08:00'/><meta property='article:modified_time' content='2026-12-10T09:00:00&#43;08:00'/><meta property='og:image' content='https://gowinder.work/images/avatar.jpg' />
 <meta name="twitter:title" content="做迁移工具，我先把撤销按钮写完了：HelpFerry 导入器实录 - gowinder个人博客">
 <meta name="twitter:description" content="HelpFerry 是帮人从旧帮助中心搬家的工具。上线前我先把预览、幂等和撤销写在了导入器前面：同一个包重跑一次是 50 skip / 0 commit，文章仍是 50 篇；语义搜索的阈值最后卡在 0.50；IndexNow 的密钥文件上线后才发现是 404。全是真跑出来的数。"><meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content='https://gowinder.work/images/avatar.png' /><link rel="alternate" type="text/plain" href="https://gowinder.work/helpferry-migration-undo-first/index.md">
+    <meta name="twitter:image" content='https://gowinder.work/images/avatar.jpg' /><link rel="alternate" type="text/plain" href="https://gowinder.work/helpferry-migration-undo-first/index.md">
     <link rel="shortcut icon" href="/favicon.ico" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Bin Zhu","url":"https://github.com/gowinder"},"dateModified":"2026-12-10T09:00:00+08:00","datePublished":"2026-12-10T09:00:00+08:00","description":"HelpFerry 是帮人从旧帮助中心搬家的工具。上线前我先把预览、幂等和撤销写在了导入器前面：同一个包重跑一次是 50 skip / 0 commit，文章仍是 50 篇；语义搜索的阈值最后卡在 0.50；IndexNow 的密钥文件上线后才发现是 404。全是真跑出来的数。","genre":"posts","headline":"做迁移工具，我先把撤销按钮写完了：HelpFerry 导入器实录","image":"https://gowinder.work/images/avatar.png","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://gowinder.work/helpferry-migration-undo-first/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://gowinder.work/images/avatar.png"},"name":"gowinder个人博客","url":"https://gowinder.work/"},"url":"https://gowinder.work/helpferry-migration-undo-first/","wordCount":2435}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://gowinder.work/","name":"gowinder个人博客","position":1},{"@type":"ListItem","item":"https://gowinder.work/posts/","name":"所有文章","position":2},{"@type":"ListItem","item":"https://gowinder.work/helpferry-migration-undo-first/","name":"做迁移工具，我先把撤销按钮写完了：HelpFerry 导入器实录","position":3}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Bin Zhu","url":"https://github.com/gowinder"},"dateModified":"2026-12-10T09:00:00+08:00","datePublished":"2026-12-10T09:00:00+08:00","description":"HelpFerry 是帮人从旧帮助中心搬家的工具。上线前我先把预览、幂等和撤销写在了导入器前面：同一个包重跑一次是 50 skip / 0 commit，文章仍是 50 篇；语义搜索的阈值最后卡在 0.50；IndexNow 的密钥文件上线后才发现是 404。全是真跑出来的数。","genre":"posts","headline":"做迁移工具，我先把撤销按钮写完了：HelpFerry 导入器实录","image":"https://gowinder.work/images/avatar.jpg","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://gowinder.work/helpferry-migration-undo-first/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://gowinder.work/images/avatar.jpg"},"name":"gowinder个人博客","url":"https://gowinder.work/"},"url":"https://gowinder.work/helpferry-migration-undo-first/","wordCount":2435}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://gowinder.work/","name":"gowinder个人博客","position":1},{"@type":"ListItem","item":"https://gowinder.work/posts/","name":"所有文章","position":2},{"@type":"ListItem","item":"https://gowinder.work/helpferry-migration-undo-first/","name":"做迁移工具，我先把撤销按钮写完了：HelpFerry 导入器实录","position":3}]}</script>
     </head>
     <body class="
     article-page
@@ -59,8 +59,8 @@
                     
                     
                         
-                        <img src="/images/avatar_hu_48ba0caa0b985179.png" width="300"
-                            height="318" class="site-logo" loading="lazy" alt="Avatar">
+                        <img src="/images/avatar_hu_ea75c0314689a7ad.jpg" width="300"
+                            height="300" class="site-logo" loading="lazy" alt="Avatar">
                     
                 
                 </a>

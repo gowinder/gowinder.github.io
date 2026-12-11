@@ -10,12 +10,12 @@
 <meta property='og:description' content="手上有一张 Excel 表格，里面是旧文件名和新文件名的对照，怎么把它真正落到磁盘上？三种做法：PowerShell、shell 循环、图形工具，以及三个必踩的坑。">
 <meta property='og:url' content='https://gowinder.work/batch-rename-from-excel-csv/'>
 <meta property='og:site_name' content='gowinder个人博客'>
-<meta property='og:type' content='article'><meta property='article:section' content='Posts' /><meta property='article:tag' content='excel' /><meta property='article:tag' content='csv' /><meta property='article:tag' content='automation' /><meta property='article:tag' content='powershell' /><meta property='article:tag' content='shell' /><meta property='article:published_time' content='2026-10-31T10:00:00&#43;08:00'/><meta property='article:modified_time' content='2026-10-31T10:00:00&#43;08:00'/><meta property='og:image' content='https://gowinder.work/images/avatar.png' />
+<meta property='og:type' content='article'><meta property='article:section' content='Posts' /><meta property='article:tag' content='excel' /><meta property='article:tag' content='csv' /><meta property='article:tag' content='automation' /><meta property='article:tag' content='powershell' /><meta property='article:tag' content='shell' /><meta property='article:published_time' content='2026-10-31T10:00:00&#43;08:00'/><meta property='article:modified_time' content='2026-10-31T10:00:00&#43;08:00'/><meta property='og:image' content='https://gowinder.work/images/avatar.jpg' />
 <meta name="twitter:title" content="用 Excel 或 CSV 批量重命名文件：三种能落地的做法 - gowinder个人博客">
 <meta name="twitter:description" content="手上有一张 Excel 表格，里面是旧文件名和新文件名的对照，怎么把它真正落到磁盘上？三种做法：PowerShell、shell 循环、图形工具，以及三个必踩的坑。"><meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:image" content='https://gowinder.work/images/avatar.png' /><link rel="alternate" type="text/plain" href="https://gowinder.work/batch-rename-from-excel-csv/index.md">
+    <meta name="twitter:image" content='https://gowinder.work/images/avatar.jpg' /><link rel="alternate" type="text/plain" href="https://gowinder.work/batch-rename-from-excel-csv/index.md">
     <link rel="shortcut icon" href="/favicon.ico" />
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Bin Zhu","url":"https://github.com/gowinder"},"dateModified":"2026-10-31T10:00:00+08:00","datePublished":"2026-10-31T10:00:00+08:00","description":"手上有一张 Excel 表格，里面是旧文件名和新文件名的对照，怎么把它真正落到磁盘上？三种做法：PowerShell、shell 循环、图形工具，以及三个必踩的坑。","genre":"posts","headline":"用 Excel 或 CSV 批量重命名文件：三种能落地的做法","image":"https://gowinder.work/images/avatar.png","inLanguage":"zh-CN","keywords":"excel, csv, automation, powershell, shell","mainEntityOfPage":{"@id":"https://gowinder.work/batch-rename-from-excel-csv/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://gowinder.work/images/avatar.png"},"name":"gowinder个人博客","url":"https://gowinder.work/"},"url":"https://gowinder.work/batch-rename-from-excel-csv/","wordCount":1500}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://gowinder.work/","name":"gowinder个人博客","position":1},{"@type":"ListItem","item":"https://gowinder.work/posts/","name":"所有文章","position":2},{"@type":"ListItem","item":"https://gowinder.work/batch-rename-from-excel-csv/","name":"用 Excel 或 CSV 批量重命名文件：三种能落地的做法","position":3}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Bin Zhu","url":"https://github.com/gowinder"},"dateModified":"2026-10-31T10:00:00+08:00","datePublished":"2026-10-31T10:00:00+08:00","description":"手上有一张 Excel 表格，里面是旧文件名和新文件名的对照，怎么把它真正落到磁盘上？三种做法：PowerShell、shell 循环、图形工具，以及三个必踩的坑。","genre":"posts","headline":"用 Excel 或 CSV 批量重命名文件：三种能落地的做法","image":"https://gowinder.work/images/avatar.jpg","inLanguage":"zh-CN","keywords":"excel, csv, automation, powershell, shell","mainEntityOfPage":{"@id":"https://gowinder.work/batch-rename-from-excel-csv/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://gowinder.work/images/avatar.jpg"},"name":"gowinder个人博客","url":"https://gowinder.work/"},"url":"https://gowinder.work/batch-rename-from-excel-csv/","wordCount":1500}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://gowinder.work/","name":"gowinder个人博客","position":1},{"@type":"ListItem","item":"https://gowinder.work/posts/","name":"所有文章","position":2},{"@type":"ListItem","item":"https://gowinder.work/batch-rename-from-excel-csv/","name":"用 Excel 或 CSV 批量重命名文件：三种能落地的做法","position":3}]}</script>
     </head>
     <body class="
     article-page
@@ -59,8 +59,8 @@
                     
                     
                         
-                        <img src="/images/avatar_hu_48ba0caa0b985179.png" width="300"
-                            height="318" class="site-logo" loading="lazy" alt="Avatar">
+                        <img src="/images/avatar_hu_ea75c0314689a7ad.jpg" width="300"
+                            height="300" class="site-logo" loading="lazy" alt="Avatar">
                     
                 
                 </a>

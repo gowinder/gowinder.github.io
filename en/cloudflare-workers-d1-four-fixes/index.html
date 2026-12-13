@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="One Worker, three D1 databases, and four quiet failures. None of them needed a bigger plan.">
+<meta name="keywords" content="cloudflare workers d1, d1 concurrency limit, d1 index explain query plan, workers_dev waf"><title>Four Small Fixes That Stopped My Workers &#43; D1 Setup From Falling Over - gowinder&#39;s Blog</title>
+
+<link rel='canonical' href='https://gowinder.work/en/cloudflare-workers-d1-four-fixes/'>
+
+<link rel="stylesheet" href="/scss/style.min.512a3e10d72b109f5c6e8820fa086648b9af01b8dfcea7237f4f6c82a7c5e0e2.css"><meta property='og:title' content="Four Small Fixes That Stopped My Workers + D1 Setup From Falling Over - gowinder's Blog">
+<meta property='og:description' content="One Worker, three D1 databases, and four quiet failures. None of them needed a bigger plan.">
+<meta property='og:url' content='https://gowinder.work/en/cloudflare-workers-d1-four-fixes/'>
+<meta property='og:site_name' content='gowinder&#39;s Blog'>
+<meta property='og:type' content='article'><meta property='article:section' content='Posts' /><meta property='article:tag' content='cloudflare' /><meta property='article:tag' content='workers' /><meta property='article:tag' content='d1' /><meta property='article:tag' content='indie' /><meta property='article:published_time' content='2026-12-13T11:00:00&#43;08:00'/><meta property='article:modified_time' content='2026-12-13T11:00:00&#43;08:00'/><meta property='og:image' content='https://gowinder.work/images/avatar.jpg' />
+<meta name="twitter:title" content="Four Small Fixes That Stopped My Workers + D1 Setup From Falling Over - gowinder's Blog">
+<meta name="twitter:description" content="One Worker, three D1 databases, and four quiet failures. None of them needed a bigger plan."><meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content='https://gowinder.work/images/avatar.jpg' /><link rel="alternate" type="text/plain" href="https://gowinder.work/en/cloudflare-workers-d1-four-fixes/index.md">
+    <link rel="shortcut icon" href="/favicon.ico" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Bin Zhu","url":"https://github.com/gowinder"},"dateModified":"2026-12-13T11:00:00+08:00","datePublished":"2026-12-13T11:00:00+08:00","description":"One Worker, three D1 databases, and four quiet failures. None of them needed a bigger plan.","genre":"posts","headline":"Four Small Fixes That Stopped My Workers + D1 Setup From Falling Over","image":"https://gowinder.work/images/avatar.jpg","inLanguage":"en","keywords":"cloudflare, workers, d1, indie","mainEntityOfPage":{"@id":"https://gowinder.work/en/cloudflare-workers-d1-four-fixes/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://gowinder.work/images/avatar.jpg"},"name":"gowinder's Blog","url":"https://gowinder.work/"},"url":"https://gowinder.work/en/cloudflare-workers-d1-four-fixes/","wordCount":674}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://gowinder.work/","name":"gowinder's Blog","position":1},{"@type":"ListItem","item":"https://gowinder.work/en/posts/","name":"Posts","position":2},{"@type":"ListItem","item":"https://gowinder.work/en/cloudflare-workers-d1-four-fixes/","name":"Four Small Fixes That Stopped My Workers + D1 Setup From Falling Over","position":3}]}</script>
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="Toggle Menu">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        
+            
+            <figure class="site-avatar">
+                <a href="/en/">
+                
+                    
+                    
+                    
+                        
+                        <img src="/images/avatar_hu_ea75c0314689a7ad.jpg" width="300"
+                            height="300" class="site-logo" loading="lazy" alt="Avatar">
+                    
+                
+                </a>
+                
+            </figure>
+            
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/en">gowinder&#39;s Blog</a></h1>
+            <h2 class="site-description">Life, coding, tinkering, and everything else.</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='mailto:gowinder@hotmail.com'
+                        target="_blank"
+                        title="Email"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-messages" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M21 14l-3 -3h-7a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1h9a1 1 0 0 1 1 1v10" />
+  <path d="M14 15v2a1 1 0 0 1 -1 1h-7l-3 3v-10a1 1 0 0 1 1 -1h2" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://github.com/gowinder'
+                        target="_blank"
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='/en/index.xml'
+                        target="_blank"
+                        title="RSS"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-rss" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="5" cy="19" r="1" />
+  <path d="M4 4a16 16 0 0 1 16 16" />
+  <path d="M4 11a9 9 0 0 1 9 9" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/en/posts/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>Posts</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/en/tags/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11 3L20 12a1.5 1.5 0 0 1 0 2L14 20a1.5 1.5 0 0 1 -2 0L3 11v-4a4 4 0 0 1 4 -4h4" />
+  <circle cx="9" cy="9" r="2" />
+</svg>
+
+
+
+                
+                <span>Tags</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/en/categories/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+                
+                <span>Categories</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/en/about/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+                
+                <span>About</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/en/privacy/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-shield" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3" />
+</svg>
+
+                
+                <span>Privacy</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/en/contact/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-messages" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M21 14l-3 -3h-7a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1h9a1 1 0 0 1 1 1v10" />
+  <path d="M14 15v2a1 1 0 0 1 -1 1h-7l-3 3v-10a1 1 0 0 1 1 -1h2" />
+</svg>
+
+
+
+                
+                <span>Contact</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/en/projects/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-infinity" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M9.828 9.172a4 4 0 1 0 0 5.656 a10 10 0 0 0 2.172 -2.828a10 10 0 0 1 2.172 -2.828 a4 4 0 1 1 0 5.656a10 10 0 0 1 -2.172 -2.828a10 10 0 0 0 -2.172 -2.828" />
+</svg>
+
+
+
+                
+                <span>Projects</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='https://github.com/gowinder' target="_blank">
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                
+                <span>GitHub</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+                    
+                        <li id="i18n-switch">  
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 5h7" />
+  <path d="M9 3v2c0 4.418 -2.239 8 -5 8" />
+  <path d="M5 9c-.003 2.144 2.952 3.908 6.7 4" />
+  <path d="M12 20l4 -9l4 9" />
+  <path d="M19.1 18h-6.2" />
+</svg>
+
+
+
+                            <select name="language" title="language" onchange="window.location.href = this.selectedOptions[0].value">
+                                
+                                    <option value="https://gowinder.work/en/" selected>English</option>
+                                
+                                    <option value="https://gowinder.work/" >简体中文</option>
+                                
+                            </select>
+                        </li>
+                    
+                
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>Dark Mode</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">Table of contents</h2>
+        
+        <div class="widget--toc">
+            <nav id="TableOfContents">
+  <ol>
+    <li><a href="#it-started-as-one-shared-worker">It started as one shared Worker</a></li>
+    <li><a href="#pit-one-caching-a-promise-at-module-scope">Pit one: caching a Promise at module scope</a></li>
+    <li><a href="#pit-two-one-healthz-maxed-out-d1-concurrency">Pit two: one /healthz maxed out D1 concurrency</a></li>
+    <li><a href="#pit-three-name-at-pinned-the-planner-to-scan">Pit three: (name, at) pinned the planner to SCAN</a></li>
+    <li><a href="#pit-four-workers_dev-was-still-on-so-the-waf-did-nothing">Pit four: workers_dev was still on, so the WAF did nothing</a></li>
+    <li><a href="#one-more-thing-robotstxt-on-preview">One more thing: robots.txt on preview</a></li>
+    <li><a href="#none-of-this-needed-a-bigger-plan">None of this needed a bigger plan</a></li>
+  </ol>
+</nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    
+
+
+
+<header class="article-header">
+
+    
+
+
+
+
+
+
+    
+
+
+<div class="article-details">
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/en/cloudflare-workers-d1-four-fixes/">Four Small Fixes That Stopped My Workers &#43; D1 Setup From Falling Over</a>
+        </h2>
+    
+        
+        <h3 class="article-subtitle">
+            One Worker, three D1 databases, and four quiet failures. None of them needed a bigger plan.
+        </h3>
+        
+    </div>
+
+    
+    
+    
+    
+    <footer class="article-time">
+        
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published">2026-12-13</time>
+            </div>
+        
+
+        
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <time class="article-time--reading">
+                    4 minute read
+                </time>
+            </div>
+        
+    </footer>
+    
+
+    
+        <footer class="article-translations">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 5h7" />
+  <path d="M9 3v2c0 4.418 -2.239 8 -5 8" />
+  <path d="M5 9c-.003 2.144 2.952 3.908 6.7 4" />
+  <path d="M12 20l4 -9l4 9" />
+  <path d="M19.1 18h-6.2" />
+</svg>
+
+
+
+            <div>
+                
+                    <a href="https://gowinder.work/cloudflare-workers-d1-four-fixes/" class="link">简体中文</a>
+                
+            </div>
+        </footer>
+    
+</div>
+
+</header>
+
+
+    <section class="article-content">
+    
+    
+    <h2 id="it-started-as-one-shared-worker">It started as one shared Worker
+</h2><p>A pile of small projects share one Worker, three D1 databases, and a single R2 bucket. Nothing is big. Nobody watches it. Then concurrency showed up and the first page load started returning 500s at random.</p>
+<p>I assumed these limits were far away from me. They were not.</p>
+<h2 id="pit-one-caching-a-promise-at-module-scope">Pit one: caching a Promise at module scope
+</h2><p>Schema init should run once, so I wrote <code>let schemaPromise = null</code>. The first request creates the Promise. Every request after that reuses it.</p>
+<p>A single local request never reproduces it. In production, <code>/v1/calendar</code> and <code>/v1/projects</code> landing together was enough to get a random 500:</p>
+<p><code>This promise was created by a request that has since ended</code></p>
+<p>The fix is tiny. Store a boolean, not a Promise. Set <code>schemaReady = true</code> only after the <code>await</code> finishes. Every DDL statement is idempotent (<code>IF NOT EXISTS</code>, duplicate column errors caught), so letting a few requests run it at once is fine.</p>
+<p>The lesson is not &ldquo;don&rsquo;t use Promises&rdquo;. It is that Workers module scope survives across requests, and a Promise does not.</p>
+<p><img src="/cloudflare-workers-d1-four-fixes/promise-cache-diff.png"
+	width="1200"
+	height="978"
+	srcset="/cloudflare-workers-d1-four-fixes/promise-cache-diff_hu_7bbab2b003a52db1.png 480w, /cloudflare-workers-d1-four-fixes/promise-cache-diff_hu_357e61a30f15b9fa.png 1024w"
+	loading="lazy"
+	
+		alt="The fix from git show: schemaPromise removed, replaced by a boolean flag"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="122"
+		data-flex-basis="294px"
+	
+></p>
+<h2 id="pit-two-one-healthz-maxed-out-d1-concurrency">Pit two: one /healthz maxed out D1 concurrency
+</h2><p><code>/healthz</code> reports row counts for three databases, so I wrapped 11 <code>COUNT(*)</code> queries in <code>Promise.all</code> and moved on. The <code>env.DB</code> side alone fired 6 of them. D1 allows at most 6 concurrent connections per request. That is a full house.</p>
+<p>Now each database sends one merged subquery, <code>SELECT (SELECT COUNT(*) FROM a) AS a, ...</code>, which takes total concurrency from 11 to 3. If the merge fails, it falls back to sequential per-table counts. I also added <code>?lite=1</code>, a liveness check that touches no database at all.</p>
+<p><code>healthz</code> is the endpoint your monitor hits every 30 seconds. When it is slow, the whole site looks down.</p>
+<h2 id="pit-three-name-at-pinned-the-planner-to-scan">Pit three: (name, at) pinned the planner to SCAN
+</h2><p>The events table belongs to <a class="link" href="https://massrename.com"  target="_blank" rel="noopener"
+    >Mass Rename</a>. Every read is <code>WHERE at &gt;= ?</code>. The index was on <code>(name, at)</code>.</p>
+<p>It never errors. It is just slow: <code>SCAN events USING COVERING INDEX idx_events_name_at</code>.</p>
+<p>The counterintuitive part: after adding <code>idx_events_at</code>, the query with <code>GROUP BY name</code> still did a SCAN. The planner decided a full scan of the old index was cheaper. Only after dropping <code>idx_events_name_at</code> did it switch over.</p>
+<p>On 200,000 synthetic rows run locally on 2026-12-10, averaged over 20 runs per query: Q1 went from 7.245 ms to 0.052 ms, Q4 from 12.135 ms to 3.805 ms. That is a local synthetic table, not a production table.</p>
+<p>There is a write-side bonus. Dropping the old index cut secondary index writes per <code>INSERT</code> from 2 to 1. This table writes a row on every click, so writes cost more than reads.</p>
+<p><img src="/cloudflare-workers-d1-four-fixes/d1-explain-scan-to-search.png"
+	width="1200"
+	height="1181"
+	srcset="/cloudflare-workers-d1-four-fixes/d1-explain-scan-to-search_hu_23b3a939d7ad4214.png 480w, /cloudflare-workers-d1-four-fixes/d1-explain-scan-to-search_hu_443c0ac6d1cfc746.png 1024w"
+	loading="lazy"
+	
+		alt="Three EXPLAIN QUERY PLAN runs in sqlite3, going from SCAN to SEARCH"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="101"
+		data-flex-basis="243px"
+	
+></p>
+<h2 id="pit-four-workers_dev-was-still-on-so-the-waf-did-nothing">Pit four: workers_dev was still on, so the WAF did nothing
+</h2><p>The custom domain was live and WAF rate limiting was configured. <code>workers_dev</code> was still enabled. That gave the Worker a second entrance that bypasses the zone&rsquo;s WAF entirely.</p>
+<p>Turning it off is one line, plus <code>preview_urls = false</code>. But the other side bites back: <code>env.preview</code> inherits the top-level <code>false</code> and loses its address, and it inherits <code>routes</code> too, so preview deploys point at the production domain. So preview gets its own <code>&quot;workers_dev&quot;: true</code> and its own explicit route.</p>
+<p><img src="/cloudflare-workers-d1-four-fixes/preview-workers-dev-diff.png"
+	width="1200"
+	height="543"
+	srcset="/cloudflare-workers-d1-four-fixes/preview-workers-dev-diff_hu_c141b1deaed01051.png 480w, /cloudflare-workers-d1-four-fixes/preview-workers-dev-diff_hu_906418008e2352c0.png 1024w"
+	loading="lazy"
+	
+		alt="The license-service wrangler.jsonc diff: preview gets its own workers_dev true"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="220"
+		data-flex-basis="530px"
+	
+></p>
+<p><img src="/cloudflare-workers-d1-four-fixes/workers-dev-404-vs-custom-200.png"
+	width="1200"
+	height="311"
+	srcset="/cloudflare-workers-d1-four-fixes/workers-dev-404-vs-custom-200_hu_b52063e45bd60c1f.png 480w, /cloudflare-workers-d1-four-fixes/workers-dev-404-vs-custom-200_hu_2e3aca582d66571c.png 1024w"
+	loading="lazy"
+	
+		alt="Two curl calls: workers.dev returns 404, the custom domain returns 200"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="385"
+		data-flex-basis="926px"
+	
+></p>
+<p>Nothing warns you here. It does not break. It just makes you think you are done.</p>
+<h2 id="one-more-thing-robotstxt-on-preview">One more thing: robots.txt on preview
+</h2><p>I did see Cloudflare&rsquo;s account-level managed robots / Content-Signal once, on a preview worker host. It replaced our own robots.txt.</p>
+<p>Production was different when I retested: robots.txt was our own text, and four AI crawler user agents got 200 on the homepage. Do not carry a preview finding into production, and do not assume a 200 on the custom domain means <code>/robots.txt</code> is readable. Run <code>curl -I</code> on it.</p>
+<h2 id="none-of-this-needed-a-bigger-plan">None of this needed a bigger plan
+</h2><p>All four were code problems. Workers is not Node, and D1 is not Postgres. Use one like the other and the failures stay quiet.</p>
+<p>After writing this I went back and checked the module scope again. No second Promise hiding up there.</p>
+
+</section>
+
+
+    <footer class="article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/en/tags/cloudflare/">Cloudflare</a>
+        
+            <a href="/en/tags/workers/">Workers</a>
+        
+            <a href="/en/tags/d1/">D1</a>
+        
+            <a href="/en/tags/indie/">Indie</a>
+        
+    </section>
+
+
+    </footer>
+
+
+    
+</article>
+
+    
+
+    
+
+<aside class="related-content--wrapper">
+    <h2 class="section-title">Related content</h2>
+    <div class="related-content">
+        <div class="flex article-list--tile">
+            
+                
+<article class="">
+    <a href="/en/two-small-sites/">
+        
+        
+
+        <div class="article-details">
+            <h2 class="article-title">Two small sites went live: an Old English dictionary and a batch renamer</h2>
+        </div>
+    </a>
+</article>
+
+            
+        </div>
+    </div>
+</aside>
+
+     
+    
+        
+    <script src="https://utteranc.es/client.js" 
+        repo="gowinder/hugo-comment"
+        issue-term="pathname"
+        
+        crossorigin="anonymous"
+        async
+        >
+</script>
+
+<style>
+    .utterances {
+        max-width: unset;
+    }
+</style>
+
+<script>
+    let utterancesLoaded = false;
+
+    function setUtterancesTheme(theme) {
+        let utterances = document.querySelector('.utterances iframe');
+        if (utterances) {
+            utterances.contentWindow.postMessage(
+                {
+                    type: 'set-theme',
+                    theme: `github-${theme}`
+                },
+                'https://utteranc.es'
+            );
+        }
+    }
+
+    addEventListener('message', event => {
+        if (event.origin !== 'https://utteranc.es') return;
+
+        
+        utterancesLoaded = true;
+        setUtterancesTheme(document.documentElement.dataset.scheme)
+    });
+
+    window.addEventListener('onColorSchemeChange', (e) => {
+        if (!utterancesLoaded) return;
+        setUtterancesTheme(e.detail)
+    })
+</script>
+
+
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+            2019 - 
+        
+        2026 gowinder&#39;s Blog
+    </section>
+    
+    <section class="powerby">
+        Built with <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> <br />
+        Theme <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.31.0">Stack</a></b> designed by <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a><br />v1.0.0
+    </section>
+</footer>
+
+
+    
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    
+    <div class="pswp__bg"></div>
+
+    
+    <div class="pswp__scroll-wrap">
+
+        
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                
+                
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js"integrity="sha256-ePwmChbbvXbsO02lbM3HoHbSHTHFAeChekF1xKJdleo="crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js"integrity="sha256-UKkzOn/w1mBxRmLLGrSeyB4e1xbrp4xylgAWb3M42pU="crossorigin="anonymous"
+                defer
+                >
+            </script><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css"crossorigin="anonymous"
+            ><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css"crossorigin="anonymous"
+            >
+
+            </main>
+        </div>
+        <script 
+                src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
+                
+                >
+            </script><script type="text/javascript" src="/ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script><script type="text/javascript" src="/ts/custom.4ad9f5f1910eedd48c99b634d7ce8cb389dfad7c336893c1791435ea95d250c7.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>

@@ -6,7 +6,19 @@
         <description>Recent content on gowinder&#39;s Blog</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>en</language>
-        <lastBuildDate>Fri, 11 Dec 2026 13:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/en/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Sun, 13 Dec 2026 11:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/en/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>Four Small Fixes That Stopped My Workers &#43; D1 Setup From Falling Over</title>
+        <link>https://gowinder.work/en/cloudflare-workers-d1-four-fixes/</link>
+        <pubDate>Sun, 13 Dec 2026 11:00:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/en/cloudflare-workers-d1-four-fixes/</guid>
+        <description>&lt;h2 id=&#34;it-started-as-one-shared-worker&#34;&gt;It started as one shared Worker
+&lt;/h2&gt;&lt;p&gt;A pile of small projects share one Worker, three D1 databases, and a single R2 bucket. Nothing is big. Nobody watches it. Then concurrency showed up and the first page load started returning 500s at random.&lt;/p&gt;
+&lt;p&gt;I assumed these limits were far away from me. They were not.&lt;/p&gt;
+&lt;h2 id=&#34;pit-one-caching-a-promise-at-module-scope&#34;&gt;Pit one: caching a Promise at module scope
+&lt;/h2&gt;&lt;p&gt;Schema init should run once, so I wrote &lt;code&gt;let schemaPromise = null&lt;/code&gt;. The first request creates the Promise. Every request after that reuses it.&lt;/p&gt;</description>
+        </item>
+        <item>
         <title>Three things that broke when I put weekly chart reports inside n8n</title>
         <link>https://gowinder.work/en/urlchart-n8n-weekly-chart/</link>
         <pubDate>Fri, 11 Dec 2026 13:00:00 +0800</pubDate>
@@ -107,20 +119,6 @@
         <description>&lt;h2 id=&#34;you-dont-feel-it-while-the-money-burns&#34;&gt;You don&amp;rsquo;t feel it while the money burns
 &lt;/h2&gt;&lt;p&gt;I run agents every day now. Read this code, change that file, run the tests, round after round. It flows so well that money never crosses my mind.&lt;/p&gt;
 &lt;p&gt;The problem is that an agent&amp;rsquo;s bill doesn&amp;rsquo;t work like &amp;ldquo;one question, one price.&amp;rdquo; Every extra round makes the context longer, and everything before it gets fed back in. Then there&amp;rsquo;s thinking, which is billed at the output rate — the deeper it thinks, the more it costs. At the end of the month I get one total. Which run burned the most, and why? No idea.&lt;/p&gt;</description>
-        </item>
-        <item>
-        <title>Muse Is in the Cloud, My Code Is on My Mac</title>
-        <link>https://gowinder.work/en/muse-agent-bridge-mcp/</link>
-        <pubDate>Tue, 24 Nov 2026 09:00:00 +0800</pubDate>
-        
-        <guid>https://gowinder.work/en/muse-agent-bridge-mcp/</guid>
-        <description>&lt;figure class=&#34;loveit-image-shim&#34;&gt;
-  &lt;img src=&#34;https://gowinder.work/images/muse-agent-bridge-workflow-en.svg&#34; alt=&#34;The Muse × Agent Bridge workflow: I set the spec, Muse writes specs, dispatches and verifies from the cloud, the work travels over MCP and an encrypted relay into a hosted session on my Mac, and the result comes back to me&#34; width=&#34;640&#34; title=&#34;I set the spec, Muse dispatches and verifies, the work happens on the Mac, and the result comes back to me — MCP and an always-on listener close the loop.&#34;&gt;
-  &lt;figcaption&gt;I set the spec, Muse dispatches and verifies, the work happens on the Mac, and the result comes back to me — MCP and an always-on listener close the loop.&lt;/figcaption&gt;
-&lt;/figure&gt;
-
-&lt;p&gt;Quick note on where this post sits, so it doesn&amp;rsquo;t blur into the previous two. In the November 5 post, I was the one driving the agents on my machine. The November 15 post was the &lt;a class=&#34;link&#34; href=&#34;https://agent-bridge.craftstead.app&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
-    &gt;Agent Bridge&lt;/a&gt; release post, about the tool itself. This one is about the MCP piece that came later: the driver is Muse now, and I&amp;rsquo;m mostly left with deciding things and looking at results.&lt;/p&gt;</description>
         </item>
         
     </channel>

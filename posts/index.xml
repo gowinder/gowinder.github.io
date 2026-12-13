@@ -6,7 +6,16 @@
         <description>Recent content in 所有文章 on gowinder个人博客</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-CN</language>
-        <lastBuildDate>Fri, 11 Dec 2026 13:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/posts/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Sun, 13 Dec 2026 11:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/posts/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>把 Node 的写法搬进 Workers，我一共踩了四个坑</title>
+        <link>https://gowinder.work/cloudflare-workers-d1-four-fixes/</link>
+        <pubDate>Sun, 13 Dec 2026 11:00:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/cloudflare-workers-d1-four-fixes/</guid>
+        <description>&lt;h2 id=&#34;一开始只是想少写点初始化代码&#34;&gt;一开始只是想少写点初始化代码
+&lt;/h2&gt;&lt;p&gt;一堆小项目共用一个 Worker，三个 D1 库，一个 R2 桶。项目都不大，平时也没人管，直到并发上来，首屏开始随机 500。我原本以为这些限制离我很远。&lt;/p&gt;</description>
+        </item>
+        <item>
         <title>在 n8n 里把周报画成图发出去，我踩了三个坑</title>
         <link>https://gowinder.work/urlchart-n8n-weekly-chart/</link>
         <pubDate>Fri, 11 Dec 2026 13:00:00 +0800</pubDate>
@@ -99,14 +108,6 @@
         
         <guid>https://gowinder.work/agent-bridge/</guid>
         <description>&lt;p&gt;上一篇写结果文件，讲的是协调方和执行方怎么交接。那套东西能跑，但有个前提我当时绕过去了：执行方在本机，人也得在本机。后来我把重活收回本机自己跑，这个前提就变成了每天的问题——活在 Mac 上，人经常不在 Mac 跟前。&lt;/p&gt;</description>
-        </item>
-        <item>
-        <title>用 Grok Bot 指挥 Claude Code 与 DeepSeek Harness：一个结果文件省掉大半 token</title>
-        <link>https://gowinder.work/agent-handoff-result-file/</link>
-        <pubDate>Thu, 05 Nov 2026 15:00:00 +0800</pubDate>
-        
-        <guid>https://gowinder.work/agent-handoff-result-file/</guid>
-        <description>&lt;p&gt;我用一堆 Grok Bot 管几个项目，游戏、SEO 小站、自己的 MCP 工具都有。它们负责想事情和排期，真正写代码、跑测试、点浏览器的活丢给本机 Mac 上的两个 agent，dsh 跑在沙箱里，Claude Code 用 &lt;code&gt;claude -p&lt;/code&gt; 非交互地改文件。&lt;/p&gt;</description>
         </item>
         
     </channel>

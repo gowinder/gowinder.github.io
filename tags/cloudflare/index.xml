@@ -6,7 +6,16 @@
         <description>Recent content in Cloudflare on gowinder个人博客</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-CN</language>
-        <lastBuildDate>Wed, 28 Oct 2026 14:30:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/tags/cloudflare/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Sun, 13 Dec 2026 11:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/tags/cloudflare/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>把 Node 的写法搬进 Workers，我一共踩了四个坑</title>
+        <link>https://gowinder.work/cloudflare-workers-d1-four-fixes/</link>
+        <pubDate>Sun, 13 Dec 2026 11:00:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/cloudflare-workers-d1-four-fixes/</guid>
+        <description>&lt;h2 id=&#34;一开始只是想少写点初始化代码&#34;&gt;一开始只是想少写点初始化代码
+&lt;/h2&gt;&lt;p&gt;一堆小项目共用一个 Worker，三个 D1 库，一个 R2 桶。项目都不大，平时也没人管，直到并发上来，首屏开始随机 500。我原本以为这些限制离我很远。&lt;/p&gt;</description>
+        </item>
+        <item>
         <title>两个小站上线了：一个古英语词典，一个批量重命名工具</title>
         <link>https://gowinder.work/two-small-sites/</link>
         <pubDate>Wed, 28 Oct 2026 14:30:00 +0800</pubDate>

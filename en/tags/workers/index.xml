@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>Workers on gowinder&#39;s Blog</title>
+        <link>https://gowinder.work/en/tags/workers/</link>
+        <description>Recent content in Workers on gowinder&#39;s Blog</description>
+        <generator>Hugo -- gohugo.io</generator>
+        <language>en</language>
+        <lastBuildDate>Sun, 13 Dec 2026 11:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/en/tags/workers/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>Four Small Fixes That Stopped My Workers &#43; D1 Setup From Falling Over</title>
+        <link>https://gowinder.work/en/cloudflare-workers-d1-four-fixes/</link>
+        <pubDate>Sun, 13 Dec 2026 11:00:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/en/cloudflare-workers-d1-four-fixes/</guid>
+        <description>&lt;h2 id=&#34;it-started-as-one-shared-worker&#34;&gt;It started as one shared Worker
+&lt;/h2&gt;&lt;p&gt;A pile of small projects share one Worker, three D1 databases, and a single R2 bucket. Nothing is big. Nobody watches it. Then concurrency showed up and the first page load started returning 500s at random.&lt;/p&gt;
+&lt;p&gt;I assumed these limits were far away from me. They were not.&lt;/p&gt;
+&lt;h2 id=&#34;pit-one-caching-a-promise-at-module-scope&#34;&gt;Pit one: caching a Promise at module scope
+&lt;/h2&gt;&lt;p&gt;Schema init should run once, so I wrote &lt;code&gt;let schemaPromise = null&lt;/code&gt;. The first request creates the Promise. Every request after that reuses it.&lt;/p&gt;</description>
+        </item>
+        
+    </channel>
+</rss>

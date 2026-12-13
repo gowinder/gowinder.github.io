@@ -2,8 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://gowinder.work/en/cloudflare-workers-d1-four-fixes/</loc>
+    <lastmod>2026-12-13T11:00:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-CN"
+                href="https://gowinder.work/cloudflare-workers-d1-four-fixes/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://gowinder.work/en/cloudflare-workers-d1-four-fixes/"
+                />
+  </url><url>
     <loc>https://gowinder.work/en/</loc>
-    <lastmod>2026-12-11T13:00:00+08:00</lastmod>
+    <lastmod>2026-12-13T11:00:00+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
     <xhtml:link
@@ -18,7 +33,7 @@
                 />
   </url><url>
     <loc>https://gowinder.work/en/posts/</loc>
-    <lastmod>2026-12-11T13:00:00+08:00</lastmod>
+    <lastmod>2026-12-13T11:00:00+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
     <xhtml:link

@@ -6,12 +6,36 @@
         <description>Recent content in 所有标签 on gowinder个人博客</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-CN</language>
-        <lastBuildDate>Sun, 13 Dec 2026 11:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/tags/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Wed, 16 Dec 2026 07:50:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/tags/index.xml" rel="self" type="application/rss+xml" /><item>
         <title>Cloudflare</title>
         <link>https://gowinder.work/tags/cloudflare/</link>
-        <pubDate>Sun, 13 Dec 2026 11:00:00 +0800</pubDate>
+        <pubDate>Wed, 16 Dec 2026 07:50:00 +0800</pubDate>
         
         <guid>https://gowinder.work/tags/cloudflare/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>Indie</title>
+        <link>https://gowinder.work/tags/indie/</link>
+        <pubDate>Wed, 16 Dec 2026 07:50:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/tags/indie/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>Payments</title>
+        <link>https://gowinder.work/tags/payments/</link>
+        <pubDate>Wed, 16 Dec 2026 07:50:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/tags/payments/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>Webcrypto</title>
+        <link>https://gowinder.work/tags/webcrypto/</link>
+        <pubDate>Wed, 16 Dec 2026 07:50:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/tags/webcrypto/</guid>
         <description></description>
         </item>
         <item>
@@ -20,14 +44,6 @@
         <pubDate>Sun, 13 Dec 2026 11:00:00 +0800</pubDate>
         
         <guid>https://gowinder.work/tags/d1/</guid>
-        <description></description>
-        </item>
-        <item>
-        <title>Indie</title>
-        <link>https://gowinder.work/tags/indie/</link>
-        <pubDate>Sun, 13 Dec 2026 11:00:00 +0800</pubDate>
-        
-        <guid>https://gowinder.work/tags/indie/</guid>
         <description></description>
         </item>
         <item>
@@ -68,22 +84,6 @@
         <pubDate>Tue, 24 Nov 2026 09:00:00 +0800</pubDate>
         
         <guid>https://gowinder.work/tags/agent/</guid>
-        <description></description>
-        </item>
-        <item>
-        <title>Claude Code</title>
-        <link>https://gowinder.work/tags/claude-code/</link>
-        <pubDate>Tue, 24 Nov 2026 09:00:00 +0800</pubDate>
-        
-        <guid>https://gowinder.work/tags/claude-code/</guid>
-        <description></description>
-        </item>
-        <item>
-        <title>Mcp</title>
-        <link>https://gowinder.work/tags/mcp/</link>
-        <pubDate>Tue, 24 Nov 2026 09:00:00 +0800</pubDate>
-        
-        <guid>https://gowinder.work/tags/mcp/</guid>
         <description></description>
         </item>
         

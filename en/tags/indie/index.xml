@@ -6,7 +6,20 @@
         <description>Recent content in Indie on gowinder&#39;s Blog</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>en</language>
-        <lastBuildDate>Sun, 13 Dec 2026 11:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/en/tags/indie/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Wed, 16 Dec 2026 07:50:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/en/tags/indie/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>One Licence Service, Three Products — The Amount Gate Is Where Reuse Bites</title>
+        <link>https://gowinder.work/en/license-service-mail-service-reuse/</link>
+        <pubDate>Wed, 16 Dec 2026 07:50:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/en/license-service-mail-service-reuse/</guid>
+        <description>&lt;h2 id=&#34;the-short-version&#34;&gt;The short version
+&lt;/h2&gt;&lt;p&gt;What I deleted was not just duplicate code. I deleted the cushion each product used to have. Before, every project generated its own keys, sent its own mail, wrote its own ledger, and when one project got something wrong only that project broke. Now three products share one registry, one Worker and one D1 ledger. Get the gate wrong once and all three are wrong.&lt;/p&gt;
+&lt;h2 id=&#34;what-it-actually-takes-to-onboard-a-product&#34;&gt;What it actually takes to onboard a product
+&lt;/h2&gt;&lt;p&gt;A &lt;code&gt;productId&lt;/code&gt;, a key prefix, its own ECDSA P-256 keypair, the Waffo gate (list price plus currency), a checkout link, a support address. The registry has five entries. Three are live: GTA 6 Contract, &lt;a class=&#34;link&#34; href=&#34;https://taglint.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;TagLint&lt;/a&gt;, &lt;a class=&#34;link&#34; href=&#34;https://specbooklog.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;SpecBookLog&lt;/a&gt;. The other two are empty placeholders.&lt;/p&gt;</description>
+        </item>
+        <item>
         <title>Four Small Fixes That Stopped My Workers &#43; D1 Setup From Falling Over</title>
         <link>https://gowinder.work/en/cloudflare-workers-d1-four-fixes/</link>
         <pubDate>Sun, 13 Dec 2026 11:00:00 +0800</pubDate>

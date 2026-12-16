@@ -2,23 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://gowinder.work/en/cloudflare-workers-d1-four-fixes/</loc>
-    <lastmod>2026-12-13T11:00:00+08:00</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-    <xhtml:link
-                rel="alternate"
-                hreflang="zh-CN"
-                href="https://gowinder.work/cloudflare-workers-d1-four-fixes/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://gowinder.work/en/cloudflare-workers-d1-four-fixes/"
-                />
-  </url><url>
     <loc>https://gowinder.work/en/</loc>
-    <lastmod>2026-12-13T11:00:00+08:00</lastmod>
+    <lastmod>2026-12-16T07:50:00+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
     <xhtml:link
@@ -32,8 +17,23 @@
                 href="https://gowinder.work/en/"
                 />
   </url><url>
+    <loc>https://gowinder.work/en/license-service-mail-service-reuse/</loc>
+    <lastmod>2026-12-16T07:50:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-CN"
+                href="https://gowinder.work/license-service-mail-service-reuse/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://gowinder.work/en/license-service-mail-service-reuse/"
+                />
+  </url><url>
     <loc>https://gowinder.work/en/posts/</loc>
-    <lastmod>2026-12-13T11:00:00+08:00</lastmod>
+    <lastmod>2026-12-16T07:50:00+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
     <xhtml:link
@@ -45,6 +45,21 @@
                 rel="alternate"
                 hreflang="en"
                 href="https://gowinder.work/en/posts/"
+                />
+  </url><url>
+    <loc>https://gowinder.work/en/cloudflare-workers-d1-four-fixes/</loc>
+    <lastmod>2026-12-13T11:00:00+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-CN"
+                href="https://gowinder.work/cloudflare-workers-d1-four-fixes/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://gowinder.work/en/cloudflare-workers-d1-four-fixes/"
                 />
   </url><url>
     <loc>https://gowinder.work/en/urlchart-n8n-weekly-chart/</loc>

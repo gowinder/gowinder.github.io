@@ -6,7 +6,20 @@
         <description>Recent content on gowinder&#39;s Blog</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>en</language>
-        <lastBuildDate>Sun, 13 Dec 2026 11:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/en/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Wed, 16 Dec 2026 07:50:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/en/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>One Licence Service, Three Products — The Amount Gate Is Where Reuse Bites</title>
+        <link>https://gowinder.work/en/license-service-mail-service-reuse/</link>
+        <pubDate>Wed, 16 Dec 2026 07:50:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/en/license-service-mail-service-reuse/</guid>
+        <description>&lt;h2 id=&#34;the-short-version&#34;&gt;The short version
+&lt;/h2&gt;&lt;p&gt;What I deleted was not just duplicate code. I deleted the cushion each product used to have. Before, every project generated its own keys, sent its own mail, wrote its own ledger, and when one project got something wrong only that project broke. Now three products share one registry, one Worker and one D1 ledger. Get the gate wrong once and all three are wrong.&lt;/p&gt;
+&lt;h2 id=&#34;what-it-actually-takes-to-onboard-a-product&#34;&gt;What it actually takes to onboard a product
+&lt;/h2&gt;&lt;p&gt;A &lt;code&gt;productId&lt;/code&gt;, a key prefix, its own ECDSA P-256 keypair, the Waffo gate (list price plus currency), a checkout link, a support address. The registry has five entries. Three are live: GTA 6 Contract, &lt;a class=&#34;link&#34; href=&#34;https://taglint.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;TagLint&lt;/a&gt;, &lt;a class=&#34;link&#34; href=&#34;https://specbooklog.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
+    &gt;SpecBookLog&lt;/a&gt;. The other two are empty placeholders.&lt;/p&gt;</description>
+        </item>
+        <item>
         <title>Four Small Fixes That Stopped My Workers &#43; D1 Setup From Falling Over</title>
         <link>https://gowinder.work/en/cloudflare-workers-d1-four-fixes/</link>
         <pubDate>Sun, 13 Dec 2026 11:00:00 +0800</pubDate>
@@ -109,16 +122,6 @@
 &lt;/h2&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://pophonest.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
     &gt;PopHonest&lt;/a&gt; is a WordPress popup plugin I made. Popups have a bad name — fake countdowns, fake stock levels, &amp;ldquo;only 2 left!&amp;rdquo; — so the plugin&amp;rsquo;s whole pitch is the word in its name: Honest. Popups when they should pop, no dark patterns. Core is $149 a year, Pro is $249 a year, payments run through Waffo, and activation is a licence key.&lt;/p&gt;
 &lt;p&gt;The product itself isn&amp;rsquo;t much to talk about. This post is about its payment chain, because the thing that taught me a lesson wasn&amp;rsquo;t building the plugin. It was taking money.&lt;/p&gt;</description>
-        </item>
-        <item>
-        <title>I Built a Cost Simulator for My Agent Runs, Then Killed the Paid Version</title>
-        <link>https://gowinder.work/en/gemini-cost-simulator-free/</link>
-        <pubDate>Fri, 27 Nov 2026 09:00:00 +0800</pubDate>
-        
-        <guid>https://gowinder.work/en/gemini-cost-simulator-free/</guid>
-        <description>&lt;h2 id=&#34;you-dont-feel-it-while-the-money-burns&#34;&gt;You don&amp;rsquo;t feel it while the money burns
-&lt;/h2&gt;&lt;p&gt;I run agents every day now. Read this code, change that file, run the tests, round after round. It flows so well that money never crosses my mind.&lt;/p&gt;
-&lt;p&gt;The problem is that an agent&amp;rsquo;s bill doesn&amp;rsquo;t work like &amp;ldquo;one question, one price.&amp;rdquo; Every extra round makes the context longer, and everything before it gets fed back in. Then there&amp;rsquo;s thinking, which is billed at the output rate — the deeper it thinks, the more it costs. At the end of the month I get one total. Which run burned the most, and why? No idea.&lt;/p&gt;</description>
         </item>
         
     </channel>

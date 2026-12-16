@@ -6,7 +6,16 @@
         <description>Recent content in Indie on gowinder个人博客</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-CN</language>
-        <lastBuildDate>Sun, 13 Dec 2026 11:00:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/tags/indie/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Wed, 16 Dec 2026 07:50:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/tags/indie/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>三个产品共用一套签发服务之后，我先摔的是金额闸门这一跤</title>
+        <link>https://gowinder.work/license-service-mail-service-reuse/</link>
+        <pubDate>Wed, 16 Dec 2026 07:50:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/license-service-mail-service-reuse/</guid>
+        <description>&lt;h2 id=&#34;先说结论&#34;&gt;先说结论
+&lt;/h2&gt;&lt;p&gt;省下来的不只是重复代码，还有每个产品各自那层隔离。以前每个项目自己算号、自己发信、自己记台账，一个项目判错只坏它自己。现在三个产品共用一张注册表、一个 Worker、一份 D1 台账，闸门写错一次，三处一起错。&lt;/p&gt;</description>
+        </item>
+        <item>
         <title>把 Node 的写法搬进 Workers，我一共踩了四个坑</title>
         <link>https://gowinder.work/cloudflare-workers-d1-four-fixes/</link>
         <pubDate>Sun, 13 Dec 2026 11:00:00 +0800</pubDate>

@@ -2,10 +2,7 @@ User-agent: Mediapartners-Google
 Allow: /
 
 User-agent: *
-
-Disallow: /images/
-Disallow: /js/
-Disallow: /css/
+Allow: /
 
 User-agent: MJ12bot
 Disallow: /

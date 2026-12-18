@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="zh-CN" dir="ltr">
+    <head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'><meta name='description' content="一台 Mac、一个 UTM Win11 ARM 虚拟机、一个 Linux 沙盒，把三端真机跑起来。通道踩坑、清理纪律，还有哪些只能写 UNMEASURED。">
+<meta name="keywords" content="跨系统真机测试 低成本, UTM Windows 11 ARM 免密 SSH, Simular Box Linux 测试, CDP headless 下载 0 字节, Safari responseStatus 缺失"><title>跑完三端真机才知道，最贵的是清理和留白 - gowinder个人博客</title>
+
+<link rel='canonical' href='https://gowinder.work/cross-os-browser-qa-low-cost/'>
+
+<link rel="stylesheet" href="/scss/style.min.512a3e10d72b109f5c6e8820fa086648b9af01b8dfcea7237f4f6c82a7c5e0e2.css"><meta property='og:title' content="跑完三端真机才知道，最贵的是清理和留白 - gowinder个人博客">
+<meta property='og:description' content="一台 Mac、一个 UTM Win11 ARM 虚拟机、一个 Linux 沙盒，把三端真机跑起来。通道踩坑、清理纪律，还有哪些只能写 UNMEASURED。">
+<meta property='og:url' content='https://gowinder.work/cross-os-browser-qa-low-cost/'>
+<meta property='og:site_name' content='gowinder个人博客'>
+<meta property='og:type' content='article'><meta property='article:section' content='Posts' /><meta property='article:tag' content='indie' /><meta property='article:tag' content='testing' /><meta property='article:tag' content='cross-browser' /><meta property='article:tag' content='safari' /><meta property='article:tag' content='cli' /><meta property='article:published_time' content='2026-12-18T07:25:00&#43;08:00'/><meta property='article:modified_time' content='2026-12-18T07:25:00&#43;08:00'/><meta property='og:image' content='https://gowinder.work/images/avatar.jpg' />
+<meta name="twitter:title" content="跑完三端真机才知道，最贵的是清理和留白 - gowinder个人博客">
+<meta name="twitter:description" content="一台 Mac、一个 UTM Win11 ARM 虚拟机、一个 Linux 沙盒，把三端真机跑起来。通道踩坑、清理纪律，还有哪些只能写 UNMEASURED。"><meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content='https://gowinder.work/images/avatar.jpg' /><link rel="alternate" type="text/plain" href="https://gowinder.work/cross-os-browser-qa-low-cost/index.md">
+    <link rel="shortcut icon" href="/favicon.ico" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Bin Zhu","url":"https://github.com/gowinder"},"dateModified":"2026-12-18T07:25:00+08:00","datePublished":"2026-12-18T07:25:00+08:00","description":"一台 Mac、一个 UTM Win11 ARM 虚拟机、一个 Linux 沙盒，把三端真机跑起来。通道踩坑、清理纪律，还有哪些只能写 UNMEASURED。","genre":"posts","headline":"跑完三端真机才知道，最贵的是清理和留白","image":"https://gowinder.work/images/avatar.jpg","inLanguage":"zh-CN","keywords":"indie, testing, cross-browser, safari, cli","mainEntityOfPage":{"@id":"https://gowinder.work/cross-os-browser-qa-low-cost/","@type":"WebPage"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://gowinder.work/images/avatar.jpg"},"name":"gowinder个人博客","url":"https://gowinder.work/"},"url":"https://gowinder.work/cross-os-browser-qa-low-cost/","wordCount":1439}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://gowinder.work/","name":"gowinder个人博客","position":1},{"@type":"ListItem","item":"https://gowinder.work/posts/","name":"所有文章","position":2},{"@type":"ListItem","item":"https://gowinder.work/cross-os-browser-qa-low-cost/","name":"跑完三端真机才知道，最贵的是清理和留白","position":3}]}</script>
+    </head>
+    <body class="
+    article-page
+    ">
+    <script>
+        (function() {
+            const colorSchemeKey = 'StackColorScheme';
+            if(!localStorage.getItem(colorSchemeKey)){
+                localStorage.setItem(colorSchemeKey, "auto");
+            }
+        })();
+    </script><script>
+    (function() {
+        const colorSchemeKey = 'StackColorScheme';
+        const colorSchemeItem = localStorage.getItem(colorSchemeKey);
+        const supportDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches === true;
+
+        if (colorSchemeItem == 'dark' || colorSchemeItem === 'auto' && supportDarkMode) {
+            
+
+            document.documentElement.dataset.scheme = 'dark';
+        } else {
+            document.documentElement.dataset.scheme = 'light';
+        }
+    })();
+</script>
+<div class="container main-container flex on-phone--column extended"><aside class="sidebar left-sidebar sticky ">
+    <button class="hamburger hamburger--spin" type="button" id="toggle-menu" aria-label="切换菜单">
+        <span class="hamburger-box">
+            <span class="hamburger-inner"></span>
+        </span>
+    </button>
+
+    <header>
+        
+            
+            <figure class="site-avatar">
+                <a href="/">
+                
+                    
+                    
+                    
+                        
+                        <img src="/images/avatar_hu_ea75c0314689a7ad.jpg" width="300"
+                            height="300" class="site-logo" loading="lazy" alt="Avatar">
+                    
+                
+                </a>
+                
+            </figure>
+            
+        
+        
+        <div class="site-meta">
+            <h1 class="site-name"><a href="/">gowinder个人博客</a></h1>
+            <h2 class="site-description">记录生活,编码,折腾,杂七杂八</h2>
+        </div>
+    </header><ol class="menu-social">
+            
+                <li>
+                    <a 
+                        href='mailto:gowinder@hotmail.com'
+                        target="_blank"
+                        title="Email"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-messages" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M21 14l-3 -3h-7a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1h9a1 1 0 0 1 1 1v10" />
+  <path d="M14 15v2a1 1 0 0 1 -1 1h-7l-3 3v-10a1 1 0 0 1 1 -1h2" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='https://github.com/gowinder'
+                        target="_blank"
+                        title="GitHub"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+                <li>
+                    <a 
+                        href='/index.xml'
+                        target="_blank"
+                        title="RSS"
+                        rel="me"
+                    >
+                        
+                        
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-rss" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="5" cy="19" r="1" />
+  <path d="M4 4a16 16 0 0 1 16 16" />
+  <path d="M4 11a9 9 0 0 1 9 9" />
+</svg>
+
+
+
+                        
+                    </a>
+                </li>
+            
+        </ol><ol class="menu" id="main-menu">
+        
+        
+        
+        <li >
+            <a href='/posts/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-archive" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <rect x="3" y="4" width="18" height="4" rx="2" />
+  <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-10" />
+  <line x1="10" y1="12" x2="14" y2="12" />
+</svg>
+
+
+
+                
+                <span>文章</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/tags/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-tag" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11 3L20 12a1.5 1.5 0 0 1 0 2L14 20a1.5 1.5 0 0 1 -2 0L3 11v-4a4 4 0 0 1 4 -4h4" />
+  <circle cx="9" cy="9" r="2" />
+</svg>
+
+
+
+                
+                <span>标签</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/categories/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+                
+                <span>分类</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/about/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-user" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="7" r="4" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg>
+
+
+
+                
+                <span>关于</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/privacy/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-shield" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+  <path d="M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3" />
+</svg>
+
+                
+                <span>隐私</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/contact/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-messages" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M21 14l-3 -3h-7a1 1 0 0 1 -1 -1v-6a1 1 0 0 1 1 -1h9a1 1 0 0 1 1 1v10" />
+  <path d="M14 15v2a1 1 0 0 1 -1 1h-7l-3 3v-10a1 1 0 0 1 1 -1h2" />
+</svg>
+
+
+
+                
+                <span>联系</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='/projects/' >
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-infinity" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M9.828 9.172a4 4 0 1 0 0 5.656 a10 10 0 0 0 2.172 -2.828a10 10 0 0 1 2.172 -2.828 a4 4 0 1 1 0 5.656a10 10 0 0 1 -2.172 -2.828a10 10 0 0 0 -2.172 -2.828" />
+</svg>
+
+
+
+                
+                <span>项目</span>
+            </a>
+        </li>
+        
+        
+        <li >
+            <a href='https://github.com/gowinder' target="_blank">
+                
+                
+                
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-brand-github" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+</svg>
+
+
+
+                
+                <span>GitHub</span>
+            </a>
+        </li>
+        
+        <li class="menu-bottom-section">
+            <ol class="menu">
+                    
+                        <li id="i18n-switch">  
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 5h7" />
+  <path d="M9 3v2c0 4.418 -2.239 8 -5 8" />
+  <path d="M5 9c-.003 2.144 2.952 3.908 6.7 4" />
+  <path d="M12 20l4 -9l4 9" />
+  <path d="M19.1 18h-6.2" />
+</svg>
+
+
+
+                            <select name="language" title="language" onchange="window.location.href = this.selectedOptions[0].value">
+                                
+                                    <option value="https://gowinder.work/en/" >English</option>
+                                
+                                    <option value="https://gowinder.work/" selected>简体中文</option>
+                                
+                            </select>
+                        </li>
+                    
+                
+
+                
+                    <li id="dark-mode-toggle">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-left" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="8" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-toggle-right" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="16" cy="12" r="2" />
+  <rect x="2" y="6" width="20" height="12" rx="6" />
+</svg>
+
+
+
+                        <span>暗色模式</span>
+                    </li>
+                
+            </ol>
+        </li>
+    </ol>
+</aside>
+
+    <aside class="sidebar right-sidebar sticky">
+        
+            
+                
+    <section class="widget archives">
+        <div class="widget-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-hash" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <line x1="5" y1="9" x2="19" y2="9" />
+  <line x1="5" y1="15" x2="19" y2="15" />
+  <line x1="11" y1="4" x2="7" y2="20" />
+  <line x1="17" y1="4" x2="13" y2="20" />
+</svg>
+
+
+
+        </div>
+        <h2 class="widget-title section-title">目录</h2>
+        
+        <div class="widget--toc">
+            <nav id="TableOfContents">
+  <ol>
+    <li><a href="#先说钱">先说钱</a></li>
+    <li><a href="#三端各接一条线">三端各接一条线</a></li>
+    <li><a href="#linux-端先摔了一跤">Linux 端先摔了一跤</a></li>
+    <li><a href="#两个不是-bug-的-bug">两个不是 bug 的 bug</a></li>
+    <li><a href="#清理比断言更难">清理比断言更难</a></li>
+    <li><a href="#真跑过的才写上去">真跑过的才写上去</a></li>
+    <li><a href="#成本账">成本账</a></li>
+  </ol>
+</nav>
+        </div>
+    </section>
+
+            
+        
+    </aside>
+
+
+            <main class="main full-width">
+    <article class="main-article">
+    
+
+
+
+<header class="article-header">
+
+    
+
+
+
+
+
+
+    
+
+
+<div class="article-details">
+    
+
+    <div class="article-title-wrapper">
+        <h2 class="article-title">
+            <a href="/cross-os-browser-qa-low-cost/">跑完三端真机才知道，最贵的是清理和留白</a>
+        </h2>
+    
+        
+        <h3 class="article-subtitle">
+            一台 Mac、一个 UTM Win11 ARM 虚拟机、一个 Linux 沙盒，把三端真机跑起来。通道踩坑、清理纪律，还有哪些只能写 UNMEASURED。
+        </h3>
+        
+    </div>
+
+    
+    
+    
+    
+    <footer class="article-time">
+        
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-calendar-time" width="56" height="56" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <path d="M11.795 21h-6.795a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v4" />
+  <circle cx="18" cy="18" r="4" />
+  <path d="M15 3v4" />
+  <path d="M7 3v4" />
+  <path d="M3 11h16" />
+  <path d="M18 16.496v1.504l1 1" />
+</svg>
+                <time class="article-time--published">2026-12-18</time>
+            </div>
+        
+
+        
+            <div>
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-clock" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z"/>
+  <circle cx="12" cy="12" r="9" />
+  <polyline points="12 7 12 12 15 15" />
+</svg>
+
+
+
+                <time class="article-time--reading">
+                    阅读时长: 3 分钟
+                </time>
+            </div>
+        
+    </footer>
+    
+
+    
+        <footer class="article-translations">
+            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-language" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+  <path d="M4 5h7" />
+  <path d="M9 3v2c0 4.418 -2.239 8 -5 8" />
+  <path d="M5 9c-.003 2.144 2.952 3.908 6.7 4" />
+  <path d="M12 20l4 -9l4 9" />
+  <path d="M19.1 18h-6.2" />
+</svg>
+
+
+
+            <div>
+                
+                    <a href="https://gowinder.work/en/cross-os-browser-qa-low-cost/" class="link">English</a>
+                
+            </div>
+        </footer>
+    
+</div>
+
+</header>
+
+
+    <section class="article-content">
+    
+    
+    <h2 id="先说钱">先说钱
+</h2><p>跨系统真机测试听着贵。跑下来发现手上这三样就够：一台 Mac 管 macOS，一个 UTM 里的 Windows 11 ARM，再加一个 Linux 沙盒。没买云设备，也没租远程机房。云端真机农场报价按月、按并发、按分钟，我一周只跑两三次，跑完还要上传夹具、拉回产物核对哈希，算下来不划算。</p>
+<p>费时间的不是钱，是通道和收尾。</p>
+<h2 id="三端各接一条线">三端各接一条线
+</h2><p>macOS 直接用系统驱动：<code>safaridriver -p 4445</code>、<code>geckodriver --port 4444</code>，跑的是真机上的 Safari 27 和 Firefox 161，走 W3C WebDriver 的真实指针序列。用户已经开着的 Safari 窗口，不动、不 quit、不复用会话。</p>
+<p>Windows 11 ARM 在 UTM 里，开免密 SSH 直连，一次 SSH 把整段脚本跑完。短连接开多了会把 <code>sshd</code> 重置，所以宁可在里面多待几秒。机内用 Node 加 CDP，<code>--headless=new</code> 静默跑；走 headless 还能避开非交互会话第一次 <code>printToPDF</code> 出空白的问题。</p>
+<p>Linux 交给 Simular Box：<code>npx -y @simular-ai/box@1.1.1 exec --box &lt;box-id&gt;</code> 跑脚本，跑完 <code>sleep</code> 让它休眠，再 <code>box ls</code> 回读确认 <code>asleep</code>。盒里用独立的临时 <code>--user-data-dir</code>，自己的进程 PID 自己记。</p>
+<p><img src="/cross-os-browser-qa-low-cost/three-os-channel-topology.png"
+	width="2400"
+	height="1764"
+	srcset="/cross-os-browser-qa-low-cost/three-os-channel-topology_hu_5798a2f62cec6f8.png 480w, /cross-os-browser-qa-low-cost/three-os-channel-topology_hu_2277239cc0fe69b6.png 1024w"
+	loading="lazy"
+	
+		alt="三端通道命令与隔离规范：macOS 本机驱动、UTM Win11 ARM 免密 SSH &#43; CDP、Linux box exec，清理只按 PID / CommandLine"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="136"
+		data-flex-basis="326px"
+	
+></p>
+<h2 id="linux-端先摔了一跤">Linux 端先摔了一跤
+</h2><p>第一版方案是 SSH 反向隧道，配了个本地转发端口。探活时 <code>curl</code> 直接回 <code>PORT_CLOSED</code>，<code>ss -ltnp</code> 里什么都没有：盒里 frpc 没起，盒本身也可能睡了。</p>
+<p>那一轮第 7 端就老实记 BLOCKED（通道）。前 6 端照常成立，但第 7 端不参与通过率，也不把「没连上」写成「通过」。换成 <code>box exec</code> 才补齐 7/7，而且 harness 逐文件 SHA-256 和本地一致，零改动复用。</p>
+<p>收尾靠 <code>SHA256SUMS</code>：<code>sha256sum -c</code> 逐行 OK，4 个导出产物在七端哈希完全一致。测前 <code>~/Downloads</code> 里 143 个文件，测完 diff 完全一致。</p>
+<p><img src="/cross-os-browser-qa-low-cost/linux-blocked-vs-box-cli.png"
+	width="2400"
+	height="1530"
+	srcset="/cross-os-browser-qa-low-cost/linux-blocked-vs-box-cli_hu_47e993147b51f34b.png 480w, /cross-os-browser-qa-low-cost/linux-blocked-vs-box-cli_hu_730c872192fd97fe.png 1024w"
+	loading="lazy"
+	
+		alt="Linux 端隧道 PORT_CLOSED 记 BLOCKED，改用 box CLI exec 后 7/7 通过，并用 SHA256SUMS 自校验"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="156"
+		data-flex-basis="376px"
+	
+></p>
+<h2 id="两个不是-bug-的-bug">两个不是 bug 的 bug
+</h2><p>一个是下载目录。把 Chrome 的下载目录设在 <code>~/.cache/</code> 下面，Blob 下载会停在 0 字节的 <code>.crdownload</code>：<code>receivedBytes</code> 明明收满了，<code>state</code> 却是 <code>canceled</code>。现场一次攒了 33 个 0 字节残骸。目录换到 <code>/tmp</code>，同一份夹具连跑 3 次全部落盘。不是应用坏了，是夹具踩了缓存盘。产物再迁回证据目录。</p>
+<p>另一个是 Safari。它不暴露 <code>PerformanceResourceTiming.responseStatus</code>，WebDriver 那边拿不到文档的 HTTP 状态码。那就别信单一浏览器的自述：18 条路径先用 curl 打一遍，再用 CDP 逐路由交叉证明，两边对得上才算数。</p>
+<p><img src="/cross-os-browser-qa-low-cost/crdownload-zero-byte-trap.png"
+	width="2400"
+	height="1480"
+	srcset="/cross-os-browser-qa-low-cost/crdownload-zero-byte-trap_hu_d9c50e9ee7e73b9d.png 480w, /cross-os-browser-qa-low-cost/crdownload-zero-byte-trap_hu_2cec30bd10b31804.png 1024w"
+	loading="lazy"
+	
+		alt="踩坑对比：下载目录在缓存盘导致 33 个 0 字节 .crdownload state=canceled，改 /tmp 恢复；Safari 缺 responseStatus 改用 curl &#43; CDP 交叉校验"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="162"
+		data-flex-basis="389px"
+	
+></p>
+<h2 id="清理比断言更难">清理比断言更难
+</h2><p>Windows 上清理，千万别 <code>taskkill /IM msedge.exe</code> 或者 <code>pkill chrome</code>，用户自己开着的浏览器会一起被带走。按 PID，或者按 <code>CommandLine like *&lt;case-dir&gt;*</code> 精确匹配，才安全。Mac 这边同理，用户既有的 Safari 进程刻意没退。</p>
+<p>Linux 盒里也一样，跑完只删自己的临时目录，再回读确认已经休眠；报告里写清哪个 PID 没碰、哪些文件测前测后一致。</p>
+<p>脚本自己收尾，别指望人记得。</p>
+<h2 id="真跑过的才写上去">真跑过的才写上去
+</h2><p>两个产品的 <code>/pricing</code> 都挂了实测矩阵。<a class="link" href="https://taglint.com/pricing/"  target="_blank" rel="noopener"
+    >TagLint</a> 五端里，Windows 11 ARM Edge 158 的命名冲突 8/8 命中，Ubuntu Chrome 跑完 20 文件 203 页，Safari 27 只算核心流，命名冲突和拖拽套件还挂在 PENDING。<a class="link" href="https://specbooklog.com/pricing/"  target="_blank" rel="noopener"
+    >SpecBookLog</a> 五端 948 页分别是 1.60 s、2.29 s、3.02 s、2.02 s、2.17 s，Safari 255 页 857 ms，24 次点击 <code>yellowOnlyClicks = 0</code>。</p>
+<p>没测的就写 <code>UNMEASURED</code>：Windows 上的 Chrome 和 Firefox、移动端、Firefox 断网重载、解析内存峰值、Safari 和 Firefox 的 PWA 安装。还有几轮原始截图和日志没跟着仓库留下，也照实标，不拿「应该没问题」凑数。</p>
+<p><img src="/cross-os-browser-qa-low-cost/verified-vs-unmeasured-matrix.png"
+	width="2400"
+	height="2016"
+	srcset="/cross-os-browser-qa-low-cost/verified-vs-unmeasured-matrix_hu_990b82dbfe55bf49.png 480w, /cross-os-browser-qa-low-cost/verified-vs-unmeasured-matrix_hu_75fc52198b475256.png 1024w"
+	loading="lazy"
+	
+		alt="TagLint 与 SpecBookLog 五端真机实测通过数字，以及标灰的 UNMEASURED 边界"
+	
+	
+		class="gallery-image" 
+		data-flex-grow="119"
+		data-flex-basis="285px"
+	
+></p>
+<h2 id="成本账">成本账
+</h2><p>硬件成本为零，省下的预算刚好买咖啡。真正花时间的是通道调试、夹具路径、进程清理，还有把 <code>UNMEASURED</code> 老老实实留在矩阵里。这三样做好，一台笔记本就是一套跨系统测试机。下次复测照这三条命令再跑一遍就行，不用重新搭环境。</p>
+
+</section>
+
+
+    <footer class="article-footer">
+    
+    <section class="article-tags">
+        
+            <a href="/tags/indie/">Indie</a>
+        
+            <a href="/tags/testing/">Testing</a>
+        
+            <a href="/tags/cross-browser/">Cross-Browser</a>
+        
+            <a href="/tags/safari/">Safari</a>
+        
+            <a href="/tags/cli/">Cli</a>
+        
+    </section>
+
+
+    </footer>
+
+
+    
+</article>
+
+    
+
+    
+
+     
+    
+        
+    <script src="https://utteranc.es/client.js" 
+        repo="gowinder/hugo-comment"
+        issue-term="pathname"
+        
+        crossorigin="anonymous"
+        async
+        >
+</script>
+
+<style>
+    .utterances {
+        max-width: unset;
+    }
+</style>
+
+<script>
+    let utterancesLoaded = false;
+
+    function setUtterancesTheme(theme) {
+        let utterances = document.querySelector('.utterances iframe');
+        if (utterances) {
+            utterances.contentWindow.postMessage(
+                {
+                    type: 'set-theme',
+                    theme: `github-${theme}`
+                },
+                'https://utteranc.es'
+            );
+        }
+    }
+
+    addEventListener('message', event => {
+        if (event.origin !== 'https://utteranc.es') return;
+
+        
+        utterancesLoaded = true;
+        setUtterancesTheme(document.documentElement.dataset.scheme)
+    });
+
+    window.addEventListener('onColorSchemeChange', (e) => {
+        if (!utterancesLoaded) return;
+        setUtterancesTheme(e.detail)
+    })
+</script>
+
+
+    
+
+    <footer class="site-footer">
+    <section class="copyright">
+        &copy; 
+        
+            2019 - 
+        
+        2026 gowinder个人博客
+    </section>
+    
+    <section class="powerby">
+        使用 <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> 构建 <br />
+        主题 <b><a href="https://github.com/CaiJimmy/hugo-theme-stack" target="_blank" rel="noopener" data-version="3.31.0">Stack</a></b> 由 <a href="https://jimmycai.com" target="_blank" rel="noopener">Jimmy</a> 设计<br />v1.0.0
+    </section>
+</footer>
+
+
+    
+<div class="pswp" tabindex="-1" role="dialog" aria-hidden="true">
+
+    
+    <div class="pswp__bg"></div>
+
+    
+    <div class="pswp__scroll-wrap">
+
+        
+        <div class="pswp__container">
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+            <div class="pswp__item"></div>
+        </div>
+
+        
+        <div class="pswp__ui pswp__ui--hidden">
+
+            <div class="pswp__top-bar">
+
+                
+
+                <div class="pswp__counter"></div>
+
+                <button class="pswp__button pswp__button--close" title="Close (Esc)"></button>
+
+                <button class="pswp__button pswp__button--share" title="Share"></button>
+
+                <button class="pswp__button pswp__button--fs" title="Toggle fullscreen"></button>
+
+                <button class="pswp__button pswp__button--zoom" title="Zoom in/out"></button>
+
+                
+                
+                <div class="pswp__preloader">
+                    <div class="pswp__preloader__icn">
+                        <div class="pswp__preloader__cut">
+                            <div class="pswp__preloader__donut"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+                <div class="pswp__share-tooltip"></div>
+            </div>
+
+            <button class="pswp__button pswp__button--arrow--left" title="Previous (arrow left)">
+            </button>
+
+            <button class="pswp__button pswp__button--arrow--right" title="Next (arrow right)">
+            </button>
+
+            <div class="pswp__caption">
+                <div class="pswp__caption__center"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.js"integrity="sha256-ePwmChbbvXbsO02lbM3HoHbSHTHFAeChekF1xKJdleo="crossorigin="anonymous"
+                defer
+                >
+            </script><script 
+                src="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe-ui-default.min.js"integrity="sha256-UKkzOn/w1mBxRmLLGrSeyB4e1xbrp4xylgAWb3M42pU="crossorigin="anonymous"
+                defer
+                >
+            </script><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/default-skin/default-skin.min.css"crossorigin="anonymous"
+            ><link 
+                rel="stylesheet" 
+                href="https://cdn.jsdelivr.net/npm/photoswipe@4.1.3/dist/photoswipe.min.css"crossorigin="anonymous"
+            >
+
+            </main>
+        </div>
+        <script 
+                src="https://cdn.jsdelivr.net/npm/node-vibrant@3.1.6/dist/vibrant.min.js"integrity="sha256-awcR2jno4kI5X0zL8ex0vi2z&#43;KMkF24hUW8WePSA9HM="crossorigin="anonymous"
+                
+                >
+            </script><script type="text/javascript" src="/ts/main.1e9a3bafd846ced4c345d084b355fb8c7bae75701c338f8a1f8a82c780137826.js" defer></script><script type="text/javascript" src="/ts/custom.4ad9f5f1910eedd48c99b634d7ce8cb389dfad7c336893c1791435ea95d250c7.js" defer></script>
+<script>
+    (function () {
+        const customFont = document.createElement('link');
+        customFont.href = "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap";
+
+        customFont.type = "text/css";
+        customFont.rel = "stylesheet";
+
+        document.head.appendChild(customFont);
+    }());
+</script>
+
+    </body>
+</html>

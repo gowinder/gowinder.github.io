@@ -6,20 +6,52 @@
         <description>Recent content in 所有标签 on gowinder个人博客</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-CN</language>
-        <lastBuildDate>Wed, 16 Dec 2026 07:50:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/tags/index.xml" rel="self" type="application/rss+xml" /><item>
-        <title>Cloudflare</title>
-        <link>https://gowinder.work/tags/cloudflare/</link>
-        <pubDate>Wed, 16 Dec 2026 07:50:00 +0800</pubDate>
+        <lastBuildDate>Fri, 18 Dec 2026 07:25:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/tags/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>Cli</title>
+        <link>https://gowinder.work/tags/cli/</link>
+        <pubDate>Fri, 18 Dec 2026 07:25:00 +0800</pubDate>
         
-        <guid>https://gowinder.work/tags/cloudflare/</guid>
+        <guid>https://gowinder.work/tags/cli/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>Cross-Browser</title>
+        <link>https://gowinder.work/tags/cross-browser/</link>
+        <pubDate>Fri, 18 Dec 2026 07:25:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/tags/cross-browser/</guid>
         <description></description>
         </item>
         <item>
         <title>Indie</title>
         <link>https://gowinder.work/tags/indie/</link>
-        <pubDate>Wed, 16 Dec 2026 07:50:00 +0800</pubDate>
+        <pubDate>Fri, 18 Dec 2026 07:25:00 +0800</pubDate>
         
         <guid>https://gowinder.work/tags/indie/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>Safari</title>
+        <link>https://gowinder.work/tags/safari/</link>
+        <pubDate>Fri, 18 Dec 2026 07:25:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/tags/safari/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>Testing</title>
+        <link>https://gowinder.work/tags/testing/</link>
+        <pubDate>Fri, 18 Dec 2026 07:25:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/tags/testing/</guid>
+        <description></description>
+        </item>
+        <item>
+        <title>Cloudflare</title>
+        <link>https://gowinder.work/tags/cloudflare/</link>
+        <pubDate>Wed, 16 Dec 2026 07:50:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/tags/cloudflare/</guid>
         <description></description>
         </item>
         <item>
@@ -52,38 +84,6 @@
         <pubDate>Sun, 13 Dec 2026 11:00:00 +0800</pubDate>
         
         <guid>https://gowinder.work/tags/workers/</guid>
-        <description></description>
-        </item>
-        <item>
-        <title>N8n</title>
-        <link>https://gowinder.work/tags/n8n/</link>
-        <pubDate>Fri, 11 Dec 2026 13:00:00 +0800</pubDate>
-        
-        <guid>https://gowinder.work/tags/n8n/</guid>
-        <description></description>
-        </item>
-        <item>
-        <title>UrlChart</title>
-        <link>https://gowinder.work/tags/urlchart/</link>
-        <pubDate>Fri, 11 Dec 2026 13:00:00 +0800</pubDate>
-        
-        <guid>https://gowinder.work/tags/urlchart/</guid>
-        <description></description>
-        </item>
-        <item>
-        <title>自动化</title>
-        <link>https://gowinder.work/tags/%E8%87%AA%E5%8A%A8%E5%8C%96/</link>
-        <pubDate>Fri, 11 Dec 2026 13:00:00 +0800</pubDate>
-        
-        <guid>https://gowinder.work/tags/%E8%87%AA%E5%8A%A8%E5%8C%96/</guid>
-        <description></description>
-        </item>
-        <item>
-        <title>Agent</title>
-        <link>https://gowinder.work/tags/agent/</link>
-        <pubDate>Tue, 24 Nov 2026 09:00:00 +0800</pubDate>
-        
-        <guid>https://gowinder.work/tags/agent/</guid>
         <description></description>
         </item>
         

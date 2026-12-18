@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>Testing on gowinder&#39;s Blog</title>
+        <link>https://gowinder.work/en/tags/testing/</link>
+        <description>Recent content in Testing on gowinder&#39;s Blog</description>
+        <generator>Hugo -- gohugo.io</generator>
+        <language>en</language>
+        <lastBuildDate>Fri, 18 Dec 2026 07:25:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/en/tags/testing/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>Real Cross-OS Browser Testing on the Cheap: One Mac and Two VMs</title>
+        <link>https://gowinder.work/en/cross-os-browser-qa-low-cost/</link>
+        <pubDate>Fri, 18 Dec 2026 07:25:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/en/cross-os-browser-qa-low-cost/</guid>
+        <description>&lt;h2 id=&#34;start-with-the-bill&#34;&gt;Start with the bill
+&lt;/h2&gt;&lt;p&gt;Cross-OS browser testing sounds expensive. Turns out three things I already had were enough: a Mac for macOS, a Windows 11 ARM VM inside UTM, and a Linux sandbox. No cloud device farm, no rented rack.&lt;/p&gt;
+&lt;p&gt;The expensive part is not the money. It is the channels and the cleanup.&lt;/p&gt;
+&lt;h2 id=&#34;one-wire-per-os&#34;&gt;One wire per OS
+&lt;/h2&gt;&lt;p&gt;macOS is the easy end: &lt;code&gt;safaridriver -p 4445&lt;/code&gt; and &lt;code&gt;geckodriver --port 4444&lt;/code&gt; on the real machine, driving Safari 27 and Firefox 161 through W3C WebDriver pointer sequences. The Safari window the user already has open stays untouched. No quit, no reused session.&lt;/p&gt;</description>
+        </item>
+        
+    </channel>
+</rss>

@@ -6,7 +6,19 @@
         <description>Recent content on gowinder&#39;s Blog</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>en</language>
-        <lastBuildDate>Wed, 16 Dec 2026 07:50:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/en/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Fri, 18 Dec 2026 07:25:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/en/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>Real Cross-OS Browser Testing on the Cheap: One Mac and Two VMs</title>
+        <link>https://gowinder.work/en/cross-os-browser-qa-low-cost/</link>
+        <pubDate>Fri, 18 Dec 2026 07:25:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/en/cross-os-browser-qa-low-cost/</guid>
+        <description>&lt;h2 id=&#34;start-with-the-bill&#34;&gt;Start with the bill
+&lt;/h2&gt;&lt;p&gt;Cross-OS browser testing sounds expensive. Turns out three things I already had were enough: a Mac for macOS, a Windows 11 ARM VM inside UTM, and a Linux sandbox. No cloud device farm, no rented rack.&lt;/p&gt;
+&lt;p&gt;The expensive part is not the money. It is the channels and the cleanup.&lt;/p&gt;
+&lt;h2 id=&#34;one-wire-per-os&#34;&gt;One wire per OS
+&lt;/h2&gt;&lt;p&gt;macOS is the easy end: &lt;code&gt;safaridriver -p 4445&lt;/code&gt; and &lt;code&gt;geckodriver --port 4444&lt;/code&gt; on the real machine, driving Safari 27 and Firefox 161 through W3C WebDriver pointer sequences. The Safari window the user already has open stays untouched. No quit, no reused session.&lt;/p&gt;</description>
+        </item>
+        <item>
         <title>One Licence Service, Three Products — The Amount Gate Is Where Reuse Bites</title>
         <link>https://gowinder.work/en/license-service-mail-service-reuse/</link>
         <pubDate>Wed, 16 Dec 2026 07:50:00 +0800</pubDate>
@@ -111,17 +123,6 @@
 &lt;/h2&gt;&lt;p&gt;A personal blog — my notes on code and tinkering. There is no account system: you cannot sign up or log in. Nothing here is paid, and there is no subscription or tip jar.&lt;/p&gt;
 &lt;h2 id=&#34;logs&#34;&gt;Logs
 &lt;/h2&gt;&lt;p&gt;This is a static site hosted on Vercel; the page files are served straight from Vercel&amp;rsquo;s servers. Like any website, Vercel processes standard server logs — IP address, browser User-Agent, time of request, requested path — for security and availability, such as blocking abuse and debugging failures. Domain resolution is provided by Cloudflare.&lt;/p&gt;</description>
-        </item>
-        <item>
-        <title>Every Drill Passed. The First Real Order Broke Everything: PopHonest&#39;s Payment Chain, As It Happened</title>
-        <link>https://gowinder.work/en/pophonest-payment-chain/</link>
-        <pubDate>Sat, 28 Nov 2026 09:00:00 +0800</pubDate>
-        
-        <guid>https://gowinder.work/en/pophonest-payment-chain/</guid>
-        <description>&lt;h2 id=&#34;first-what-this-is&#34;&gt;First, what this is
-&lt;/h2&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://pophonest.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
-    &gt;PopHonest&lt;/a&gt; is a WordPress popup plugin I made. Popups have a bad name — fake countdowns, fake stock levels, &amp;ldquo;only 2 left!&amp;rdquo; — so the plugin&amp;rsquo;s whole pitch is the word in its name: Honest. Popups when they should pop, no dark patterns. Core is $149 a year, Pro is $249 a year, payments run through Waffo, and activation is a licence key.&lt;/p&gt;
-&lt;p&gt;The product itself isn&amp;rsquo;t much to talk about. This post is about its payment chain, because the thing that taught me a lesson wasn&amp;rsquo;t building the plugin. It was taking money.&lt;/p&gt;</description>
         </item>
         
     </channel>

@@ -6,7 +6,16 @@
         <description>Recent content in 所有文章 on gowinder个人博客</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-CN</language>
-        <lastBuildDate>Wed, 16 Dec 2026 07:50:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/posts/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Fri, 18 Dec 2026 07:25:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/posts/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>跑完三端真机才知道，最贵的是清理和留白</title>
+        <link>https://gowinder.work/cross-os-browser-qa-low-cost/</link>
+        <pubDate>Fri, 18 Dec 2026 07:25:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/cross-os-browser-qa-low-cost/</guid>
+        <description>&lt;h2 id=&#34;先说钱&#34;&gt;先说钱
+&lt;/h2&gt;&lt;p&gt;跨系统真机测试听着贵。跑下来发现手上这三样就够：一台 Mac 管 macOS，一个 UTM 里的 Windows 11 ARM，再加一个 Linux 沙盒。没买云设备，也没租远程机房。云端真机农场报价按月、按并发、按分钟，我一周只跑两三次，跑完还要上传夹具、拉回产物核对哈希，算下来不划算。&lt;/p&gt;</description>
+        </item>
+        <item>
         <title>三个产品共用一套签发服务之后，我先摔的是金额闸门这一跤</title>
         <link>https://gowinder.work/license-service-mail-service-reuse/</link>
         <pubDate>Wed, 16 Dec 2026 07:50:00 +0800</pubDate>
@@ -95,20 +104,6 @@
         <description>&lt;h2 id=&#34;烧钱的时候是没感觉的&#34;&gt;烧钱的时候是没感觉的
 &lt;/h2&gt;&lt;p&gt;我现在每天都在跑 agent。让它读代码、改文件、跑测试，一轮一轮地聊下去，很顺手，顺手到完全想不起来钱这回事。&lt;/p&gt;
 &lt;p&gt;问题是 agent 的账不是按「问一次多少钱」算的。对话每多一轮，上下文就长一截，前面所有内容都要重新喂一遍；再加上 thinking，那玩意儿是按输出价计费的，想得越深越贵。等月底看见账单，我只能认出来一个总数，至于哪次活烧得最狠、为什么烧的，一概不知道。&lt;/p&gt;</description>
-        </item>
-        <item>
-        <title>Muse 在云端，我的代码在 Mac 上</title>
-        <link>https://gowinder.work/muse-agent-bridge-mcp/</link>
-        <pubDate>Tue, 24 Nov 2026 09:00:00 +0800</pubDate>
-        
-        <guid>https://gowinder.work/muse-agent-bridge-mcp/</guid>
-        <description>&lt;figure class=&#34;loveit-image-shim&#34;&gt;
-  &lt;img src=&#34;https://gowinder.work/images/muse-agent-bridge-workflow.svg&#34; alt=&#34;Muse × Agent Bridge 工作流：我定规格，Muse 在云端写规格、派活、验收，经 MCP 和加密中继把活送到 Mac 上的托管会话里干，干完再回来交账&#34; width=&#34;640&#34; title=&#34;我定规格、Muse 派活验收、活在 Mac 上干、结果回到我手里——中间靠 MCP 和一个常驻监听器把圈闭上。&#34;&gt;
-  &lt;figcaption&gt;我定规格、Muse 派活验收、活在 Mac 上干、结果回到我手里——中间靠 MCP 和一个常驻监听器把圈闭上。&lt;/figcaption&gt;
-&lt;/figure&gt;
-
-&lt;p&gt;先说现在这篇是谁在写流程里的哪一段，省得跟前两篇混了。11 月 5 号那篇，指挥本机 agent 的是我。15 号那篇是 &lt;a class=&#34;link&#34; href=&#34;https://agent-bridge.craftstead.app&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
-    &gt;Agent Bridge&lt;/a&gt; 的发布稿，讲它自己。这篇讲后来加的 MCP：指挥的换成 Muse 了，我基本上只剩下定事情和看结果。&lt;/p&gt;</description>
         </item>
         
     </channel>

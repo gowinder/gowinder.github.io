@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>Safari on gowinder个人博客</title>
+        <link>https://gowinder.work/tags/safari/</link>
+        <description>Recent content in Safari on gowinder个人博客</description>
+        <generator>Hugo -- gohugo.io</generator>
+        <language>zh-CN</language>
+        <lastBuildDate>Fri, 18 Dec 2026 07:25:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/tags/safari/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>跑完三端真机才知道，最贵的是清理和留白</title>
+        <link>https://gowinder.work/cross-os-browser-qa-low-cost/</link>
+        <pubDate>Fri, 18 Dec 2026 07:25:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/cross-os-browser-qa-low-cost/</guid>
+        <description>&lt;h2 id=&#34;先说钱&#34;&gt;先说钱
+&lt;/h2&gt;&lt;p&gt;跨系统真机测试听着贵。跑下来发现手上这三样就够：一台 Mac 管 macOS，一个 UTM 里的 Windows 11 ARM，再加一个 Linux 沙盒。没买云设备，也没租远程机房。云端真机农场报价按月、按并发、按分钟，我一周只跑两三次，跑完还要上传夹具、拉回产物核对哈希，算下来不划算。&lt;/p&gt;</description>
+        </item>
+        
+    </channel>
+</rss>

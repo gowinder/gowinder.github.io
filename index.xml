@@ -6,7 +6,16 @@
         <description>Recent content on gowinder个人博客</description>
         <generator>Hugo -- gohugo.io</generator>
         <language>zh-CN</language>
-        <lastBuildDate>Wed, 16 Dec 2026 07:50:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/index.xml" rel="self" type="application/rss+xml" /><item>
+        <lastBuildDate>Fri, 18 Dec 2026 07:25:00 +0800</lastBuildDate><atom:link href="https://gowinder.work/index.xml" rel="self" type="application/rss+xml" /><item>
+        <title>跑完三端真机才知道，最贵的是清理和留白</title>
+        <link>https://gowinder.work/cross-os-browser-qa-low-cost/</link>
+        <pubDate>Fri, 18 Dec 2026 07:25:00 +0800</pubDate>
+        
+        <guid>https://gowinder.work/cross-os-browser-qa-low-cost/</guid>
+        <description>&lt;h2 id=&#34;先说钱&#34;&gt;先说钱
+&lt;/h2&gt;&lt;p&gt;跨系统真机测试听着贵。跑下来发现手上这三样就够：一台 Mac 管 macOS，一个 UTM 里的 Windows 11 ARM，再加一个 Linux 沙盒。没买云设备，也没租远程机房。云端真机农场报价按月、按并发、按分钟，我一周只跑两三次，跑完还要上传夹具、拉回产物核对哈希，算下来不划算。&lt;/p&gt;</description>
+        </item>
+        <item>
         <title>三个产品共用一套签发服务之后，我先摔的是金额闸门这一跤</title>
         <link>https://gowinder.work/license-service-mail-service-reuse/</link>
         <pubDate>Wed, 16 Dec 2026 07:50:00 +0800</pubDate>
@@ -97,16 +106,6 @@
         <description>&lt;p&gt;本页说明访问 gowinder.work 时会有哪些数据被碰到。生效日期：2026-11-29。站点运营者：BIN ZHU。有疑问可以直接写信到 &lt;a class=&#34;link&#34; href=&#34;mailto:gowinder@gmail.com&#34; &gt;gowinder@gmail.com&lt;/a&gt;。&lt;/p&gt;
 &lt;h2 id=&#34;这个站是什么&#34;&gt;这个站是什么
 &lt;/h2&gt;&lt;p&gt;一个个人博客，我写代码和折腾东西的记录。没有账号系统，不能注册也不能登录；没有任何付费内容、订阅或打赏入口。&lt;/p&gt;</description>
-        </item>
-        <item>
-        <title>演练全过，真单一跑才见鬼：PopHonest 的支付链实录</title>
-        <link>https://gowinder.work/pophonest-payment-chain/</link>
-        <pubDate>Sat, 28 Nov 2026 09:00:00 +0800</pubDate>
-        
-        <guid>https://gowinder.work/pophonest-payment-chain/</guid>
-        <description>&lt;h2 id=&#34;先说这是个什么&#34;&gt;先说这是个什么
-&lt;/h2&gt;&lt;p&gt;&lt;a class=&#34;link&#34; href=&#34;https://pophonest.com&#34;  target=&#34;_blank&#34; rel=&#34;noopener&#34;
-    &gt;PopHonest&lt;/a&gt; 是我做的一个 WordPress 弹窗插件。弹窗这东西名声不好，假倒计时、假库存、「只剩最后 2 件」——所以这个插件卖点就是名字里那个 Honest：该弹的弹，不玩暗黑套路。Core 版 149 美元一年，Pro 版 249 美元一年，收款走 Waffo，授权用 licence key 激活。&lt;/p&gt;</description>
         </item>
         
     </channel>
